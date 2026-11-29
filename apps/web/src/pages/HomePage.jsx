@@ -182,9 +182,15 @@ const HomePage = () => {
                 <Link to="/catalog" className="ng-btn">
                   {t('home.seeCollection')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <Link to="/customer" className="ng-btn ng-btn--ghost">
-                  {t(currentUser ? 'nav.account' : 'nav.accountSub')}
-                </Link>
+                {/* Abroad there is no member price and no account to open (30 Nov 2026): the second button was
+                    "SIGN IN", a door to nothing. What a buyer abroad asks next is how it reaches them. */}
+                {region === 'en' ? (
+                  <Link to="/help" className="ng-btn ng-btn--ghost">{t('home.shippingCta')}</Link>
+                ) : (
+                  <Link to="/customer" className="ng-btn ng-btn--ghost">
+                    {t(currentUser ? 'nav.account' : 'nav.accountSub')}
+                  </Link>
+                )}
               </div>
             </div>
             <p className="ng-hero__scroll ng-mono" aria-hidden="true">

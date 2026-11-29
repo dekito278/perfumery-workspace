@@ -40,6 +40,10 @@ export const usdPriceFor = (rupiah) => {
   const amount = Number(rupiah);
   if (!Number.isFinite(amount) || amount <= 0) return null;
 
+  // A price that IS a whole number of dollars at the price rate was set as that number, on purpose —
+  // US$99 is stored as 99 × 16.500 (Dekito, 30 Nov 2026: "95 jadi 99", to stay under a hundred). Rounding it
+  // up to the step would turn his 99 into 100. Everything else is a conversion and still lands on the step.
+  if (amount % USD_PRICE_RATE === 0) return amount / USD_PRICE_RATE;
   const exact = amount / USD_PRICE_RATE;
   const rounded = Math.ceil(exact / USD_PRICE_STEP) * USD_PRICE_STEP;
   return rounded > 0 ? rounded : null;

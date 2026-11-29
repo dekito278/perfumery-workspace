@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   readDestinationFromUrl,
   readStoredDestination,
+  readVisitorCountry,
   writeStoredDestination,
 } from '@/utils/shippingDestination.js';
 
@@ -18,13 +19,11 @@ import {
  * Resolved in an EFFECT, never during render: the 18 product pages are prerendered, and a destination
  * decided at render time would bake one buyer's country into the HTML Google indexes.
  *
- * THE DEFAULT IS DELIBERATELY EMPTY. Dekito asked for a guessed default that the buyer could correct,
- * and the only country-shaped guess a browser offers is the region subtag of navigator.language — where
- * `en-US` is the commonest value on earth and is wrong for most of the people who report it. Guessing
- * the United States for a buyer in Berlin shows US$115 and then corrects it to US$140 once they pick, so
- * the guess would re-create the upward surprise this screen was built to remove. An empty picker asks one
- * question; a wrong default answers it badly. The clock's existing guess still seeds the BOTTLE price, so
- * nothing about today's behaviour regresses while the picker sits untouched.
+ * THE DEFAULT IS THE COUNTRY THE REQUEST CAME FROM, when the edge names one the rule can price (30 Nov
+ * 2026). It was deliberately empty while the only guess on offer was the region subtag of
+ * navigator.language — `en-US` is the commonest value on earth and wrong for most who report it, so a buyer
+ * in Berlin would have been shown the American figure first. The edge's country is not that guess: it is
+ * the fact that routed the visitor to this shop. With no such fact the picker stays an open question.
  */
 let currentCountry = '';
 let currentBottles = 1;
@@ -47,7 +46,9 @@ export const useShippingDestination = () => {
       // browser happens to have saved.
       const fromUrl = readDestinationFromUrl();
       if (fromUrl) writeStoredDestination(fromUrl);
-      currentCountry = fromUrl || readStoredDestination() || '';
+      // Last, the country the request came from (30 Nov 2026). Not stored: it is the edge's fact, re-read
+      // on every visit, and a choice the buyer makes in the picker still outranks it for good.
+      currentCountry = fromUrl || readStoredDestination() || readVisitorCountry() || '';
       publish();
     } else {
       setState({ country: currentCountry, bottles: currentBottles });

@@ -642,6 +642,18 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
                 Pakai {formatPrice(priceCardIdr)}
               </Button>
             </>
+          ) : priceCard?.usd === 0 ? (
+            // Free shipping is a price, not a missing one (30 Nov 2026): with the part SOLIVAGANT carries at or
+            // above the DHL cost, this card used to say the country was not on the carrier's sheet.
+            <>
+              <p className="mt-1 text-3xl font-bold text-editorial-charcoal">Gratis</p>
+              <p className="mt-1 text-xs font-semibold text-[#6b7280]">
+                {priceCard.regionLabel} · zona {priceCard.zone} · {priceCard.tierLabel} · {priceCard.bottles} botol
+              </p>
+              <p className="mt-1 text-xs text-[#6b7280]">
+                Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — seluruhnya ditanggung SOLIVAGANT (batas tanggungan {formatShippingUsd(priceCard.supportUsd)}).
+              </p>
+            </>
           ) : (
             <p className="mt-1 text-sm font-semibold leading-relaxed text-[#6b7280]">
               {priceCard?.onRequest === 'bottles'

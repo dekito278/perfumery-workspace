@@ -3,6 +3,11 @@ import { Globe } from 'lucide-react';
 import { formatRupiah } from '@/services/productCatalogService.js';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { usdPriceFor } from '@/utils/usdPrice.js';
+import { useShippingDestination } from '@/hooks/useShippingDestination.js';
+import { bottleMillilitres, useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
+import { quoteInternationalShippingPrice } from '@/utils/internationalShippingPrice.js';
+import { countryNameFor, DESTINATION_OTHER } from '@/utils/shippingDestination.js';
+import { SHIPPING_RATE_BOTTLE_SIZE_ML } from '@/data/internationalShippingRates.js';
 
 /**
  * The price an international buyer actually pays, as the headline.
@@ -36,8 +41,16 @@ import { usdPriceFor } from '@/utils/usdPrice.js';
 // dollar is what this buyer is shown — the rupiah stays in the books, where it belongs.
 // `canOrder` false (sold out): the sentence points at a shipping picker that is not on the page then, so
 // it is left out (live audit, 17 Nov 2026: "choose it below" above nothing).
-const InternationalPrice = ({ price, className = '', canOrder = true }) => {
-  const { t } = useTranslate();
+//
+// `size` / `stock`: with them, and a destination the rule can price, the sentence under the price is the
+// DELIVERED total for one bottle (30 Nov 2026) — "Delivered to Singapore: US$120" — instead of "shipping is
+// added in the cart". A buyer abroad judges the landed price, and the one they met late was the one that
+// sent them away. Any case the rule cannot price (no country yet, a size it was not written for, a set)
+// keeps the old sentence, which is then still true.
+const InternationalPrice = ({ price, className = '', canOrder = true, size = '', stock = null }) => {
+  const { t, region } = useTranslate();
+  const { country } = useShippingDestination();
+  const policy = useExportShippingPolicy();
   // ONE international price since 2026-10-06, so one sentence under it. There were two — "Southeast Asia
   // price" and "priced for outside Indonesia" — while the neighbours paid 2.2x; that split is retired (see
   // shippingRegion.js) and a line that still chose between them would be choosing between two true
@@ -46,6 +59,15 @@ const InternationalPrice = ({ price, className = '', canOrder = true }) => {
   // THE FREIGHT IS NOT IN THE PRICE. The sentence here says so, and the quote block beneath the headline
   // puts the actual shipping figure next to it, which is the only honest way to say "not included".
   const usd = usdPriceFor(price);
+  const priced = usd && canOrder && country && country !== DESTINATION_OTHER
+    && bottleMillilitres(size) === SHIPPING_RATE_BOTTLE_SIZE_ML;
+  const one = priced ? quoteInternationalShippingPrice({ countryCode: country, bottles: 1, policy }) : null;
+  const delivered = one && one.usd !== null && one.usd !== undefined ? one : null;
+  // The second bottle, only when it is there to buy and really ships for less.
+  const two = delivered && (stock === null || Number(stock) >= 2)
+    ? quoteInternationalShippingPrice({ countryCode: country, bottles: 2, policy })
+    : null;
+  const twoUsd = two && two.usd !== null && two.usd !== undefined && two.usd < delivered.usd ? two.usd : null;
 
   return (
     <div className={className}>
@@ -56,7 +78,14 @@ const InternationalPrice = ({ price, className = '', canOrder = true }) => {
       {canOrder ? (
         <p className="mt-1 flex items-start gap-1.5 text-xs font-semibold leading-relaxed text-ng-dust">
           <Globe className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>{t('intl.priceNote')}</span>
+          {delivered ? (
+            <span>
+              {delivered.usd > 0
+                ? t('intl.delivered', { country: countryNameFor(country, region), total: usd + delivered.usd, goods: usd, shipping: delivered.usd })
+                : t('intl.deliveredFree', { country: countryNameFor(country, region), total: usd })}
+              {twoUsd !== null ? ` ${twoUsd > 0 ? t('intl.twoBottles', { to: twoUsd }) : t('intl.twoBottlesFree')}` : ''}
+            </span>
+          ) : <span>{t('intl.priceNote')}</span>}
         </p>
       ) : null}
     </div>

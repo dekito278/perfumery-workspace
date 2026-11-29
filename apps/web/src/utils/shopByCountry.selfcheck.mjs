@@ -52,7 +52,7 @@ assert.match(shopRedirect({ url: `${O}/?toko=auto`, country: 'ID', userAgent: ua
 
 // The middleware calls this rule with the edge's country header, and only for shop pages.
 const middleware = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'middleware.js'), 'utf8');
-assert.match(middleware, /import \{ shopRedirect \} from '\.\/src\/utils\/shopByCountry\.js';/);
+assert.match(middleware, /import \{ countryCookie, shopRedirect \} from '\.\/src\/utils\/shopByCountry\.js';/);
 assert.match(middleware, /country: request\.headers\.get\('x-vercel-ip-country'\)/);
 assert.match(middleware, /status: 307/, 'temporary: the same address answers differently by country');
 assert.doesNotMatch(middleware, /studio|login|\/api/, 'the matcher never reaches the Studio, login or the API');

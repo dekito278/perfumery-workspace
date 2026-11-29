@@ -17,6 +17,7 @@
 
 import { SHIPPING_RATE_REGIONS } from '../data/internationalShippingRates.js';
 import { NON_ISO_NAMES } from '../data/exportZones.js';
+import { countryFromCookie } from './shopByCountry.js';
 
 export const DESTINATION_STORAGE_KEY = 'solivagant.storefront.destination.v1';
 export const DESTINATION_QUERY_KEY = 'dest';
@@ -105,6 +106,23 @@ export const readDestinationFromUrl = (search) => {
     const value = new URLSearchParams(query).get(DESTINATION_QUERY_KEY);
     const code = String(value || '').trim().toUpperCase();
     return isValidDestination(code) ? code : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * The country the edge placed this connection in (middleware.js sets it), when the rule can price it.
+ *
+ * The picker's default used to be empty on purpose: the only guess a browser offered was the region of
+ * navigator.language, and `en-US` is wrong for most people who report it. This is not that guess — it is
+ * where the request actually came from, the same fact that sent the visitor to the English shop. Indonesia
+ * and countries the carrier sheet does not list answer null, and the picker stays a question.
+ */
+export const readVisitorCountry = (cookie) => {
+  try {
+    const code = countryFromCookie(typeof cookie === 'string' ? cookie : document.cookie);
+    return code && isCardCountry(code) ? code : null;
   } catch {
     return null;
   }
