@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH } from '../src/utils/seo.js';
 import { MESSAGES, translate } from '../src/i18n/messages.js';
 import { DEFAULT_SITE_FACTS } from '../src/data/siteFacts.js';
+import { snippetImbalanceLimit } from '../src/utils/snippetBalance.js';
 import { EN_PREFIX, alternateLinks, setDocumentLanguage, upsertAlternates } from './seo-artifacts.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -950,6 +951,16 @@ const assertLanguagePairsAreCoherent = (siteUrl, expectedRoutes = []) => {
   // Held as a ratio rather than a source field, because the failure is the IMBALANCE and it can arrive
   // from either side. Measured across all 18 products after the fix: the tightest pair is 0.95. The
   // floor is 0.6, which no honest pair comes near and which the old note-list snippet (0.21) fails.
+  //
+  // ONE PERFUME OUT OF BALANCE IS CONTENT, NOT A BROKEN BUILD (30 Nov 2026). The snippets are written from
+  // what Dekito types in Studio, so this check reads his data — and on 29 Nov a new perfume with no
+  // description yet, a three-word note line in one shop and the full note list in the other, failed it. Every
+  // deploy after that failed too, silently: the site stayed on its old version and nothing told him why. A
+  // code regression moves the whole catalogue at once (the old note-list snippet failed all 18); a gap in
+  // one product's copy moves one. So: a few are named in the log for him to fill in, and only a catalogue-wide
+  // imbalance stops the build.
+  const lopsided = [];
+  let comparedSnippets = 0;
   for (const route of routes) {
     if (!route.startsWith('/catalog/')) continue;
     const read = (file) => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '');
@@ -957,14 +968,19 @@ const assertLanguagePairsAreCoherent = (siteUrl, expectedRoutes = []) => {
     const id = describe(read(path.join(distRoot, route.slice(1), 'index.html')));
     const en = describe(read(path.join(enRoot, route.slice(1), 'index.html')));
     if (!id || !en) continue;
+    comparedSnippets += 1;
     const ratio = Math.min(id.length, en.length) / Math.max(id.length, en.length);
     if (ratio < 0.6) {
-      problems.push(
+      lopsided.push(
         `${route}: one shop's search snippet is ${Math.round(ratio * 100)}% the length of the other's `
         + `(id ${id.length}, en ${en.length}) — one of them is describing the perfume and the other is `
         + 'listing notes',
       );
     }
+  }
+  if (lopsided.length > snippetImbalanceLimit(comparedSnippets)) problems.push(...lopsided);
+  else if (lopsided.length) {
+    console.warn(`[i18n] ${lopsided.length} perfume(s) described unevenly between the shops — content to fill in Studio, not a build failure:\n  ${lopsided.join('\n  ')}`);
   }
 
   // And nothing in the English shop that the build did not mean to put there — a leftover from a route
