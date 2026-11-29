@@ -11,6 +11,7 @@ import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useCatalogProducts } from '@/hooks/useCatalogProducts.js';
 import { isProductVisibleInStorefront } from '@/services/productCatalogService.js';
+import { perfumeCountOf } from '@/utils/curatedProducts.js';
 
 // The page a stranger is sent to when they ask "who are you".
 //
@@ -25,7 +26,9 @@ const AboutContent = () => {
   const { t } = useTranslate();
   const catalog = useCatalogProducts();
   const fragranceCount = useMemo(
-    () => catalog.filter(isProductVisibleInStorefront).length,
+    // Perfumes, not rows (30 Nov 2026): the home said "23 perfumes" and this table said 28, because the five
+    // discovery sets were counted as fragrances here.
+    () => perfumeCountOf(catalog.filter(isProductVisibleInStorefront)),
     [catalog],
   );
   const siteFacts = useSiteFacts();

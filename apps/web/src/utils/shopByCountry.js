@@ -25,6 +25,24 @@ export const HOME_COUNTRY = 'ID';
 export const PREVIEW_COOKIE = 'solivagant_toko';
 export const PREVIEW_PARAM = 'toko';
 
+// The connection's country, handed to the page (30 Nov 2026). The English shop asked every buyer to find their
+// country in a list of 200 before it would show a shipping figure — while this file already knew the answer.
+// A session cookie, two letters, readable by the page; the page uses it only to pre-select the destination
+// (utils/shippingDestination.js), and the buyer can change it.
+export const COUNTRY_COOKIE = 'solivagant_country';
+
+/** The Set-Cookie header for a known country, or '' when the edge did not name one. */
+export const countryCookie = (country = '') => {
+  const code = String(country || '').trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(code) ? `${COUNTRY_COOKIE}=${code}; Path=/; SameSite=Lax; Secure` : '';
+};
+
+/** The country in a Cookie header / document.cookie, or ''. */
+export const countryFromCookie = (cookie = '') => {
+  const match = new RegExp(`(?:^|;\\s*)${COUNTRY_COOKIE}=([A-Za-z]{2})(?:;|$)`).exec(String(cookie || ''));
+  return match ? match[1].toUpperCase() : '';
+};
+
 // The shop pages each shop has, by first path segment. '' is the home page.
 const SHOP_PAGES = new Set([
   '', 'home', 'catalog', 'products', 'articles', 'about', 'bespoke', 'journal', 'help', 'reviews', 'cart', 'checkout',

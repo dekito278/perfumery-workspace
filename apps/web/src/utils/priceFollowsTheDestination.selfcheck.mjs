@@ -372,7 +372,7 @@ for (const shop of ['id', 'en']) {
 }
 // Said only with a settled figure: "we cover US$30" over "quoted on request" is a promise about a parcel we
 // have not priced.
-assert.match(quoteBlock, /shippingUsd && shippingSupportUsd \? \(/, 'and only when there is a shipping figure to carry part of');
+assert.match(quoteBlock, /shippingUsd > 0 && shippingSupportUsd \? \(/, 'and only when there is a shipping figure to carry part of');
 for (const shop of ['id', 'en']) {
   for (const key of ['intlQuote.why', 'intlQuote.duties', 'intlQuote.support']) {
     assert.ok(MESSAGES[shop][key], `${key} is missing from the ${shop} shop`);

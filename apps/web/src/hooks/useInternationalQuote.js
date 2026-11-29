@@ -78,19 +78,23 @@ export const internationalQuoteFor = ({
   const shippingCostUsd = quote?.costUsd ?? null;
   const shippingSupportUsd = quote?.supportUsd ?? null;
   const transitDays = quote?.transitDays ?? null;
-  const totalUsd = goodsUsd && shippingUsd ? goodsUsd + shippingUsd : null;
+  // US$0 IS A FIGURE (30 Nov 2026): when the part SOLIVAGANT pays covers the whole DHL cost the shipping is
+  // free, and that is the best news this block can give. Every test here used to be "is it truthy", so a
+  // free parcel read as "no rate — quoted on request" and the order button shut. Only null means unknown.
+  const hasShipping = shippingUsd !== null;
+  const totalUsd = goodsUsd && hasShipping ? goodsUsd + shippingUsd : null;
   // What ONE MORE bottle would do to the shipping (foreign-buyer audit, 18 Nov 2026): two bottles share
   // the one 1 kg DHL box and earn the larger support, so the second bottle often ships cheaper or free —
   // which the buyer only learned from a line on the Help page. Null when it would not help; past the cap
   // the quote itself has no price, so that is null too.
-  const nextShippingUsd = shippingUsd
+  const nextShippingUsd = hasShipping
     ? (quoteInternationalShippingPrice({ countryCode: country, bottles: Math.max(1, parcelBottlesFor(bottles + 1, sets)), policy })?.usd ?? null)
     : null;
 
   // Which "no number" this is, most specific first. A size the rule was not written for is not the
   // buyer's fault and not their country's either, so it outranks both.
   let onRequest = null;
-  if (!shippingUsd) {
+  if (!hasShipping) {
     if (!onTheCard) onRequest = 'size';
     else if (!country) onRequest = 'country';
     else if (country === DESTINATION_OTHER) onRequest = 'destination';
@@ -119,7 +123,8 @@ export const internationalQuoteFor = ({
   let draftVars = null;
   if (totalUsd) {
     draftVars = {
-      destination, count: countLabel, goods: `US$${goodsUsd}`, shipping: `US$${shippingUsd}`, total: `US$${totalUsd}`, eta,
+      destination, count: countLabel, goods: `US$${goodsUsd}`,
+      shipping: shippingUsd > 0 ? `US$${shippingUsd}` : t('intlQuote.shippingFree'), total: `US$${totalUsd}`, eta,
     };
   } else if (destination) {
     draftVars = { destination, count: countLabel, goods: goodsUsd ? `US$${goodsUsd}` : '' };
@@ -133,7 +138,10 @@ export const internationalQuoteFor = ({
   return {
     country, bottles, destination, transitDays, eta,
     goodsUsd, shippingUsd, shippingCostUsd, shippingSupportUsd, totalUsd, onRequest,
-    nextShippingUsd: nextShippingUsd !== null && nextShippingUsd <= shippingUsd ? nextShippingUsd : null,
+    // Nothing to promise when the shipping is already free: "one more bottle costs no extra shipping" is
+    // only worth saying while there IS shipping to compare with.
+    nextShippingUsd: nextShippingUsd !== null && shippingUsd > 0 && nextShippingUsd <= shippingUsd ? nextShippingUsd : null,
+    shippingFree: hasShipping && shippingUsd === 0,
     settled: Boolean(totalUsd), draftVars, needsDestination, sets, setsNeedBottle: sets > 0 && !bottles,
   };
 };

@@ -48,7 +48,7 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
   const price = fromCart ? quote.goodsUsd : ownPrice;
   const {
     country, bottles, setCountry, setBottles,
-    goodsUsd, shippingUsd, shippingSupportUsd, totalUsd, onRequest, bottleSizeLabel, eta, nextShippingUsd, sets = 0,
+    goodsUsd, shippingUsd, shippingCostUsd, shippingSupportUsd, totalUsd, onRequest, bottleSizeLabel, eta, nextShippingUsd, sets = 0,
   } = fromCart ? { ...quote, setBottles: null, bottleSizeLabel: `${SHIPPING_RATE_BOTTLE_SIZE_ML} ml` } : own;
   // A STABLE id for the country picker, not a useId one: the order buttons on this page send a buyer who
   // has not chosen yet to this control, and they find it by id.
@@ -141,7 +141,11 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           <dd className="font-semibold text-ng-bone">
             {/* Three different "no number" cases, each saying WHICH one it is. "Quote on request" with no
                 reason reads as a refusal; with a reason it reads as a next step. */}
-            {shippingUsd ? `US$${shippingUsd}` : t(`intlQuote.onRequest.${onRequest || 'country'}`, { count: maxBottles + 1 })}
+            {shippingUsd > 0
+              ? `US$${shippingUsd}`
+              : shippingUsd === 0
+                ? t('intlQuote.shippingFree')
+                : t(`intlQuote.onRequest.${onRequest || 'country'}`, { count: maxBottles + 1 })}
           </dd>
         </div>
       </dl>
@@ -151,9 +155,16 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           either US$85 or US$55; "DHL US$115, we pay US$30, you pay US$85" cannot be misread.
           Shown only with a settled figure — "we cover US$30" over "quoted on request" is a promise about a
           parcel we have not priced. */}
-      {shippingUsd && shippingSupportUsd ? (
+      {shippingUsd > 0 && shippingSupportUsd ? (
         <p className="mt-1 text-xs font-semibold leading-relaxed text-ng-bone">
           {t('intlQuote.support', { amount: shippingSupportUsd, full: shippingUsd + shippingSupportUsd, net: shippingUsd })}
+        </p>
+      ) : null}
+      {/* Free shipping says who is paying for it (30 Nov 2026): "Free" alone reads as a mistake on a parcel
+          crossing a border; "DHL charges US$65, we pay all of it" reads as the offer it is. */}
+      {shippingUsd === 0 && shippingCostUsd ? (
+        <p className="mt-1 text-xs font-semibold leading-relaxed text-ng-bone">
+          {t('intlQuote.supportAll', { full: shippingCostUsd })}
         </p>
       ) : null}
 
@@ -175,9 +186,11 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           cheaper second bottle was a line on the Help page. Said here, where the total is decided. */}
       {totalUsd && nextShippingUsd !== null && nextShippingUsd !== undefined ? (
         <p className="mt-2 border-l-2 border-ng-ember pl-3 text-xs font-semibold leading-relaxed text-ng-bone">
-          {nextShippingUsd < shippingUsd
-            ? t('intlQuote.nextCheaper', { from: shippingUsd, to: nextShippingUsd })
-            : t('intlQuote.nextSame')}
+          {nextShippingUsd === 0
+            ? t('intlQuote.nextFree')
+            : nextShippingUsd < shippingUsd
+              ? t('intlQuote.nextCheaper', { from: shippingUsd, to: nextShippingUsd })
+              : t('intlQuote.nextSame')}
         </p>
       ) : null}
       {/* Paying a stranger abroad by transfer feels like a risk; say when money moves (same audit). */}

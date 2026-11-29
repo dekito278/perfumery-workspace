@@ -29,7 +29,7 @@ assert.match(pdp, /addCount > 1 && exportPrice\s*\? t\('pdp\.addManyToCartWithPr
 for (const language of ['id', 'en']) assert.match(MESSAGES[language]['pdp.addManyToCartWithPrice'], /\{count\}[\s\S]*\{price\}/);
 
 // --- 2 ----------------------------------------------------------------------------------------------------
-assert.match(read('pages', 'InternationalCartPage.jsx'), /\{lines\.length && !needsDestination \? <p[^>]*>\{t\(quote\?\.shippingUsd \? 'cart\.intl\.howItWorks' : 'cart\.intl\.howItWorksAsk'\)\}/,
+assert.match(read('pages', 'InternationalCartPage.jsx'), /\{lines\.length && !needsDestination \? <p[^>]*>\{t\(quote\?\.settled \? 'cart\.intl\.howItWorks' : 'cart\.intl\.howItWorksAsk'\)\}/,
   'how the WhatsApp order works is said once a country is chosen');
 
 // --- 3 ----------------------------------------------------------------------------------------------------

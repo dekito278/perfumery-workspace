@@ -27,8 +27,8 @@ for (const country of ['SG', 'US', 'GB', 'DE', 'AU', 'AE']) {
 const hook = read('hooks', 'useInternationalQuote.js');
 // (Counted as a parcel since 18 Nov 2026, so discovery sets riding along are included.)
 assert.match(hook, /quoteInternationalShippingPrice\(\{ countryCode: country, bottles: Math\.max\(1, parcelBottlesFor\(bottles \+ 1, sets\)\), policy \}\)/);
-assert.match(hook, /nextShippingUsd: nextShippingUsd !== null && nextShippingUsd <= shippingUsd \? nextShippingUsd : null/,
-  'only ever said when one more bottle makes shipping cheaper or free — never when it costs more');
+assert.match(hook, /nextShippingUsd: nextShippingUsd !== null && shippingUsd > 0 && nextShippingUsd <= shippingUsd \? nextShippingUsd : null/,
+  'only ever said when one more bottle makes shipping cheaper or free — never when it costs more, and not once it is already free');
 const quote = read('components', 'storefront', 'InternationalShippingQuote.jsx');
 assert.match(quote, /t\('intlQuote\.nextCheaper', \{ from: shippingUsd, to: nextShippingUsd \}\)/);
 assert.match(quote, /t\('intlQuote\.nextSame'\)/);

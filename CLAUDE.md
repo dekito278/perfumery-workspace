@@ -36,6 +36,12 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   abroad → `/en` (US$, no member, no rupiah anywhere), Indonesia → `/`. No ID/EN switch on the pages. Robots,
   order pages (payment, pay, track, invoices), Studio and login are never moved. Dekito previews the other
   shop with `?toko=en` / `?toko=id` (cookie, 30 days); `?toko=auto` turns it back on.
+- Abroad pricing (Dekito, 30 Nov 2026, SQL `20261130090000_abroad_prices_and_shipping_support.sql`): bottles
+  +US$5 (85 / 99 / 145 / 165 / 190; sets unchanged), stored as dollars × 16.500 — a whole-dollar amount shows
+  as itself (`usdPriceFor`), anything else rounds up to US$5. The shop carries US$45 of DHL for one bottle,
+  US$65 for two or more (Studio → Ekspor). US$0 shipping is a real figure and reads "Free". The destination
+  is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
+  product page says the delivered total under the price. Guard: `abroadLandedPrice`.
 - "Cara jadi member" opens WhatsApp ("saya mau jadi member"); Dekito replies with a code (Indonesian shop only).
 - Free vial: one per bottle, at most 3 per order, each a different scent (18 Nov 2026); server enforces it.
 - Discovery sets (category "Discovery Set", `src/utils/discoverySet.js`): Set I–III Rp199.000 / US$35, Set IV
