@@ -23,6 +23,15 @@ export const BRAND_PROFILE = {
   concentration: 'Eau de Parfum',
   sizeMl: 30,
   website: 'https://www.solivagantscent.com',
+  // Dekito's account, without the @. Empty = no Instagram link anywhere (footer, welcome card): a guessed
+  // handle sends buyers to someone else's page.
+  instagram: '',
+};
+
+/** https://www.instagram.com/<handle>/, or '' while no handle is stated. */
+export const instagramUrl = (handle = BRAND_PROFILE.instagram) => {
+  const clean = String(handle || '').trim().replace(/^@/, '');
+  return clean ? `https://www.instagram.com/${clean}/` : '';
 };
 
 /** "Bogor, Indonesia" once the city is known; "Indonesia" until then. Never a stray comma. */

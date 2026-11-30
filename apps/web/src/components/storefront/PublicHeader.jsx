@@ -2,6 +2,7 @@ import React, {useEffect, useState, useRef, useCallback} from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { X, Menu, ShoppingBag } from 'lucide-react';
 import BackToTop from '@/components/storefront/BackToTop.jsx';
+import WelcomeCard from '@/components/storefront/WelcomeCard.jsx';
 import { useCart } from '@/hooks/useCart.js';
 import { useAuth } from '@/contexts/AuthContext.jsx';
 import { storefrontCategories } from '@/data/storefront.js';
@@ -238,6 +239,7 @@ const PublicHeader = () => {
       )}
 
       <BackToTop />
+      <WelcomeCard />
     </div>
   );
 };

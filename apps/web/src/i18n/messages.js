@@ -349,6 +349,14 @@ export const MESSAGES = {
     'imm.videoPause': 'Jeda video',
     'nav.info': 'Info',
     'nav.whatsapp': 'Chat di WhatsApp',
+    'nav.instagram': 'Ikuti di Instagram',
+    // The card a first-time visitor sees once (Dekito, 1 Dec 2026): the free vial, because buying perfume
+    // you cannot smell is the hesitation, and the Instagram account so people know it exists.
+    'firstVisit.title': 'Baru pertama mampir?',
+    'firstVisit.body': 'Setiap botol dapat satu vial 2 ml gratis, aroma lain pilihanmu. Jadi sekali pesan, kamu kenalan dengan dua wangi.',
+    'firstVisit.cta': 'Lihat semua parfum',
+    'firstVisit.instagram': 'Intip kami di Instagram',
+    'firstVisit.close': 'Tutup',
 
     // The payment page had no way out of it. Bank number, exact amount, a mandatory upload — and not one
     // link to a human, on the single screen where money actually moves. Everywhere else in this shop the
@@ -1602,6 +1610,12 @@ export const MESSAGES = {
     'imm.videoPause': 'Pause the video',
     'nav.info': 'Info',
     'nav.whatsapp': 'Chat on WhatsApp',
+    'nav.instagram': 'Follow on Instagram',
+    'firstVisit.title': 'First time here?',
+    'firstVisit.body': 'Every bottle comes with a free 2 ml vial of another scent you pick, so one order introduces you to two.',
+    'firstVisit.cta': 'See all perfumes',
+    'firstVisit.instagram': 'Find us on Instagram',
+    'firstVisit.close': 'Close',
 
     'pay.stuck': 'Something wrong? Message us',
     'pay.stuckDraft': 'Hello SOLIVAGANT, I have a question about payment for order {order}.',
