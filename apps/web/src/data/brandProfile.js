@@ -23,9 +23,9 @@ export const BRAND_PROFILE = {
   concentration: 'Eau de Parfum',
   sizeMl: 30,
   website: 'https://www.solivagantscent.com',
-  // Dekito's account, without the @. Empty = no Instagram link anywhere (footer, welcome card): a guessed
-  // handle sends buyers to someone else's page.
-  instagram: '',
+  // Dekito's account, without the @ (stated by Dekito, 1 Dec 2026). Empty = no Instagram link anywhere
+  // (footer, welcome card): a guessed handle sends buyers to someone else's page.
+  instagram: 'scentsoli',
 };
 
 /** https://www.instagram.com/<handle>/, or '' while no handle is stated. */
