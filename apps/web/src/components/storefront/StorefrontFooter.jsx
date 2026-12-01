@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { buildWhatsAppCheckoutUrl, getStorefrontWhatsAppNumber } from '@/services/cartService.js';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useReviewStats } from '@/hooks/useReviews.js';
+import { instagramUrl } from '@/data/brandProfile.js';
 
 
 // `key` is what the code branches on — the WhatsApp link hangs off the info column — and it must not be
@@ -39,6 +40,7 @@ const StorefrontFooter = () => {
   const siteFacts = useSiteFacts();
   // One source for the number. Rendered only when configured — a wa.me link with no recipient is a dead end.
   const whatsapp = getStorefrontWhatsAppNumber();
+  const instagram = instagramUrl();
   const reviewStats = useReviewStats();
   const hasReviews = Object.values(reviewStats).some((stats) => stats.count > 0);
   return (
@@ -58,6 +60,9 @@ const StorefrontFooter = () => {
               ))}
               {col.key === 'info' && whatsapp ? (
                 <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="ng-link">{t('nav.whatsapp')}</a>
+              ) : null}
+              {col.key === 'info' && instagram ? (
+                <a href={instagram} target="_blank" rel="noopener noreferrer" className="ng-link">{t('nav.instagram')}</a>
               ) : null}
             </div>
           ))}

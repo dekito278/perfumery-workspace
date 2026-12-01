@@ -1893,3 +1893,83 @@ body:has(.solivagant-editorial-home, .ng-scope) [data-sonner-toaster] [data-sonn
   background: var(--ng-bone);
   color: var(--ng-ink);
 }
+
+/* The first-visit card (WelcomeCard.jsx): a corner card, not a modal. Bottom-left on a wide screen so it
+   never meets the back-to-top button on the right; full width above the buy bar on a phone. */
+.ng-welcome {
+  position: fixed;
+  left: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 55;
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px 20px 18px;
+  border: 1px solid var(--ng-line-strong);
+  background: var(--ng-card);
+  color: var(--ng-bone);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  animation: ng-welcome-in 0.35s ease both;
+}
+
+@keyframes ng-welcome-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-welcome { animation: none; }
+}
+
+.ng-welcome__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ng-dust);
+  cursor: pointer;
+}
+
+.ng-welcome__close:hover { color: var(--ng-bone); }
+
+.ng-welcome__title {
+  margin: 0 36px 8px 0;
+  font-family: var(--ng-font-display);
+  font-size: 24px;
+  line-height: 1.15;
+}
+
+.ng-welcome__body {
+  margin: 0 0 16px;
+  color: var(--ng-dust);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ng-welcome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+@media (max-width: 899px) {
+  .ng-welcome {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+}
+
+body:has(.ng-buybar.is-visible) .ng-welcome {
+  bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+/* On a phone the card spans the width, so the round back-to-top button would sit on its corner. */
+@media (max-width: 899px) {
+  body:has(.ng-welcome) .back-to-top { display: none; }
+}
