@@ -226,7 +226,7 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
   assert.equal(two.shippingUsd, 65, 'and the same for two');
   const free = ask({ country: 'US', bottles: 7, price: 1260000 });
   assert.equal(free.goodsUsd, 560);
-  assert.ok(free.shippingUsd === null || free.shippingUsd === 0, 'US$560 is never charged the flat fee');
+  assert.equal(free.shippingUsd, 0, 'US$560 ships free, past the bottle cap too');
   const six = ask({ country: 'US', bottles: 6, price: 1650000 });
   assert.equal(six.goodsUsd, 600);
   assert.equal(six.shippingUsd, 0, 'US$600 of perfume ships free');
@@ -243,8 +243,10 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
   assert.equal(unanswered.totalUsd, null, 'and it must not print a total it cannot know');
   assert.equal(ask({ country: DESTINATION_OTHER, bottles: 1 }).onRequest, 'destination',
     'a destination the sheet does not name must say so, not blame the bottle count');
-  assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1 }).onRequest, 'bottles',
-    'past the last bracket the reason is the quantity');
+  assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, price: 500000 }).onRequest, 'bottles',
+    'past the last bracket, under the free threshold, the reason is the quantity');
+  assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1 }).shippingUsd, 0,
+    'and past it with US$560 of perfume the parcel is simply free');
   // THE SIZE THE RULE WAS WRITTEN FOR. Every bottle in the shop is 30 ml today, which is why this rule
   // would otherwise be invisible: a 50 ml added next month would be quoted 30 ml freight as a published
   // promise rather than a figure Dekito reads with both tables in view.
@@ -264,7 +266,7 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
   assert.equal(settled.draft.vars.total, `US$${settled.totalUsd}`, 'and the total in the message must be the total on the screen');
   assert.equal(settled.draft.vars.shipping, `US$${settled.shippingUsd}`);
   assert.equal(settled.draft.vars.goods, `US$${settled.goodsUsd}`);
-  assert.equal(ask({ country: 'DE', bottles: 7 }).draft?.key, 'export.waDraftDestination',
+  assert.equal(ask({ country: 'DE', bottles: 7, price: 500000 }).draft?.key, 'export.waDraftDestination',
     'a known destination with no rate must still name the destination — that is half the question answered');
   assert.equal(ask({ country: '', bottles: 1 }).draft, null,
     'and with nothing chosen there is no quote to send, so the caller\'s own price line stands');
@@ -326,7 +328,8 @@ assert.match(read('components', 'storefront', 'InternationalShippingQuote.jsx'),
 {
   const states = [
     ['a settled basket', { country: 'DE', bottles: 2, goodsUsd: 160 }],
-    ['more bottles than the rule prices', { country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, goodsUsd: 560 }],
+    ['more bottles than the rule prices', { country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, goodsUsd: 350 }],
+    ['more bottles, free by the threshold', { country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, goodsUsd: 560 }],
     ['a line with no export price', { country: 'DE', bottles: 2, goodsUsd: null }],
     ['a destination the sheet does not list', { country: DESTINATION_OTHER, bottles: 1, goodsUsd: 80 }],
     ['a size the rule was not written for', { country: 'DE', bottles: 1, goodsUsd: 80, onTheCard: false }],

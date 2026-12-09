@@ -62,12 +62,21 @@ export const quoteInternationalShippingPrice = ({ countryCode, bottles, goodsUsd
   const tier = count <= settings.maxQuotedBottles ? parcelTierFor(count) : null;
   // A weight the sheet has no row for prices at Rp 0, which would print as free shipping. Asked instead.
   const costIdr = tier ? shippingCostIdr(zone, tier.kg) : 0;
+  const chargedUsd = flatShippingUsdFor(goodsUsd, settings);
   if (!tier || !costIdr) {
+    // FREE IS FREE PAST THE CAP. The cap exists because the shop cannot cost a parcel that big from the
+    // sheet — but a buyer whose perfume reached the threshold was promised free shipping, and "ask us"
+    // would break that promise on exactly the largest order. Only the shop's own cost is left unknown.
+    if (chargedUsd === 0) {
+      return {
+        region: region.key, regionLabel: region.label, zone, tierLabel: '', bottles: count,
+        costIdr: 0, costUsd: null, supportUsd: null, usd: 0, transitDays: SHIPPING_TRANSIT_DAYS[zone] || null,
+      };
+    }
     return { region: region.key, regionLabel: region.label, zone, bottles: count, usd: null, onRequest: 'bottles' };
   }
 
   const costUsd = up5(costIdr / settings.costRateIdr);
-  const chargedUsd = flatShippingUsdFor(goodsUsd, settings);
   // What the shop pays on top of what the buyer pays. Zero when the flat fee covers the carrier (near
   // Asia), never negative: a fee above the cost is margin, not a subsidy to print.
   const supportUsd = Math.max(0, costUsd - chargedUsd);

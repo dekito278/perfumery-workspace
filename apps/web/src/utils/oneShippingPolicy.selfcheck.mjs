@@ -64,6 +64,14 @@ try {
   assert.equal(quote(raised, 7).costUsd, quote(raised, 8).costUsd, 'seven and eight ride in the same four boxes');
   assert.equal(quote(raised, 7).usd, 65, 'and the buyer still pays the flat fee');
   assert.equal(quote(raised, 9).onRequest, 'bottles', 'and past the new cap it asks again');
+  // Free is free past the cap: a big order that reached the threshold was promised free shipping, and
+  // "ask us on WhatsApp" would take that back on the largest order the shop gets.
+  const sevenFree = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 595 });
+  assert.equal(sevenFree.usd, 0, 'seven bottles worth US$595 ship free, not "on request"');
+  assert.equal(sevenFree.onRequest, undefined);
+  assert.equal(sevenFree.costUsd, null, 'only the shop\'s own cost is left to check by hand');
+  assert.equal(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 499 }).onRequest, 'bottles',
+    'under the threshold, past the cap still asks');
   // A typo cannot open the gate wide or shut it: clamped to the migration's 1–24.
   assert.equal(normalizeExportShippingPolicy({ maxQuotedBottles: 500 }).maxQuotedBottles, 24);
   assert.equal(normalizeExportShippingPolicy({ max_quoted_bottles: 0 }).maxQuotedBottles, 1);

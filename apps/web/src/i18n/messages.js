@@ -377,7 +377,7 @@ export const MESSAGES = {
     'why.member.title': 'Harga member',
     'why.member.body': 'Harga di sini sudah di bawah marketplace. Punya kode member dari komunitasmu, atau sudah pernah belanja di sini? Setiap harga di katalog turun lagi — potongan yang biasanya jadi biaya marketplace, jadi milikmu.',
     'why.member.cta': 'Cara jadi member',
-    'why.intl.title': 'Sebagian ongkir kami tanggung',
+    'why.intl.title': 'Satu ongkir ke semua negara',
     'why.intl.body': 'Setiap pesanan luar negeri dikirim lewat DHL dengan satu ongkir flat ke semua negara, gratis untuk pesanan besar. Pilih negara di halaman produk mana pun, totalnya langsung terlihat.',
     'why.intl.cta': 'Lihat koleksi',
     'why.atelier.title': 'Langsung dari perfumer',
@@ -1323,7 +1323,7 @@ export const MESSAGES = {
     // instruction with nowhere to follow it. Different sentence, true one: what the code is for, and what
     // an international buyer gets instead.
     'welcome.voucherEyebrow': 'THE CODE ON YOUR CARD',
-    'welcome.voucherBody': 'The code on the card belongs to orders placed inside Indonesia. From anywhere else we arrange the order with you on WhatsApp, and the price you are quoted already has the shipping in it.',
+    'welcome.voucherBody': 'The code on the card belongs to orders placed inside Indonesia. From anywhere else we arrange the order with you on WhatsApp, and the total we quote you already includes the shipping.',
 
     'pdp.loading': 'Loading product…',
     'boot.needsJs': "The shop needs JavaScript to show the perfumes and the cart.",
@@ -1637,7 +1637,7 @@ export const MESSAGES = {
     // The card an international visitor sees in that first slot. The member discount is an
     // Indonesian-order thing, so promising it here — or linking to a sign-in that does nothing for them —
     // would be the bait-and-switch the export panel exists to prevent.
-    'why.intl.title': 'Shipping, partly on us',
+    'why.intl.title': 'One shipping rate, everywhere',
     'why.intl.body': 'Every international order ships by DHL at one flat rate to every country, free on larger orders. Choose your country on any product page and the total appears straight away.',
     'why.intl.cta': 'Browse the collection',
     'why.atelier.title': 'Straight from the perfumer',
@@ -1654,7 +1654,7 @@ export const MESSAGES = {
     'home.eyebrow': 'ARTISAN PERFUME BY DEKITO',
     'home.heroTitle': 'Scent as an\nobject of memory.',
     'home.lead': 'Quiet olfactory work made from raw materials, memory, and ritual.',
-    'home.note': "Blended by hand in Bogor, Indonesia. Sent worldwide by DHL — part of the shipping is on us.",
+    'home.note': "Blended by hand in Bogor, Indonesia. Sent worldwide by DHL at one flat rate, free on larger orders.",
     'home.shippingCta': 'Shipping & payment',
     'home.seeCollection': 'See the collection',
     'home.seeAll': 'See all',
