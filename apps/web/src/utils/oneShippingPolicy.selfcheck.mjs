@@ -187,3 +187,12 @@ try {
 } finally {
   try { unlinkSync(shimPath); } catch { /* already gone */ }
 }
+
+// FLAT MEANS FLAT (Dekito, 10 Dec 2026: "kami tanggung"). DHL's remote-area (ODA) fee is the shop's cost,
+// never a buyer's extra: no buyer text may promise a flat rate and then mention a surcharge.
+{
+  const messages = readFileSync(join(src, 'i18n', 'messages.js'), 'utf8');
+  for (const word of [/remote[- ]area/i, /surcharge/i, /alamat terpencil/i]) {
+    assert.ok(!word.test(messages), `buyer text mentions a remote-area extra (${word}) — the shop carries it now`);
+  }
+}

@@ -41,7 +41,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   as itself (`usdPriceFor`), anything else rounds up to US$5. Shipping abroad is FLAT (Dekito, 10 Dec 2026,
   copied from homhaute): US$65 an order to every country, any number of bottles, free from US$500 of perfume
   (`exportShippingPolicy.js`; Studio → Ekspor once SQL `20261210090000_flat_abroad_shipping.sql` has run).
-  The per-zone DHL cost is still computed, only as what the shop carries. US$0 shipping is a real figure and reads "Free". The destination
+  The per-zone DHL cost is still computed, only as what the shop carries. US$0 shipping is a real figure and reads "Free". DHL's remote-area (ODA) fee is the shop's cost, never charged or mentioned to buyers (Dekito, 10 Dec 2026). The destination
   is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
   product page says the delivered total under the price. Guard: `abroadLandedPrice`.
 - "Cara jadi member" opens WhatsApp ("saya mau jadi member"); Dekito replies with a code (Indonesian shop only).
