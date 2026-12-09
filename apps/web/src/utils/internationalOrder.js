@@ -53,12 +53,13 @@ export const quoteInternationalOrder = ({ country = '', lines = [], policy = nul
   }
 
   const bottles = priced.reduce((sum, line) => sum + line.quantity, 0);
-  const shipping = quoteInternationalShippingPrice({ countryCode: code, bottles, policy });
-  if (!shipping?.usd) {
+  const goodsUsd = priced.reduce((sum, line) => sum + line.lineUsd, 0);
+  const shipping = quoteInternationalShippingPrice({ countryCode: code, bottles, goodsUsd, policy });
+  // US$0 is a price (free from the threshold); only a missing figure is "ask us".
+  if (shipping?.usd === null || shipping?.usd === undefined) {
     return { ok: false, reason: 'Shipping for this parcel is quoted by message. Please ask us on WhatsApp.' };
   }
 
-  const goodsUsd = priced.reduce((sum, line) => sum + line.lineUsd, 0);
   const totalUsd = goodsUsd + shipping.usd;
   return {
     ok: true,

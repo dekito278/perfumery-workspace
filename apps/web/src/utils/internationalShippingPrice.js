@@ -1,5 +1,6 @@
-// What we CHARGE for an international parcel: the carrier's cost for its weight, less what SOLIVAGANT
-// carries.
+// What we CHARGE for an international parcel: one flat fee per order, free once the perfume reaches a
+// threshold (Dekito, 10 Dec 2026 — exportShippingPolicy.js). The carrier's cost for the parcel's weight is
+// still priced here, but only as what the shop pays (`costUsd`, `supportUsd`), never as the buyer's figure.
 //
 // Separate from exportShipping.js on purpose. That file answers "what will the carrier bill us" for an
 // arbitrary weight and address, with the remote-area fee and the rest. This one answers "what does the
@@ -9,7 +10,7 @@
 // The limits are answers, not gaps: more bottles than the policy's cap, and any destination the carrier's zone sheet
 // does not name, are quoted on request. Returning a number there would be inventing a price.
 import { EXPORT_PACKAGE_RATES } from '../data/exportRates.js';
-import { normalizeExportShippingPolicy, supportUsdFor } from './exportShippingPolicy.js';
+import { normalizeExportShippingPolicy, flatShippingUsdFor } from './exportShippingPolicy.js';
 import {
   SHIPPING_RATE_TIERS,
   parcelTierFor,
@@ -26,15 +27,6 @@ export const shippingTierFor = (bottles) => (
   SHIPPING_RATE_TIERS.find((tier) => bottles <= tier.maxBottles) || null
 );
 
-/**
- * What SOLIVAGANT carries, by count: one bottle, or two and more.
- *
- * ON THE SHIPPED DEFAULTS. Since 2026-10-21 the two amounts are a policy row Dekito can edit, so
- * anything pricing a real parcel must call supportUsdFor with the loaded policy instead — this is kept
- * because a guard asserts the default pair, and delegating means there is still one implementation.
- */
-export const shippingSupportUsd = (bottles) => supportUsdFor(bottles);
-
 /** The carrier's rupiah for a zone at a weight bracket, straight off the PACKAGE table. */
 export const shippingCostIdr = (zone, kg) => {
   const row = EXPORT_PACKAGE_RATES.find((entry) => entry[0] === kg);
@@ -43,11 +35,13 @@ export const shippingCostIdr = (zone, kg) => {
 };
 
 /**
+ * @param goodsUsd  the perfume in the parcel, in dollars — decides whether shipping is free. Leave it out
+ *                  and the flat fee applies.
  * @returns null for a domestic or empty destination; otherwise
  *   { region, regionLabel, zone, tierLabel, bottles, costIdr, costUsd, supportUsd, usd, transitDays } — a price
  *   { region, regionLabel, zone, bottles, usd: null, onRequest: 'bottles' | 'destination' }
  */
-export const quoteInternationalShippingPrice = ({ countryCode, bottles, policy = null } = {}) => {
+export const quoteInternationalShippingPrice = ({ countryCode, bottles, goodsUsd = 0, policy = null } = {}) => {
   const code = String(countryCode || '').trim().toUpperCase();
   if (!code || code === 'ID') return null;
 
@@ -73,12 +67,10 @@ export const quoteInternationalShippingPrice = ({ countryCode, bottles, policy =
   }
 
   const costUsd = up5(costIdr / settings.costRateIdr);
-  const supportUsd = supportUsdFor(count, settings);
-  // FLOORED AT ZERO. Until the subsidy was editable it could not exceed the freight — zone 1 at one kilo
-  // costs US$55 against a US$50 subsidy — so the subtraction had no floor and did not need one. A
-  // subsidy typed higher than the carrier's rate would have produced a NEGATIVE shipping line, which
-  // reduces the total: the shop paying the buyer to receive a parcel.
-  const chargedUsd = Math.max(0, costUsd - supportUsd);
+  const chargedUsd = flatShippingUsdFor(goodsUsd, settings);
+  // What the shop pays on top of what the buyer pays. Zero when the flat fee covers the carrier (near
+  // Asia), never negative: a fee above the cost is margin, not a subsidy to print.
+  const supportUsd = Math.max(0, costUsd - chargedUsd);
   return {
     region: region.key,
     regionLabel: region.label,

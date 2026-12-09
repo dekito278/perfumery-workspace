@@ -2,8 +2,9 @@
 //
 // Foreign-buyer audit, 18 Nov 2026 — what made the English shop feel "not worth it", and the four things
 // done about it without touching a price:
-//   A. one bottle to Europe paid more shipping (US$85) than perfume (US$80), while a second bottle shares
-//      the same 1 kg DHL box and ships cheaper — said only on the Help page. Now said under the total.
+//   A. one bottle to Europe paid more shipping (US$85) than perfume (US$80), and what lowers it was said
+//      only on the Help page. Now said under the total — since the flat rule (10 Dec 2026), as how much
+//      more perfume makes the shipping free.
 //   B. paying a stranger abroad by transfer feels risky: the total now says nothing is charged on the site.
 //   C. the English home showed three Indonesian journal notes.
 //   D. the English home opened on the US$160 bottle; it now leads with what can be bought, gentlest first.
@@ -18,24 +19,23 @@ import { MESSAGES } from '../i18n/messages.js';
 const src = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...parts) => readFileSync(join(src, ...parts), 'utf8');
 
-// A. The fact the line rests on: with the shipped policy, two bottles never cost more to ship than one.
+// A. The fact the line rests on: the gap is exactly the perfume still to add, and reaching it frees the parcel.
 for (const country of ['SG', 'US', 'GB', 'DE', 'AU', 'AE']) {
-  const one = quoteInternationalShippingPrice({ countryCode: country, bottles: 1 }).usd;
-  const two = quoteInternationalShippingPrice({ countryCode: country, bottles: 2 }).usd;
-  assert.ok(two <= one, `${country}: a second bottle would make shipping dearer (${one} → ${two}), and the line would lie`);
+  assert.equal(quoteInternationalShippingPrice({ countryCode: country, bottles: 2, goodsUsd: 340 }).usd, 65);
+  assert.equal(quoteInternationalShippingPrice({ countryCode: country, bottles: 3, goodsUsd: 340 + 160 }).usd, 0,
+    `${country}: adding the US$160 the line names must make the shipping free, or the line lies`);
 }
 const hook = read('hooks', 'useInternationalQuote.js');
-// (Counted as a parcel since 18 Nov 2026, so discovery sets riding along are included.)
-assert.match(hook, /quoteInternationalShippingPrice\(\{ countryCode: country, bottles: Math\.max\(1, parcelBottlesFor\(bottles \+ 1, sets\)\), policy \}\)/);
-assert.match(hook, /nextShippingUsd: nextShippingUsd !== null && shippingUsd > 0 && nextShippingUsd <= shippingUsd \? nextShippingUsd : null/,
-  'only ever said when one more bottle makes shipping cheaper or free — never when it costs more, and not once it is already free');
+assert.match(hook, /goodsUsd: goodsUsd \|\| 0, policy \}\)/, 'the perfume total reaches the quote, or nothing is ever free');
+assert.match(hook, /const freeShippingGap = hasShipping && shippingUsd > 0 && goodsUsd \? freeShippingGapUsd\(goodsUsd, policy\) : null;/,
+  'only said while there is shipping to save');
 const quote = read('components', 'storefront', 'InternationalShippingQuote.jsx');
-assert.match(quote, /t\('intlQuote\.nextCheaper', \{ from: shippingUsd, to: nextShippingUsd \}\)/);
-assert.match(quote, /t\('intlQuote\.nextSame'\)/);
+assert.match(quote, /\{totalUsd && freeShippingGap \? \(/);
+assert.match(quote, /t\('intlQuote\.freeGap', \{ gap: freeShippingGap \}\)/);
 // B.
 assert.match(quote, /\{totalUsd \? \(\s*<p[^>]*>\{t\('intlQuote\.payAfter'\)\}/);
 for (const lang of ['id', 'en']) {
-  for (const key of ['intlQuote.nextCheaper', 'intlQuote.nextSame', 'intlQuote.payAfter']) assert.ok(MESSAGES[lang][key], `${lang}.${key}`);
+  for (const key of ['intlQuote.freeGap', 'intlQuote.flat', 'intlQuote.flatOnly', 'intlQuote.freeOver', 'intlQuote.payAfter']) assert.ok(MESSAGES[lang][key], `${lang}.${key}`);
   assert.doesNotMatch(MESSAGES[lang]['intlQuote.payAfter'], /PayPal|card|kartu/i, 'no payment method we do not take');
 }
 // C.
@@ -47,4 +47,4 @@ const ordered = orderForAbroad([p('maskumambang', 160, 2), p('samhain', 80, 0), 
 assert.deepEqual(ordered.map((x) => x.slug), ['hug', 'animal', 'maskumambang', 'unpriced', 'samhain'],
   'in stock first, gentlest price first, ties in Dekito\'s order, unpriced after priced, sold out last');
 assert.match(home, /if \(!isInternational\) return curated;/, 'the Indonesian home keeps Dekito\'s order exactly');
-console.log('abroadWorthIt selfcheck OK (second-bottle line, pay-after line, no Indonesian notes on /en, gentlest first)');
+console.log('abroadWorthIt selfcheck OK (free-shipping gap line, pay-after line, no Indonesian notes on /en, gentlest first)');

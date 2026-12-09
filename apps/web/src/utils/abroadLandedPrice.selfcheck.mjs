@@ -1,7 +1,8 @@
 // What a buyer abroad is told about the landed price (Dekito, 30 Nov 2026: "pengen orang luar merasa worth it
 // membeli dari Indonesia"; two weeks with no enquiry from abroad, and his agency's reading was the total).
 //
-//   1. Free shipping is a figure. When the part SOLIVAGANT pays covers the whole DHL cost the charge is US$0,
+//   1. Free shipping is a figure. When the order reaches the free-shipping total (flat rule, 10 Dec 2026)
+//      the charge is US$0,
 //      and every test used to be "is it truthy" — so the best offer in the shop read "quoted on request" and
 //      shut the order button.
 //   2. The destination starts as the country the request came from (the edge's fact, not a browser guess).
@@ -23,10 +24,9 @@ const SRC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...parts) => readFileSync(join(SRC, ...parts), 'utf8');
 
 // --- 1. US$0 is a settled figure -------------------------------------------------------------------------
-const generous = { ...DEFAULT_EXPORT_SHIPPING_POLICY, supportSingleUsd: 45, supportMultipleUsd: 65 };
-const sgTwo = quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 2, policy: generous });
-assert.equal(sgTwo.usd, 0, 'two bottles to Singapore ship free once the shop carries US$65');
-assert.equal(sgTwo.costUsd, 65);
+const sgThree = quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 3, goodsUsd: 500, policy: DEFAULT_EXPORT_SHIPPING_POLICY });
+assert.equal(sgThree.usd, 0, 'US$500 of perfume to Singapore ships free');
+assert.equal(sgThree.costUsd, 85, 'and the shop pays the whole DHL cost');
 const hook = read('hooks', 'useInternationalQuote.js');
 assert.match(hook, /const hasShipping = shippingUsd !== null;/);
 assert.match(hook, /const totalUsd = goodsUsd && hasShipping \? goodsUsd \+ shippingUsd : null;/, 'a free parcel still has a total');
@@ -35,8 +35,7 @@ assert.doesNotMatch(hook, /goodsUsd && shippingUsd \?/, 'truthiness would read U
 assert.match(hook, /shipping: shippingUsd > 0 \? `US\$\$\{shippingUsd\}` : t\('intlQuote\.shippingFree'\)/, 'the WhatsApp order says Free, not US$0');
 const block = read('components', 'storefront', 'InternationalShippingQuote.jsx');
 assert.match(block, /shippingUsd === 0\s*\? t\('intlQuote\.shippingFree'\)/);
-assert.match(block, /t\('intlQuote\.supportAll', \{ full: shippingCostUsd \}\)/, 'free shipping says who pays for it');
-assert.match(block, /nextShippingUsd === 0\s*\? t\('intlQuote\.nextFree'\)/);
+assert.match(block, /t\('intlQuote\.freeOver', \{ freeFrom: freeFromUsd \}\)/, 'free shipping says why it is free');
 
 // --- 2. The destination starts where the request came from -------------------------------------------------
 assert.equal(countryCookie('sg'), `${COUNTRY_COOKIE}=SG; Path=/; SameSite=Lax; Secure`);
@@ -60,6 +59,8 @@ assert.match(price, /bottleMillilitres\(size\) === SHIPPING_RATE_BOTTLE_SIZE_ML/
 assert.match(price, /t\('intl\.delivered', \{ country: countryNameFor\(country, region\), total: usd \+ delivered\.usd, goods: usd, shipping: delivered\.usd \}\)/);
 assert.match(price, /stock === null \|\| Number\(stock\) >= 2/, 'the second bottle is offered only when there is one');
 assert.match(price, /two\.usd < delivered\.usd \? two\.usd : null/, 'and only when it really ships for less');
+assert.match(price, /bottles: 1, goodsUsd: usd, policy/, 'one bottle is quoted with its own price, so a dear bottle can ship free');
+assert.match(price, /bottles: 2, goodsUsd: usd \* 2, policy/, 'and two with twice it');
 
 // --- 4. Whole dollars stay whole ---------------------------------------------------------------------------
 assert.equal(usdPriceFor(99 * USD_PRICE_RATE), 99, 'US$99 was set as 99');

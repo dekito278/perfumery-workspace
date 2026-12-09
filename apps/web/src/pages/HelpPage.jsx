@@ -7,6 +7,7 @@ import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import AskAtelierButton from '@/components/storefront/AskAtelierButton.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useSiteFacts } from '@/hooks/useSiteFacts.js';
+import { useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
 import { checkoutCourierOptions } from '@/hooks/useCheckoutFlow.js';
 import { checkoutPaymentMethods } from '@/services/cartService.js';
 import { PAYMENT_RESERVATION_TTL_HOURS } from '@/services/orderService.js';
@@ -31,6 +32,7 @@ const Section = ({ id, title, children }) => (
 
 const HelpContent = () => {
   const { t, isInternational } = useTranslate();
+  const { flatUsd, freeFromUsd } = useExportShippingPolicy();
   const facts = useSiteFacts();
   const hasDoku = checkoutPaymentMethods.some((method) => method.provider === 'doku');
   const couriers = checkoutCourierOptions.map((courier) => courier.label).join(', ');
@@ -61,7 +63,7 @@ const HelpContent = () => {
           {/* What a buyer abroad worries about before paying a stranger (second audit, 13 Nov 2026): duties —
               the cart's own sentence, word for word — and why a second bottle can ship for less. */}
           {isInternational ? <p className="m-0">{t('intlQuote.duties')}</p> : null}
-          {isInternational ? <p className="m-0">{t('help.shipEnShare')}</p> : null}
+          {isInternational ? <p className="m-0">{t('help.shipEnShare', { flat: flatUsd, freeFrom: freeFromUsd })}</p> : null}
           {facts.dispatchDays ? <p className="m-0">{t('help.dispatch', { days: facts.dispatchDays })}</p> : null}
           <p className="m-0">{t('help.vial')}</p>
         </Section>

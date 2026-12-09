@@ -110,10 +110,13 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
   // One carrier, DHL, off the sheet Dekito handed over. A country that is not on the zone sheet gets no
   // total at all — deliberate, and the manual field below is the answer to it.
   const quote = quoteExportShipping({ countryCode, weightGram, outsideDeliveryArea });
-  // What the buyer is CHARGED: the carrier's rate for the bracket, less the support SOLIVAGANT carries
-  // (internationalShippingRates.js). Written for 30 ml bottles, so a cart holding other sizes is counted
+  // What the buyer is CHARGED: the flat fee, or nothing from the threshold (exportShippingPolicy.js). Written for 30 ml bottles, so a cart holding other sizes is counted
   // but flagged rather than quietly quoted at a price the rule never covered.
-  const priceCard = quoteInternationalShippingPrice({ countryCode, bottles, policy: shippingPolicy });
+  // The perfume in dollars, the way the shop rounds it: the flat rule waives shipping from a threshold.
+  const goodsUsd = lines.reduce((sum, line) => (
+    line.product ? sum + usdPriceFor(line.unitPrice) * Math.max(0, Math.round(Number(line.quantity) || 0)) : sum
+  ), 0);
+  const priceCard = quoteInternationalShippingPrice({ countryCode, bottles, goodsUsd, policy: shippingPolicy });
   // The rate that DECIDES, not the one that estimates. This rupiah figure is not a caption: the "Pakai"
   // button below types it into the shipping field, and that field is what the order is billed. Converting
   // it with USD_PER_RUPIAH_RATE meant the freight left the card in dollars and arrived as a different
@@ -570,13 +573,13 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
             Kebijakan ongkir ekspor
           </p>
           <p className="mt-1 text-xs text-[#6b7280]">
-            Yang Solivagant tanggung, dan kurs untuk mengubah biaya kurir jadi dolar. Keranjang toko
-            memakai angka yang sama.
+            Ongkir flat ke semua negara (berapa pun botolnya), gratis mulai total parfum tertentu
+            (0 = tidak pernah gratis). Keranjang toko memakai angka yang sama.
           </p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['supportSingleUsd', 'Ditanggung · 1 botol (US$)'],
-              ['supportMultipleUsd', 'Ditanggung · 2+ botol (US$)'],
+              ['flatUsd', 'Ongkir flat per order (US$)'],
+              ['freeFromUsd', 'Gratis ongkir mulai (US$)'],
               ['costRateIdr', 'Kurs biaya kurir (Rp/US$)'],
               ['maxQuotedBottles', 'Maks. botol dihitung otomatis (1–24)'],
             ].map(([field, label]) => (
@@ -608,13 +611,12 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
               <Save className="h-4 w-4" />
               Simpan kebijakan
             </Button>
-            {/* The effect, not the setting: one bottle to the United States is the example in Dekito's
-                own brief, so Dekito can see the number written there move while typing. */}
+            {/* The effect, not the setting: what one bottle to the United States costs the shop on top. */}
             <p className="text-xs font-semibold text-[#6b7280]">
-              Contoh: 1 botol ke Amerika ={' '}
-              {formatShippingUsd(quoteInternationalShippingPrice({
-                countryCode: 'US', bottles: 1, policy: shippingPolicy,
-              })?.usd ?? 0)}
+              {(() => {
+                const us = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: shippingPolicy });
+                return us ? `Contoh: 1 botol ke Amerika — pembeli bayar ${formatShippingUsd(us.usd) || 'gratis'}, DHL ${formatShippingUsd(us.costUsd)}, Solivagant tanggung ${formatShippingUsd(us.supportUsd) || 'US$0'}` : '';
+              })()}
             </p>
           </div>
         </section>
@@ -636,7 +638,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
               {/* The arithmetic, in the open: a figure Dekito can check against the carrier's sheet is a
                   figure worth trusting the "Pakai" button with. */}
               <p className="mt-1 text-xs text-[#6b7280]">
-                Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) − ditanggung SOLIVAGANT {formatShippingUsd(priceCard.supportUsd)}
+                Ongkir flat. Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — ditanggung SOLIVAGANT {formatShippingUsd(priceCard.supportUsd) || 'US$0'}
               </p>
               <Button type="button" variant="outline" className="mt-2 h-9 rounded-2xl bg-white text-xs" onClick={() => setManualShipping(priceCardIdr)}>
                 Pakai {formatPrice(priceCardIdr)}
@@ -651,7 +653,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
                 {priceCard.regionLabel} · zona {priceCard.zone} · {priceCard.tierLabel} · {priceCard.bottles} botol
               </p>
               <p className="mt-1 text-xs text-[#6b7280]">
-                Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — seluruhnya ditanggung SOLIVAGANT (batas tanggungan {formatShippingUsd(priceCard.supportUsd)}).
+                Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — seluruhnya ditanggung SOLIVAGANT (gratis ongkir mulai {formatShippingUsd(shippingPolicy.freeFromUsd)}).
               </p>
             </>
           ) : (

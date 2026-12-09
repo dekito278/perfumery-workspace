@@ -61,11 +61,12 @@ const InternationalPrice = ({ price, className = '', canOrder = true, size = '',
   const usd = usdPriceFor(price);
   const priced = usd && canOrder && country && country !== DESTINATION_OTHER
     && bottleMillilitres(size) === SHIPPING_RATE_BOTTLE_SIZE_ML;
-  const one = priced ? quoteInternationalShippingPrice({ countryCode: country, bottles: 1, policy }) : null;
+  const one = priced ? quoteInternationalShippingPrice({ countryCode: country, bottles: 1, goodsUsd: usd, policy }) : null;
   const delivered = one && one.usd !== null && one.usd !== undefined ? one : null;
-  // The second bottle, only when it is there to buy and really ships for less.
+  // The second bottle, only when it is there to buy and really ships for less — under the flat rule
+  // (10 Dec 2026) that is only when two bottles reach the free-shipping threshold.
   const two = delivered && (stock === null || Number(stock) >= 2)
-    ? quoteInternationalShippingPrice({ countryCode: country, bottles: 2, policy })
+    ? quoteInternationalShippingPrice({ countryCode: country, bottles: 2, goodsUsd: usd * 2, policy })
     : null;
   const twoUsd = two && two.usd !== null && two.usd !== undefined && two.usd < delivered.usd ? two.usd : null;
 

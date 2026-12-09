@@ -7,11 +7,13 @@
 // the carrier's cost plus about ten percent, when the shop's own practice was US$65 to the United States against
 // a US$95 cost. And Iceland sat in "Europe" at US$140 while the carrier bills it at US$155. The card was
 // a margin on freight that the shop was not actually charging, and it lost money on one destination before any
-// subsidy. So the card is gone and the rule is: carrier cost for the parcel's bracket, in dollars, less a
-// fixed support — US$30 for one bottle, US$50 for two or more. Dekito's numbers, made general.
+// subsidy. So the card went, and the rule became carrier cost less a fixed support (US$30/US$50, later
+// US$45/US$65). Since 10 Dec 2026 the buyer's figure is FLAT — US$65 an order to every country, free from
+// US$500 of perfume (Dekito, after auditing homhaute) — and the carrier's cost is kept as what the shop
+// pays, so it is still re-derived from the sheet here.
 //
 // Two failure modes, and the second is the expensive one:
-//   * a wrong number — the rule says US$65 to the United States and the app must say US$65
+//   * a wrong number — the rule says US$65 everywhere and the app must say US$65
 //   * a number where the rule REFUSES. Seven bottles, and any destination the carrier's sheet does not
 //     name, are "quoted on request". Filling that in commits the shop to a price it never published.
 process.env.TZ = 'Asia/Jakarta';
@@ -41,31 +43,31 @@ ${inline('utils', 'exportShippingPolicy.js')}
 ${inline('utils', 'internationalShippingPrice.js')}
 ${inline('utils', 'exportShipping.js')}
 export {
-  quoteInternationalShippingPrice, formatShippingUsd, shippingSupportUsd, shippingCostIdr,
+  quoteInternationalShippingPrice, formatShippingUsd, shippingCostIdr,
   SHIPPING_RATE_REGIONS, SHIPPING_RATE_TIERS, SHIPPING_RATE_MAX_BOTTLES, SHIPPING_COST_RATE,
-  SHIPPING_SUPPORT_USD, EXPORT_PACKAGE_RATES, EXPORT_ZONE_BY_COUNTRY,
+  EXPORT_PACKAGE_RATES, EXPORT_ZONE_BY_COUNTRY,
   EXPORT_BOX, exportParcelKg, quoteExportShipping,
 };
 `, 'utf8').toString('base64')}`);
 const {
-  quoteInternationalShippingPrice: quote, formatShippingUsd, shippingSupportUsd,
+  quoteInternationalShippingPrice: quote, formatShippingUsd,
   SHIPPING_RATE_REGIONS, SHIPPING_RATE_TIERS, SHIPPING_RATE_MAX_BOTTLES, SHIPPING_COST_RATE,
-  SHIPPING_SUPPORT_USD, EXPORT_PACKAGE_RATES, EXPORT_ZONE_BY_COUNTRY,
+  EXPORT_PACKAGE_RATES, EXPORT_ZONE_BY_COUNTRY,
   EXPORT_BOX, exportParcelKg, quoteExportShipping,
 } = module;
 
 // --- 1. Dekito's own numbers, as facts -------------------------------------------------------------------
-// The rule was fitted to these four and must keep producing them. "DHL ke Amerika sekitar $95" is
-// Rp 1.709.000 at 18.000; Dekito charges US$65 for one bottle and US$45 for two.
+// "DHL ke Amerika sekitar $95" is Rp 1.709.000 at 18.000. The buyer pays the flat US$65 for one or two.
 assert.equal(SHIPPING_COST_RATE, 18000, 'the cost is converted at the market rate Dekito quoted, not the pricing rate');
-assert.deepEqual(SHIPPING_SUPPORT_USD, { single: 30, multiple: 50 }, "Dekito's decision, 2026-10-06");
 {
-  const one = quote({ countryCode: 'US', bottles: 1 });
-  const two = quote({ countryCode: 'US', bottles: 2 });
+  const one = quote({ countryCode: 'US', bottles: 1, goodsUsd: 165 });
+  const two = quote({ countryCode: 'US', bottles: 2, goodsUsd: 330 });
   assert.equal(one.costUsd, 95, 'one bottle to the United States costs the shop US$95 to send');
-  assert.equal(one.usd, 65, 'and the buyer is charged US$65 — the number Dekito set');
+  assert.equal(one.usd, 65, 'and the buyer is charged the flat US$65');
+  assert.equal(one.supportUsd, 30, 'the shop carries the other US$30');
   assert.equal(two.costUsd, 95, 'two bottles ride in the same one-kilo parcel');
-  assert.equal(two.usd, 45, 'and are charged US$45 — the number Dekito set');
+  assert.equal(two.usd, 65, 'and are charged the same flat US$65');
+  assert.equal(quote({ countryCode: 'US', bottles: 3, goodsUsd: 500 }).usd, 0, 'free from US$500 of perfume');
   assert.equal(one.zone, 5, 'the United States is zone 5 on the carrier sheet');
 }
 
@@ -80,35 +82,31 @@ for (const zone of [1, 2, 3, 4, 5, 6, 7, 8]) {
   for (let bottles = 1; bottles <= SHIPPING_RATE_MAX_BOTTLES; bottles += 1) {
     const row = EXPORT_PACKAGE_RATES.find((entry) => entry[0] === bracketKg(bottles));
     const expectedCost = up5(row[zone] / SHIPPING_COST_RATE);
-    const expectedPrice = expectedCost - (bottles >= 2 ? 50 : 30);
     const result = quote({ countryCode: sample[zone], bottles });
     assert.equal(result.zone, zone, `${sample[zone]} must resolve to zone ${zone}`);
     assert.equal(result.costUsd, expectedCost, `zone ${zone} x${bottles}: cost must be the carrier's row at ${SHIPPING_COST_RATE}, rounded up to US$5`);
-    assert.equal(result.usd, expectedPrice, `zone ${zone} x${bottles}: price must be cost less the support`);
-    assert.ok(result.usd > 0, `zone ${zone} x${bottles}: the support must never swallow the whole cost`);
+    assert.equal(result.usd, 65, `zone ${zone} x${bottles}: the buyer pays the flat fee`);
+    assert.equal(result.supportUsd, Math.max(0, expectedCost - 65), `zone ${zone} x${bottles}: the shop carries the rest, never less than 0`);
     compared += 1;
   }
 }
 console.log(`  ${compared} zone x bottle quotes re-derived from the carrier sheet and matched`);
 
-// Iceland — the destination the old card got wrong — is priced by its zone, not by the continent it is on.
+// Iceland — the destination the old card got wrong — is COSTED by its zone, not by the continent it is on.
 assert.equal(quote({ countryCode: 'IS', bottles: 1 }).zone, 8, 'Iceland is zone 8 on the carrier sheet');
-assert.equal(quote({ countryCode: 'IS', bottles: 1 }).usd, quote({ countryCode: 'BR', bottles: 1 }).usd,
-  'and pays what every other zone-8 destination pays, not what Germany pays');
-assert.ok(quote({ countryCode: 'IS', bottles: 1 }).usd > quote({ countryCode: 'DE', bottles: 1 }).usd,
-  'which is more than Germany — the card had it at the same figure and lost money on every Icelandic parcel');
+assert.equal(quote({ countryCode: 'IS', bottles: 1 }).costUsd, quote({ countryCode: 'BR', bottles: 1 }).costUsd,
+  'and costs what every other zone-8 destination costs, not what Germany costs');
+assert.ok(quote({ countryCode: 'IS', bottles: 1 }).costUsd > quote({ countryCode: 'DE', bottles: 1 }).costUsd,
+  'which is more than Germany — Studio shows the shop that, even though the buyer pays the same flat fee');
 
 // --- 3. The brackets, and the one-kilo minimum ----------------------------------------------------------
-// Two bottles cost the same to send as one, so the second bottle is charged LESS freight, not more.
+// Two bottles cost the same to send as one.
 assert.equal(quote({ countryCode: 'SG', bottles: 1 }).costUsd, quote({ countryCode: 'SG', bottles: 2 }).costUsd,
   'one and two bottles are the same parcel');
-assert.ok(quote({ countryCode: 'SG', bottles: 2 }).usd < quote({ countryCode: 'SG', bottles: 1 }).usd,
-  'and the buyer of two pays less freight than the buyer of one — the second bottle carries more of it');
 assert.ok(quote({ countryCode: 'SG', bottles: 3 }).costUsd > quote({ countryCode: 'SG', bottles: 2 }).costUsd,
   '3 bottles crosses into the two-kilo bracket');
 assert.equal(quote({ countryCode: 'SG', bottles: 4 }).costUsd, quote({ countryCode: 'SG', bottles: 3 }).costUsd);
 assert.ok(quote({ countryCode: 'SG', bottles: 5 }).costUsd > quote({ countryCode: 'SG', bottles: 4 }).costUsd);
-assert.equal(shippingSupportUsd(1), 30); assert.equal(shippingSupportUsd(2), 50); assert.equal(shippingSupportUsd(6), 50);
 
 // --- 4. Where the rule refuses, the app refuses ---------------------------------------------------------
 const sevenBottles = quote({ countryCode: 'SG', bottles: 7 });
@@ -220,8 +218,13 @@ assert.doesNotMatch(regionModule, /^import .*rayspeedRates/m,
 const messages = read('i18n', 'messages.js');
 for (const line of messages.split('\n')) {
   if (!/'(export|intl|intlQuote)\.[\w.]+'|"(export|intl|intlQuote)\.[\w.]+"/.test(line)) continue;
-  assert.doesNotMatch(line, /ongkir sudah termasuk|shipping included|shipping is included|free shipping|gratis ongkir/i,
+  assert.doesNotMatch(line, /ongkir sudah termasuk|shipping included|shipping is included/i,
     `this line still promises the freight is in the price:\n  ${line.trim()}`);
+  // Free shipping is real since 10 Dec 2026, but only from a perfume total, so a line offering it must
+  // name that total — an unconditional "free shipping" is the old promise back.
+  if (/free shipping|gratis ongkir/i.test(line)) {
+    assert.match(line, /\{freeFrom\}/, `free shipping without its threshold:\n  ${line.trim()}`);
+  }
 }
 // The panel under the dollar price is InternationalPrice now (OverseasPriceNote was already unused on main
 // when the phone storefront retired, 2026-10-31). Its sentence lives in the message file, held above.
@@ -368,4 +371,4 @@ assert.equal(formatShippingUsd(80), 'US$80');
 assert.equal(formatShippingUsd(0), '', 'no price is no string, not "US$0"');
 assert.equal(formatShippingUsd(null), '');
 
-console.log('internationalShippingPrice selfcheck OK (the price is the carrier cost less the support, re-derived for every zone, and the refusals are kept)');
+console.log('internationalShippingPrice selfcheck OK (the flat fee for every zone and count, the carrier cost re-derived as what the shop pays, and the refusals are kept)');
