@@ -338,7 +338,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
               checked={outsideDeliveryArea}
               onChange={(event) => setOutsideDeliveryArea(event.target.checked)}
             />
-            Alamat di luar jangkauan normal (ODA) — tambah {formatPrice(390000)}
+            Alamat di luar jangkauan normal (ODA) — biaya DHL tambah {formatPrice(390000)}, kami tanggung (tidak ditagih ke pembeli, 10 Des 2026)
           </label>
         </section>
 
