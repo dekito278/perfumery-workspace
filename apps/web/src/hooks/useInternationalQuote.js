@@ -5,6 +5,7 @@ import { useTierPrices, useStorefrontProducts } from '@/hooks/useStorefrontProdu
 import { usdPriceFor } from '@/utils/usdPrice.js';
 import { countryNameFor, DESTINATION_OTHER, DESTINATION_PICKER_ID } from '@/utils/shippingDestination.js';
 import { quoteInternationalShippingPrice } from '@/utils/internationalShippingPrice.js';
+import { freeShippingGapUsd, normalizeExportShippingPolicy } from '@/utils/exportShippingPolicy.js';
 import {
   getExportShippingPolicy, loadExportShippingPolicy, subscribeExportShippingPolicy,
 } from '@/services/exportShippingPolicyService.js';
@@ -70,9 +71,9 @@ export const internationalQuoteFor = ({
   // Nothing picked is its own case and must not be confused with a destination we cannot serve: the
   // first is a question the buyer has not answered, the second is an answer we do not have.
   const quote = country && onTheCard
-    // The same two policy numbers the Studio quote reads, out of the one cache, so a figure sent by
-    // hand on WhatsApp cannot disagree with the cart.
-    ? quoteInternationalShippingPrice({ countryCode: country, bottles: Math.max(1, parcel), policy })
+    // The same policy numbers the Studio quote reads, out of the one cache, so a figure sent by hand on
+    // WhatsApp cannot disagree with the cart. The perfume total decides whether shipping is free.
+    ? quoteInternationalShippingPrice({ countryCode: country, bottles: Math.max(1, parcel), goodsUsd: goodsUsd || 0, policy })
     : null;
   const shippingUsd = quote?.usd ?? null;
   const shippingCostUsd = quote?.costUsd ?? null;
@@ -83,13 +84,11 @@ export const internationalQuoteFor = ({
   // free parcel read as "no rate — quoted on request" and the order button shut. Only null means unknown.
   const hasShipping = shippingUsd !== null;
   const totalUsd = goodsUsd && hasShipping ? goodsUsd + shippingUsd : null;
-  // What ONE MORE bottle would do to the shipping (foreign-buyer audit, 18 Nov 2026): two bottles share
-  // the one 1 kg DHL box and earn the larger support, so the second bottle often ships cheaper or free —
-  // which the buyer only learned from a line on the Help page. Null when it would not help; past the cap
-  // the quote itself has no price, so that is null too.
-  const nextShippingUsd = hasShipping
-    ? (quoteInternationalShippingPrice({ countryCode: country, bottles: Math.max(1, parcelBottlesFor(bottles + 1, sets)), policy })?.usd ?? null)
-    : null;
+  // How far the perfume is from free shipping (flat rule, 10 Dec 2026). It replaced "one more bottle ships
+  // cheaper", which the flat fee made untrue: a second bottle now costs no extra shipping, and the only
+  // thing that changes the figure is reaching the threshold. Null when it would say nothing.
+  const freeShippingGap = hasShipping && shippingUsd > 0 && goodsUsd ? freeShippingGapUsd(goodsUsd, policy) : null;
+  const { flatUsd, freeFromUsd } = normalizeExportShippingPolicy(policy);
 
   // Which "no number" this is, most specific first. A size the rule was not written for is not the
   // buyer's fault and not their country's either, so it outranks both.
@@ -138,9 +137,7 @@ export const internationalQuoteFor = ({
   return {
     country, bottles, destination, transitDays, eta,
     goodsUsd, shippingUsd, shippingCostUsd, shippingSupportUsd, totalUsd, onRequest,
-    // Nothing to promise when the shipping is already free: "one more bottle costs no extra shipping" is
-    // only worth saying while there IS shipping to compare with.
-    nextShippingUsd: nextShippingUsd !== null && shippingUsd > 0 && nextShippingUsd <= shippingUsd ? nextShippingUsd : null,
+    freeShippingGap, flatUsd, freeFromUsd,
     shippingFree: hasShipping && shippingUsd === 0,
     settled: Boolean(totalUsd), draftVars, needsDestination, sets, setsNeedBottle: sets > 0 && !bottles,
   };

@@ -38,8 +38,10 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   shop with `?toko=en` / `?toko=id` (cookie, 30 days); `?toko=auto` turns it back on.
 - Abroad pricing (Dekito, 30 Nov 2026, SQL `20261130090000_abroad_prices_and_shipping_support.sql`): bottles
   +US$5 (85 / 99 / 145 / 165 / 190; sets unchanged), stored as dollars × 16.500 — a whole-dollar amount shows
-  as itself (`usdPriceFor`), anything else rounds up to US$5. The shop carries US$45 of DHL for one bottle,
-  US$65 for two or more (Studio → Ekspor). US$0 shipping is a real figure and reads "Free". The destination
+  as itself (`usdPriceFor`), anything else rounds up to US$5. Shipping abroad is FLAT (Dekito, 10 Dec 2026,
+  copied from homhaute): US$65 an order to every country, any number of bottles, free from US$500 of perfume
+  (`exportShippingPolicy.js`; Studio → Ekspor once SQL `20261210090000_flat_abroad_shipping.sql` has run).
+  The per-zone DHL cost is still computed, only as what the shop carries. US$0 shipping is a real figure and reads "Free". The destination
   is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
   product page says the delivered total under the price. Guard: `abroadLandedPrice`.
 - "Cara jadi member" opens WhatsApp ("saya mau jadi member"); Dekito replies with a code (Indonesian shop only).

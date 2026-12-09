@@ -38,17 +38,6 @@ export const SHIPPING_RATE_MAX_BOTTLES = 6;
 export const SHIPPING_COST_RATE = 18000;
 
 /**
- * What SOLIVAGANT carries on every international shipment, in dollars.
- *
- * Two bottles ride in the same one-kilo parcel as one, so the second bottle's margin can pay for more of
- * the freight: a single bottle is charged the cost less US$30, two or more the cost less US$50. Those
- * are Dekito's own numbers for the United States — US$65 and US$45 against a US$95 cost — made into a
- * rule for every zone. Not a percentage, because "we cover US$30 of your shipping" is a sentence and
- * "we cover 32%" is a calculation.
- */
-export const SHIPPING_SUPPORT_USD = { single: 30, multiple: 50 };
-
-/**
  * How an export parcel is PACKED, which is what decides its weight. Dekito, 6 Oct 2026: "botol saja
  * sekitar 200g, tetapi ada box dan packing sehingga jika di buat untuk 1 box itu bisa muat 2 parfum
  * dengan ukuran 1kg."
