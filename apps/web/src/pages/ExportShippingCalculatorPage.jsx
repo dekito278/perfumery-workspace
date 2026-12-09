@@ -650,10 +650,12 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
             <>
               <p className="mt-1 text-3xl font-bold text-editorial-charcoal">Gratis</p>
               <p className="mt-1 text-xs font-semibold text-[#6b7280]">
-                {priceCard.regionLabel} · zona {priceCard.zone} · {priceCard.tierLabel} · {priceCard.bottles} botol
+                {[priceCard.regionLabel, `zona ${priceCard.zone}`, priceCard.tierLabel, `${priceCard.bottles} botol`].filter(Boolean).join(' · ')}
               </p>
               <p className="mt-1 text-xs text-[#6b7280]">
-                Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — seluruhnya ditanggung SOLIVAGANT (gratis ongkir mulai {formatShippingUsd(shippingPolicy.freeFromUsd)}).
+                {priceCard.costUsd
+                  ? `Biaya kurir ${formatShippingUsd(priceCard.costUsd)} (${formatPrice(priceCard.costIdr)}) — seluruhnya ditanggung SOLIVAGANT (gratis ongkir mulai ${formatShippingUsd(shippingPolicy.freeFromUsd)}).`
+                  : `Di atas ${shippingPolicy.maxQuotedBottles} botol biaya kurirnya dicek manual; pembeli tetap gratis ongkir (gratis mulai ${formatShippingUsd(shippingPolicy.freeFromUsd)}).`}
               </p>
             </>
           ) : (

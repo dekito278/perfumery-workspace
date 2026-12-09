@@ -45,8 +45,10 @@ assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, tierPri
   'no export price set = no price invented from the domestic one');
 assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, tierPrices: { overseas: 500000 } }] }).ok, false,
   'an export price below retail is a slip, not a price');
-assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, quantity: 7 }] }).ok, false,
+assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, quantity: 7 }], policy: { freeFromUsd: 0 } }).ok, false,
   'more bottles than the policy quotes is asked for, not priced');
+assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, quantity: 7 }] }).shippingUsd, 0,
+  'unless the perfume reached the free-shipping threshold: then it is free, as promised (10 Dec 2026)');
 assert.equal(quoteInternationalOrder({ country: 'US', lines: [{ ...rose, quantity: 7 }], policy: { maxQuotedBottles: 8 } }).ok, true,
   'and the cap is Dekito\'s policy, not a constant');
 

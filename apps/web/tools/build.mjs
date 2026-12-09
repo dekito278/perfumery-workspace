@@ -126,8 +126,9 @@ const staticPublicPages = [
     heading: 'Help & policies',
     intro: 'Everything about an order at SOLIVAGANT, on one page.',
     sections: [
-      ['Order & pay', 'Order through the cart; your bottles are held while you pay.'],
-      ['Shipping', 'Domestic couriers in Indonesia, DHL abroad, worked out from your address.'],
+      // The English shop's page: abroad orders go cart → WhatsApp, and nothing is held until confirmed.
+      ['Order & pay', 'Add perfumes to the cart, choose your country, then order on WhatsApp. We confirm the total and how to pay there.'],
+      ['Shipping', 'DHL from Indonesia at one flat rate to every country, free on larger orders.'],
     ],
   },
   {
