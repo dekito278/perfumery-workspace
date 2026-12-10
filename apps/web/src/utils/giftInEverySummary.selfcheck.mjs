@@ -27,6 +27,8 @@ assert.match(intl, /\{t\('cart\.giftFree'\)\}/, 'the gift row must say it is fre
 assert.match(read('hooks', 'useInternationalQuote.js'), /\.\.\.gifts\.map\(\(one\) => t\('export\.waCartGiftLine', \{ name: one\.size \|\| one\.name \}\)\)/);
 // The quote exposes them.
 assert.match(read('hooks', 'useInternationalQuote.js'), /return \{ \.\.\.core, lines, gift, gifts,/);
+// The cart's own order form sends them with the bottles (back 11 Dec 2026).
+assert.match(read('components', 'storefront', 'InternationalOrderForm.jsx'), /\.\.\.\(quote\.gifts \|\| \[\]\)/);
 
 // The Indonesian checkout keeps its row.
 assert.match(read('pages', 'CheckoutPage.jsx'), /isFreeVialLine\(item\) \? FREE_VIAL_PRICE_LABEL/);

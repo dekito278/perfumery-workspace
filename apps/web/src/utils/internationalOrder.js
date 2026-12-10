@@ -16,6 +16,7 @@ import { internationalPriceFor } from './shippingRegion.js';
 import { quoteInternationalShippingPrice } from './internationalShippingPrice.js';
 import { isCardCountry } from './shippingDestination.js';
 import { SHIPPING_RATE_BOTTLE_SIZE_ML } from '../data/internationalShippingRates.js';
+import { isDiscoverySet, parcelBottlesFor } from './discoverySet.js';
 
 const millilitres = (size) => {
   const match = /^\s*(\d+(?:[.,]\d+)?)\s*ml\b/i.exec(String(size || ''));
@@ -42,19 +43,23 @@ export const quoteInternationalOrder = ({ country = '', lines = [], policy = nul
   const priced = [];
   for (const line of lines) {
     const quantity = Math.max(1, Math.round(Number(line.quantity) || 0));
-    if (millilitres(line.size) !== SHIPPING_RATE_BOTTLE_SIZE_ML) {
+    // A discovery set has no bottle size; it rides with a bottle (utils/discoverySet.js), as in the cart.
+    const isSet = isDiscoverySet(line);
+    if (!isSet && millilitres(line.size) !== SHIPPING_RATE_BOTTLE_SIZE_ML) {
       return { ok: false, reason: `${line.name} (${line.size || 'this size'}) is quoted by message. Please ask us on WhatsApp.` };
     }
     const unitUsd = usdPriceFor(internationalPriceFor({ tierPrices: line.tierPrices || {}, linePrice: line.retailPrice }));
     if (!unitUsd) {
       return { ok: false, reason: `${line.name} has no international price yet. Please ask us on WhatsApp.` };
     }
-    priced.push({ ...line, quantity, unitUsd, lineUsd: unitUsd * quantity });
+    priced.push({ ...line, isSet, quantity, unitUsd, lineUsd: unitUsd * quantity });
   }
 
-  const bottles = priced.reduce((sum, line) => sum + line.quantity, 0);
+  const bottles = priced.filter((line) => !line.isSet).reduce((sum, line) => sum + line.quantity, 0);
+  const sets = priced.filter((line) => line.isSet).reduce((sum, line) => sum + line.quantity, 0);
+  if (sets && !bottles) return { ok: false, reason: 'A discovery set ships with a bottle of perfume. Please add a bottle.' };
   const goodsUsd = priced.reduce((sum, line) => sum + line.lineUsd, 0);
-  const shipping = quoteInternationalShippingPrice({ countryCode: code, bottles, goodsUsd, policy });
+  const shipping = quoteInternationalShippingPrice({ countryCode: code, bottles: parcelBottlesFor(bottles, sets), goodsUsd, policy });
   // US$0 is a price (free from the threshold); only a missing figure is "ask us".
   if (shipping?.usd === null || shipping?.usd === undefined) {
     return { ok: false, reason: 'Shipping for this parcel is quoted by message. Please ask us on WhatsApp.' };
@@ -66,6 +71,7 @@ export const quoteInternationalOrder = ({ country = '', lines = [], policy = nul
     country: code,
     lines: priced,
     bottles,
+    sets,
     goodsUsd,
     shippingUsd: shipping.usd,
     totalUsd,

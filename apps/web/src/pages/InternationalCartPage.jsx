@@ -12,6 +12,7 @@ import { shortNoteList } from '@/utils/shortNoteList.js';
 import { splitScriptName } from '@/utils/scriptName.js';
 import { buildWhatsAppCheckoutUrl, getStorefrontWhatsAppNumber } from '@/services/cartService.js';
 import InternationalShippingQuote from '@/components/storefront/InternationalShippingQuote.jsx';
+import InternationalOrderForm from '@/components/storefront/InternationalOrderForm.jsx';
 import FreeVialPicker from '@/components/storefront/FreeVialPicker.jsx';
 import StaleCatalogNotice from '@/components/storefront/StaleCatalogNotice.jsx';
 import ProductVisual from '@/components/storefront/ProductVisual.jsx';
@@ -26,10 +27,12 @@ import { useCartLineRemoval } from '@/hooks/useCartLineRemoval.js';
 
 /**
  * The English shop's cart: the same basket as the Indonesian one, priced in dollars, with the parcel's
- * destination, shipping and arrival next to it, and the order goes to WhatsApp with all of it written out.
- * From 10 to 14 Nov 2026 a settled quote was ordered right here through an address form; Dekito took it out
- * ("pembeli luar saja, formulir alamat hapus") because buyers abroad stopped talking to him. The address and
- * the payment are settled in the chat.
+ * destination, shipping and arrival next to it. Two ways to order, side by side (Dekito, 11 Dec 2026):
+ * a settled quote is ordered RIGHT HERE (InternationalOrderForm → the server prices it → /pay/<token>, so the
+ * shop has an order number and an online payment page buyers can trust), and "Order on WhatsApp" stays
+ * beside it with the whole order written out. History: the form ran 10–14 Nov 2026 ALONE and buyers stopped
+ * writing to Dekito, so he took it out ("pembeli luar saja, formulir alamat hapus"); it came back with the
+ * chat kept as an equal choice rather than a footnote.
  *
  * Dekito's decision, 2026-10-06, reversing an earlier one of 18 Sep: "saya maunya orang luar itu masukin ke
  * keranjang sama kayak di Indonesia — dari situ baru pilih negara dan kelihatan ongkir, baru order ke
@@ -61,6 +64,10 @@ const InternationalCartPage = () => {
   // Lines the catalogue can no longer fulfil. The domestic cart has said this since audit round 9; this
   // one said nothing, and three bottles are out of stock in the shop as this is written.
   const unfulfillable = lines.filter((line) => line.unavailable || line.outOfStock);
+  // The order is written HERE when the rule has priced every line and the parcel. Anything it cannot price
+  // (another country, a line with no export price, a bottle out of stock, a set with no bottle) goes to
+  // WhatsApp only, where Dekito can answer it.
+  const canPlaceHere = quote.settled && !unpriced.length && !unfulfillable.length && !quote.setsNeedBottle;
   // Four bottles that can be bought and are not in the cart yet — empty or full, as the Indonesian cart
   // does (the English one only offered them while empty, 2026-11-07). The Studio catalogue has no
   // publicStatus, so stock is counted.
@@ -161,17 +168,19 @@ const InternationalCartPage = () => {
                     <p className="ng-mono m-0 text-ng-ash">{t('cart.summaryEyebrow')}</p>
                     <h2 id="intl-cart-summary" className="sr-only">{t('cart.summary')}</h2>
                     {lines.length ? <InternationalShippingQuote quote={quote} /> : null}
-                    {/* WhatsApp is the order (Dekito, 14 Nov 2026: buyers abroad stopped writing to him once
-                        the address went into a form here). The draft carries the basket, the country and the
-                        total; the address and the payment are settled in the chat. */}
-                    {lines.length && !needsDestination ? <p className="m-0 text-sm leading-relaxed text-ng-dust">{t(quote?.settled ? 'cart.intl.howItWorks' : 'cart.intl.howItWorksAsk')}</p> : null}
+                    {canPlaceHere ? <InternationalOrderForm quote={quote} /> : null}
+                    {/* WhatsApp is an equal way to order (Dekito, 11 Dec 2026), not a question box: the draft carries
+                        the basket, the country and the total, and the address and payment are settled in the chat.
+                        Under the form it is the secondary button; without a settled quote it is the only one. */}
+                    {lines.length && !needsDestination && !canPlaceHere ? <p className="m-0 text-sm leading-relaxed text-ng-dust">{t(quote?.settled ? 'cart.intl.howItWorks' : 'cart.intl.howItWorksAsk')}</p> : null}
+                    {lines.length && canPlaceHere ? <p className="m-0 text-center text-sm text-ng-dust">{t('cart.intl.orChat')}</p> : null}
                     {lines.length ? (
                       <a
                         href={canOrder ? buildWhatsAppCheckoutUrl(message, phone) : '#'}
                         onClick={needsDestination ? focusDestinationPicker : undefined}
                         target={canOrder ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        className="ng-btn ng-btn--lg ng-btn--block"
+                        className={`ng-btn ng-btn--lg ng-btn--block${canPlaceHere ? ' ng-btn--ghost' : ''}`}
                         aria-disabled={!canOrder && !needsDestination}
                       >
                         <Globe className="h-4 w-4" aria-hidden="true" /> {t(needsDestination ? 'intlQuote.pickFirst' : 'cart.intl.order')}

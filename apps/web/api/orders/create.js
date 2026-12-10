@@ -840,7 +840,8 @@ const priceInternationalLines = async (items = []) => {
   }
   // A gift with no bottle falls through to the quote's own refusal (422), as it always did.
   const vialProblem = lines.length ? freeVialProblem({
-    bottles: lines.reduce((sum, line) => sum + line.quantity, 0),
+    // A set is not a bottle: it earns no free vial (utils/discoverySet.js).
+    bottles: lines.filter((line) => !isDiscoverySet(line.product)).reduce((sum, line) => sum + line.quantity, 0),
     variantIds: gifts.map((gift) => String(gift.variant?.id || gift.size || '')),
   }) : '';
   if (vialProblem) throw new Error(vialProblem);

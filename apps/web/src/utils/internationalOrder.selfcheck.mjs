@@ -35,6 +35,16 @@ assert.equal(paymentAmountUsd(quote.subtotalIdr), quote.totalUsd, 'the payment p
 assert.equal(paymentAmountUsd(1260000), usdPriceFor(1260000), 'an order Studio wrote in rupiah keeps the usual rounding');
 assert.equal(paymentAmountUsd(147 * USD_PRICE_RATE), 147, 'a total off the $5 step (Dekito can set any subsidy) is asked for exactly, not rounded up');
 assert.equal(paymentAmountUsd(0), null);
+// A discovery set (category, no bottle size) rides with a bottle, as in the cart (11 Dec 2026): it is priced,
+// it is not refused for its size, and a set with no bottle is refused.
+{
+  const set = { name: 'Set I', size: '5 × 2 ml', quantity: 1, retailPrice: 199000, tierPrices: { overseas: 577500 }, product: { category: 'Discovery Set' } };
+  const withBottle = quoteInternationalOrder({ country: 'US', lines: [rose, set] });
+  assert.equal(withBottle.ok, true, withBottle.reason);
+  assert.equal(withBottle.sets, 1);
+  assert.equal(withBottle.bottles, rose.quantity, 'a set is not counted as a bottle');
+  assert.equal(quoteInternationalOrder({ country: 'US', lines: [set] }).ok, false, 'a set alone cannot be sent abroad');
+}
 
 for (const [country, why] of [['ID', 'Indonesia is the domestic shop'], ['XX', '"another country" is quoted by message'], ['', 'no country']]) {
   assert.equal(quoteInternationalOrder({ country, lines: [rose] }).ok, false, why);
@@ -175,16 +185,21 @@ console.log('internationalOrder selfcheck OK (server charges what the cart showe
   const srcDir = join(dirname(fileURLToPath(import.meta.url)), '..');
   const read = (...parts) => readFileSync(join(srcDir, ...parts), 'utf8');
   const cart = read('pages', 'InternationalCartPage.jsx');
-  // Since 14 Nov 2026 the English cart orders on WhatsApp only (Dekito: "pembeli luar saja, formulir alamat
-  // hapus"). The endpoint's international branch stays, for orders Studio writes by hand; /pay/<token> was
-  // retired on 15 Nov 2026 (payment is arranged in the chat).
-  assert.doesNotMatch(cart, /InternationalOrderForm|canPlaceHere/, 'the address form is back in the English cart');
-  assert.match(cart, /href=\{canOrder \? buildWhatsAppCheckoutUrl\(message, phone\) : '#'\}/, 'the English cart orders on WhatsApp');
+  assert.match(cart, /const canPlaceHere = quote\.settled && !unpriced\.length && !unfulfillable\.length && !quote\.setsNeedBottle;/,
+    'the cart takes the order itself only when every line and the parcel are priced');
+  assert.match(cart, /\{canPlaceHere \? <InternationalOrderForm quote=\{quote\} \/> : null\}/, 'and then it shows the form');
   const service = read('services', 'orderService.js');
   const place = service.slice(service.indexOf('export const placeInternationalOrder'), service.indexOf('const createBespokeOrderViaEndpoint'));
-  assert.ok(place.includes("fetch('/api/orders/create'"), 'placeInternationalOrder posts to the one order endpoint');
+  assert.ok(place.includes("fetch('/api/orders/create'"), 'the form posts to the one order endpoint');
   assert.doesNotMatch(place, /priceNumber|subtotal|totalUsd|shippingUsd|unitUsd/,
     'the browser sends which bottles and where — never a price');
+  const form = read('components', 'storefront', 'InternationalOrderForm.jsx');
+  assert.match(form, /navigate\(`\/pay\/\$\{paymentToken\}`\)/, 'a placed order goes straight to its payment page');
+  assert.match(form, /\.\.\.\(quote\.gifts \|\| \[\]\)/, 'the free vials the buyer picked (up to three) travel with the order');
+  const pay = read('pages', 'PaymentInstructionsPage.jsx');
+  assert.match(pay, /paymentAmountUsd\(order\.amountIdr\)/, 'the payment page asks for the exact total');
+  assert.match(pay, /submitOrderPaymentProof\(orderNumber/, 'the receipt is recorded on the order');
+  assert.match(pay, /notify-proof/, 'and Dekito is told');
   const cartService = read('services', 'cartService.js');
   const endpointSource = readFileSync(join(srcDir, '..', 'api', 'orders', 'create.js'), 'utf8');
   for (const fallback of ["'PT Bank SMBC Indonesia Tbk (Jenius)'", "'SUNIIDJA'"]) {
@@ -196,6 +211,13 @@ console.log('internationalOrder selfcheck OK (server charges what the cart showe
     assert.ok(studio.includes(key) && new RegExp(`\\b${key}:`).test(endpointSource.slice(endpointSource.indexOf('payment_response:'))),
       `payment_response.${key} is written by one order writer and not the other`);
   }
+}
+
+// --- 4. PayPal: shown only once Dekito sets the link, and only ever to paypal.me ------------------------
+{
+  // No PayPal anywhere (Dekito's PayPal is banned): the pay page names no PayPal route.
+  const { readFileSync: readPay } = await import('node:fs');
+  assert.doesNotMatch(readPay(new URL('../pages/PaymentInstructionsPage.jsx', import.meta.url), 'utf8'), /paypal/i, 'the pay page offers no PayPal');
 }
 
 // --- 5. Studio can follow the order up: the pay link and the dollars ------------------------------------
@@ -213,14 +235,11 @@ console.log('internationalOrder selfcheck OK (server charges what the cart showe
   const templates = read('services', 'notificationTemplateService.js');
   assert.doesNotMatch(templates, /formatTotal\(order\.subtotal\)/, 'a buyer message prints a rupiah total without asking whether the order is in dollars');
   assert.match(templates, /amountUsd/, 'the message total reads the dollars the order carries');
-  // /pay/<token> retired 15 Nov 2026: the pay link is DOKU's or nothing, never the retired page.
-  assert.match(templates, /if \(order\?\.paymentUrl\) return order\.paymentUrl;\s*if \(shopOf\(order\) === 'en' \|\| !unpaid\(order\)\) return '';\s*return getManualPaymentUploadUrl\(order\);/,
-    'the pay link is DOKU\'s, or the shop\'s own transfer page for an unpaid Indonesian order — never /pay for abroad');
-  assert.doesNotMatch(templates, /order\.paymentToken \? `(Link bayar|Pay here)/, 'no message prints an empty pay line');
+  assert.match(templates, /\/pay\/\$\{order\.paymentToken\}/, 'the pay link is the /pay/<token> page when there is no DOKU link');
   const desk = read('pages', 'OrderDetailPage.jsx');
   assert.equal((desk.match(/disabled=\{!paymentLink\}/g) || []).length, 2, 'both desktop pay-link buttons open for a /pay order');
-  assert.doesNotMatch(read('pages', 'mobile', 'MobileOrderDetailPage.jsx'), /copyPaymentPageLink|Salin link bayar/,
-    'the phone screen no longer hands out the retired /pay link');
+  assert.match(read('pages', 'mobile', 'MobileOrderDetailPage.jsx'), /order\.paymentToken && \['unpaid', 'pending'\]\.includes\(order\.paymentStatus\)/,
+    'the phone screen offers the /pay link too');
 }
 
 // --- 6. The contact the server writes ("email · phone") reaches both Studio buttons ------------------------
