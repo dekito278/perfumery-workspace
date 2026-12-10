@@ -126,8 +126,8 @@ const staticPublicPages = [
     heading: 'Help & policies',
     intro: 'Everything about an order at SOLIVAGANT, on one page.',
     sections: [
-      // The English shop's page: abroad orders go cart → WhatsApp, and nothing is held until confirmed.
-      ['Order & pay', 'Add perfumes to the cart, choose your country, then order on WhatsApp. We confirm the total and how to pay there.'],
+      // The English shop's page: order in the cart (pay page + receipt) or on WhatsApp (11 Dec 2026).
+      ['Order & pay', 'Add perfumes to the cart, choose your country, then place the order right there and pay in US dollars by Wise, Remitly, Western Union or a bank wire. Prefer to chat? Order on WhatsApp instead.'],
       ['Shipping', 'DHL from Indonesia at one flat rate to every country, free on larger orders.'],
     ],
   },

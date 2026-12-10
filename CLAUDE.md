@@ -7,8 +7,10 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - `apps/web`: React + Vite storefront AND the owner's "Studio" (behind a login). Supabase for data/auth,
   Vercel for hosting (`apps/web/vercel.json`). `apps/api`, `apps/pocketbase` are legacy.
 - Two shops from one app: Indonesian at `/` (rupiah, domestic only: cart → checkout → payment page with
-  bank transfer + proof upload or DOKU) and English at `/en` (buyers abroad, US$, DHL; they order **on
-  WhatsApp only** — no checkout form, no payment page, no order number; `/pay/<token>` is retired).
+  bank transfer + proof upload or DOKU) and English at `/en` (buyers abroad, US$, DHL). Since 11 Dec 2026 the
+  EN cart has TWO ways side by side: an address form → order number → `/en/pay/<token>` (Wise/Remitly/WU/wire
+  + receipt upload, no PayPal) AND "Order on WhatsApp". The form alone (10–14 Nov) made buyers stop writing to
+  Dekito, so the WhatsApp button must stay beside it (guard `abroadOrdersTwoWays`).
 - All buyer text lives in `apps/web/src/i18n/messages.js` (`MESSAGES.id` / `MESSAGES.en`, keys paired).
   Studio text is mostly hardcoded Indonesian in JSX.
 - Product content (names, notes, descriptions, prices, stock, articles) lives in Supabase and is Dekito's.

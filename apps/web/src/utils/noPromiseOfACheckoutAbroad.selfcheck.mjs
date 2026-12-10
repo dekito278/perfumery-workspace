@@ -1,6 +1,7 @@
 // `node src/utils/noPromiseOfACheckoutAbroad.selfcheck.mjs`
 //
-// Twelfth visitor audit, 15 Nov 2026. Since #663 a buyer abroad orders on WhatsApp, and since #595 nobody is
+// Twelfth visitor audit, 15 Nov 2026 (order texts revised 11 Dec 2026, when the cart's own order came back beside
+// WhatsApp). Since #663 a buyer abroad orders on WhatsApp, and since #595 nobody is
 // handed a SOLI code after ordering — but three pages still described the old way:
 //  - the account page (both shops): "Kode ini diberikan setelah checkout pertama" — a code no one gets now;
 //  - the English tracking page: "Your order number is on the payment page" — a page these buyers never see;
@@ -18,9 +19,11 @@ assert.doesNotMatch(id['cust.codeGivenKeep'], /diberikan setelah checkout/);
 assert.doesNotMatch(en['cust.codeGivenKeep'], /after your first checkout/);
 for (const lang of [id, en]) assert.match(lang['cust.codeGivenKeep'], /Google/, 'a new buyer is told what to do instead');
 
-assert.doesNotMatch(en['track.whereNumber'], /payment page/);
+// Since 11 Dec 2026 the English cart takes the order again AND keeps WhatsApp beside it: each text names both
+// ways, so neither the buyer who paid on the payment page nor the one who chatted is told something untrue.
+assert.match(en['track.whereNumber'], /payment page/);
 assert.match(en['track.whereNumber'], /WhatsApp/);
-assert.doesNotMatch(en['pay.noSessionBody'], /how to pay appears here/);
+assert.match(en['pay.noSessionBody'], /cart/);
 assert.match(en['pay.noSessionBody'], /WhatsApp/);
 assert.match(en['cust.heroBody'], /WhatsApp/);
 
