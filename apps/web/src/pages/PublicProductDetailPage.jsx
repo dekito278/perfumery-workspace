@@ -35,6 +35,7 @@ import ProductStoryLink from '@/components/storefront/ProductStoryLink.jsx';
 import { relatedFor } from '@/utils/relatedProducts.js';
 import { productCopyFor } from '@/utils/productCopy.js';
 import { taglineFor } from '@/data/perfumeTaglines.js';
+import { useLocalPrice } from '@/hooks/useLocalPrice.js';
 import InternationalPrice from '@/components/storefront/InternationalPrice.jsx';
 import FreeVialNote from '@/components/storefront/FreeVialNote.jsx';
 import BuyerAnswers from '@/components/storefront/BuyerAnswers.jsx';
@@ -62,6 +63,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
   const slug = slugProp || slugParam;
   const studioProducts = useStorefrontProducts();
   const { t, region, isInternational } = useTranslate();
+  const { localFor } = useLocalPrice();
   const visibleProducts = studioProducts.filter(isProductVisibleInStorefront);
   const catalog = getPublicFragranceCatalog(visibleProducts);
   const product = findPublicFragrance(slug, visibleProducts);
@@ -573,7 +575,8 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
               {/* The dollar, for the same reason the headline shows it — see the note at the top of
                   InternationalPrice.jsx. The rupiah of an export price is Dekito's book figure, not the
                   amount the buyer is asked to send. */}
-              <span className="text-sm text-ng-dust">{isInternational && !exportPrice ? t('price.onRequest') : quotedInternationalPrice(exportPrice, selectedPriceLabel)}</span>
+              {/* The buyer's own money first, like the price above it (11 Dec 2026): "≈ AED 312 · US$85". */}
+              <span className="text-sm text-ng-dust">{isInternational && !exportPrice ? t('price.onRequest') : [exportPrice && localFor(usdPriceFor(exportPrice)) ? `≈ ${localFor(usdPriceFor(exportPrice))}` : '', quotedInternationalPrice(exportPrice, selectedPriceLabel)].filter(Boolean).join(' · ')}</span>
             </div>
           </div>
           {/* The sticky bar is a second add-to-cart, in both shops. From 18 Sep to 6 Oct 2026 it carried

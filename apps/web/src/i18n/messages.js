@@ -1423,7 +1423,7 @@ export const MESSAGES = {
 
     'pyramid.title': 'SCENT PYRAMID',
     'pyramid.topCaption': 'First impression',
-    'pyramid.heartCaption': 'The heart',
+    'pyramid.heartCaption': 'The core',
     'pyramid.baseCaption': 'What lingers',
     'pyramid.strengthLabel': '{tier} strength: {percent} percent',
 
