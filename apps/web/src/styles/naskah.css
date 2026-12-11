@@ -1962,7 +1962,12 @@ body:has(.solivagant-editorial-home, .ng-scope) [data-sonner-toaster] [data-sonn
     right: 16px;
     width: auto;
     bottom: calc(16px + env(safe-area-inset-bottom));
+    /* Compact on a phone (11 Dec 2026): it covered about a third of the screen. */
+    padding: 14px 16px 12px;
   }
+  .ng-welcome__title { margin-bottom: 4px; font-size: 19px; }
+  .ng-welcome__body { margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
+  .ng-welcome__actions .ng-btn { min-height: 40px; padding-block: 8px; }
 }
 
 body:has(.ng-buybar.is-visible) .ng-welcome {

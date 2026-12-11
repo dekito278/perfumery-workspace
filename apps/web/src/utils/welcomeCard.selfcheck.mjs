@@ -12,13 +12,15 @@ import { isWelcomePage } from './welcomeCard.js';
 import { instagramUrl } from '../data/brandProfile.js';
 import { MESSAGES } from '../i18n/messages.js';
 
-for (const path of ['/', '/home', '/catalog', '/catalog/hug-n-1', '/about', '/help', '/journal', '/journal/abc',
-  '/reviews', '/mobile', '/mobile/home', '/mobile/catalog/hug-n-1']) {
+for (const path of ['/', '/home', '/catalog', '/about', '/help', '/journal', '/journal/abc',
+  '/reviews', '/mobile', '/mobile/home']) {
   assert.ok(isWelcomePage(path), `the welcome card may show on ${path}`);
 }
 for (const path of ['/cart', '/checkout', '/payment/ORD-1', '/pay/abc', '/track-order', '/customer',
   '/customer/invoice/ORD-1', '/bespoke', '/welcome', '/login', '/dashboard', '/mobile/cart', '/mobile/checkout',
-  '/catalogue', '/helpdesk']) {
+  '/catalogue', '/helpdesk',
+  // A product page (11 Dec 2026): the card covered the description under the price on a phone.
+  '/catalog/hug-n-1', '/mobile/catalog/hug-n-1']) {
   assert.ok(!isWelcomePage(path), `the welcome card must stay off ${path}`);
 }
 
