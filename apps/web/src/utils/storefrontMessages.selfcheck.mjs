@@ -57,6 +57,7 @@ const IDENTICAL_ON_PURPOSE = new Set([
                         // bank form itself prints, in both languages
   'pay.link.fieldBank', // the label above a bank name, one word, the same one here
   'pay.link.fieldBic',  // an ISO code's name
+  'about.bespoke',      // "Bespoke ritual" — the service's one name, in both shops (11 Dec 2026)
   'home.collabEyebrow', // "BESPOKE" — the section is named after the service, the same word in both (11 Dec 2026)
   'home.ngSignature',   // "— Dekito": a signature is not translated
   // home.tab left this list on 13 Nov 2026: it is also the WhatsApp card title of the bare domain, and

@@ -109,7 +109,7 @@ export const checkoutPaymentMethods = [
     label: 'DOKU Checkout',
     labelKey: 'paymethod.doku',
     shortLabel: 'DOKU',
-    description: 'Bayar lewat panel DOKU dengan metode pembayaran digital.',
+    description: 'Bayar online lewat DOKU, dengan metode pembayaran digital pilihanmu.',
     descriptionKey: 'paymethod.dokuBody',
   },
 ];
