@@ -23,7 +23,8 @@ assert.ok(!existsSync(join(root, 'components', 'storefront', 'SwitchToIndonesiaH
 assert.match(pdp, /\) : isInternational \? \(\s*\/\/[^\n]*\n\s*<p className="m-0 font-ng-display text-\[40px\] leading-none">\{t\('price\.onRequest'\)\}<\/p>/,
   'the English product page falls back to the rupiah price when a bottle has no export price');
 assert.match(pdp, /isInternational && !exportPrice \? t\('pdp\.addToCart'\)/, 'the English add-to-cart label names a rupiah price');
-assert.match(pdp, /isInternational && !exportPrice \? t\('price\.onRequest'\) : quotedInternationalPrice/, 'the English sticky bar names a rupiah price');
+// The ≈ local amount may lead (11 Dec 2026); what follows on-request is still the dollar quote, never rupiah.
+assert.match(pdp, /isInternational && !exportPrice \? t\('price\.onRequest'\) : \[exportPrice && localFor\(usdPriceFor\(exportPrice\)\)[^\n]*quotedInternationalPrice\(exportPrice, selectedPriceLabel\)\]/, 'the English sticky bar names a rupiah price');
 const card = read('components', 'storefront', 'CardPrice.jsx');
 assert.match(card, /if \(isInternational\) return <span className=\{className\}>\{t\('price\.onRequest'\)\}<\/span>;/,
   'an English card with no export price shows the rupiah price');
