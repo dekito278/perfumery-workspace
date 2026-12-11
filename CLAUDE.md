@@ -46,6 +46,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   The per-zone DHL cost is still computed, only as what the shop carries. US$0 shipping is a real figure and reads "Free". DHL's remote-area (ODA) fee is the shop's cost, never charged or mentioned to buyers (Dekito, 10 Dec 2026). The destination
   is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
   product page says the delivered total under the price. Guard: `abroadLandedPrice`.
+  The buyer's own money shows beside US$ (Dekito, 11 Dec 2026, `utils/localCurrency.js`, daily rate, rounded, "≈"):
+  catalogue/product page lead with it ("≈ AED 365 · US$99"), cart and pay page lead with US$. A guide only — the
+  charge stays US$. Guard: `localCurrency`.
 - "Cara jadi member" opens WhatsApp ("saya mau jadi member"); Dekito replies with a code (Indonesian shop only).
 - Free vial: one per bottle, at most 3 per order, each a different scent (18 Nov 2026); server enforces it.
 - Discovery sets (category "Discovery Set", `src/utils/discoverySet.js`): Set I–III Rp199.000 / US$35, Set IV

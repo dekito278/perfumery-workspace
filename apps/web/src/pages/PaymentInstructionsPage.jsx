@@ -4,6 +4,7 @@ import { useParams } from 'react-router-dom';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
+import { useLocalPrice } from '@/hooks/useLocalPrice.js';
 import { findOrderByPaymentToken } from '@/services/paymentLinkService.js';
 import { paymentAmountUsd } from '@/utils/internationalOrder.js';
 import { submitOrderPaymentProof } from '@/services/orderService.js';
@@ -92,6 +93,7 @@ const Field = ({ label, value }) => (
 const PaymentInstructionsPage = () => {
   const { token = '' } = useParams();
   const { t } = useTranslate();
+  const { localFor } = useLocalPrice();
   const [order, setOrder] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -139,6 +141,8 @@ const PaymentInstructionsPage = () => {
                 {/* The dollar figure, with the shop's own rounding — the same number the quote carried. */}
                 <strong>{usd ? `US$${usd}` : ''}</strong>
               </p>
+              {/* The buyer's own money as a guide only: the transfer is the US$ figure above. */}
+              {usd && localFor(usd) ? <p className="pay-link__note">{t('pay.link.localApprox', { local: localFor(usd) })}</p> : null}
 
 
               <article className="pay-link__block">
