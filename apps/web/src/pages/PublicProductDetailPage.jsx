@@ -34,6 +34,7 @@ import { useTranslate } from '@/hooks/useTranslate.js';
 import ProductStoryLink from '@/components/storefront/ProductStoryLink.jsx';
 import { relatedFor } from '@/utils/relatedProducts.js';
 import { productCopyFor } from '@/utils/productCopy.js';
+import { taglineFor } from '@/data/perfumeTaglines.js';
 import InternationalPrice from '@/components/storefront/InternationalPrice.jsx';
 import FreeVialNote from '@/components/storefront/FreeVialNote.jsx';
 import BuyerAnswers from '@/components/storefront/BuyerAnswers.jsx';
@@ -332,6 +333,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
                   <div>
                     <h1 className="ng-display text-[clamp(38px,12vw,56px)] font-normal [overflow-wrap:anywhere] md:text-[clamp(56px,6.5vw,88px)]">{named.name}</h1>
                     {named.script ? <p className="m-0 mt-2.5 font-ng-java text-[28px] text-ng-ash">{named.script}</p> : null}
+                    {taglineFor(product, region) ? <p className="m-0 mt-3 text-[17px] leading-snug text-ng-sand">{taglineFor(product, region)}</p> : null}
                   </div>
 
                   <div className="flex flex-col gap-3 border-y border-ng-bone/15 py-5">
