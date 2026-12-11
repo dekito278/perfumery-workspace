@@ -24,6 +24,7 @@ const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replac
 const cartSource = readFileSync(join(here, '..', 'services', 'cartService.js'), 'utf8');
 const freeVialUrl = new URL('./freeVial.js', import.meta.url).href;
 const runnable = `import { isFreeVialLine } from '${freeVialUrl}';\n`
+  + `import { WIRE_BANK } from '${new URL('../data/wireBank.js', import.meta.url).href}';\n`
   + 'const STUB_ENV = {};\nconst normalizeWhatsAppPhoneNumber = (v = "") => String(v).replace(/\\D/g, "");\n'
   + cartSource.replace(/^(?:import|export)[\s\S]*?from '[^']+';\n/gm, '').replace(/import\.meta\.env/g, 'STUB_ENV');
 const { buildCheckoutDraft, buildOrderNotes } = await import(

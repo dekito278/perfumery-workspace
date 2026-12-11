@@ -202,9 +202,9 @@ console.log('internationalOrder selfcheck OK (server charges what the cart showe
   assert.match(pay, /notify-proof/, 'and Dekito is told');
   const cartService = read('services', 'cartService.js');
   const endpointSource = readFileSync(join(srcDir, '..', 'api', 'orders', 'create.js'), 'utf8');
-  for (const fallback of ["'PT Bank SMBC Indonesia Tbk (Jenius)'", "'SUNIIDJA'"]) {
-    assert.ok(cartService.includes(fallback) && endpointSource.includes(fallback),
-      `the endpoint and INTERNATIONAL_TRANSFER_PAYMENT disagree on the fallback ${fallback}`);
+  for (const source of ['WIRE_BANK.name', 'WIRE_BANK.swift', 'WIRE_BANK.address', "VITE_PAY_BANK_ACCOUNT"]) {
+    assert.ok(cartService.includes(source) && endpointSource.includes(source),
+      `the endpoint and INTERNATIONAL_TRANSFER_PAYMENT disagree on where ${source} comes from`);
   }
   const studio = read('pages', 'ExportShippingCalculatorPage.jsx');
   for (const key of ['amountUsd', 'currency', 'amountIdr', 'usdRate', 'bankName', 'swift', 'accountNumber', 'accountName', 'bankAddress']) {

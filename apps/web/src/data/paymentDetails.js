@@ -12,13 +12,12 @@
 //   VITE_PAY_BANK_NAME       e.g. BCA (Bank Central Asia)
 //   VITE_PAY_BANK_ACCOUNT    the account number
 //   VITE_PAY_BANK_HOLDER     the name on the account
-//   VITE_PAY_WIRE_BANK       the USD/SWIFT bank's name
-//   VITE_PAY_WIRE_BIC        its SWIFT/BIC code
-//   VITE_PAY_WIRE_ACCOUNT    the USD account number
-//   VITE_PAY_WIRE_ADDRESS    the branch address the wire form asks for
+//   (the SWIFT wire goes to the same BCA account since 11 Dec 2026 — data/wireBank.js; VITE_PAY_WIRE_* unused)
 //   VITE_PAY_CASH_CITY       the city for a Western Union cash pickup
 //
 // No PayPal: Dekito's PayPal is permanently banned (removed 11 Dec 2026 when this page came back).
+
+import { WIRE_BANK } from './wireBank.js';
 
 const read = (name) => {
   try {
@@ -37,10 +36,10 @@ export const PAY_BANK = {
 };
 
 export const PAY_WIRE = {
-  bank: read('VITE_PAY_WIRE_BANK'),
-  bic: read('VITE_PAY_WIRE_BIC'),
-  account: read('VITE_PAY_WIRE_ACCOUNT'),
-  address: read('VITE_PAY_WIRE_ADDRESS'),
+  bank: WIRE_BANK.name,
+  bic: WIRE_BANK.swift,
+  account: read('VITE_PAY_BANK_ACCOUNT'),
+  address: WIRE_BANK.address,
   holder: read('VITE_PAY_BANK_HOLDER'),
 };
 

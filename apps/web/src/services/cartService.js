@@ -1,4 +1,5 @@
 import { normalizeWhatsAppPhoneNumber } from '@/utils/phoneNumber.js';
+import { WIRE_BANK } from '@/data/wireBank.js';
 import { dropOrphanedGift, isFreeVialLine } from '@/utils/freeVial.js';
 export { reconcileCartLines } from '@/utils/cartReconcile.js';
 
@@ -67,16 +68,14 @@ export const INTERNATIONAL_TRANSFER_PAYMENT = {
   id: 'manual_transfer_usd',
   provider: 'manual_transfer_usd',
   label: 'International transfer (USD)',
-  // BTPN was renamed PT Bank SMBC Indonesia Tbk. The old name sat here on a block an overseas buyer
-  // copies into a wire form, and a wire naming a bank that no longer has that name is a transfer that
-  // gets queried or returned — which is exactly the stall this shop has been losing orders to.
-  bankName: payEnv('VITE_PAY_WIRE_BANK', 'PT Bank SMBC Indonesia Tbk (Jenius)'),
-  swift: payEnv('VITE_PAY_WIRE_BIC', 'SUNIIDJA'),
-  accountNumber: payEnv('VITE_PAY_WIRE_ACCOUNT'),
+  // BCA since 11 Dec 2026 (data/wireBank.js): the bank's published name, SWIFT and head-office address,
+  // and the same account Wise/Remitly pay into. (Before that a Jenius USD account; before THAT the bank was
+  // still called BTPN here, and a wire naming a renamed bank is a transfer that gets queried.)
+  bankName: WIRE_BANK.name,
+  swift: WIRE_BANK.swift,
+  accountNumber: payEnv('VITE_PAY_BANK_ACCOUNT'),
   accountName: payEnv('VITE_PAY_BANK_HOLDER'),
-  // Wire forms ask for the bank's address and this block never carried one, so it was typed by hand or
-  // left blank. No fallback: an address invented here would be worse than none.
-  bankAddress: payEnv('VITE_PAY_WIRE_ADDRESS', ''),
+  bankAddress: WIRE_BANK.address,
   currency: 'USD',
 };
 

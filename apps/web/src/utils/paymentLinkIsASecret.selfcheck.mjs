@@ -67,7 +67,7 @@ for (const file of [
 }
 const details = read('src', 'data', 'paymentDetails.js');
 assert.match(details, /import\.meta\.env/, 'the details come from the environment');
-for (const name of ['VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_WIRE_ACCOUNT', 'VITE_PAY_BANK_HOLDER']) {
+for (const name of ['VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_BANK_HOLDER']) {
   assert.ok(details.includes(name), `${name} is read, so Vercel has somewhere to put it`);
 }
 // Unset is a state, not a blank line: a half-filled bank block loses a buyer's transfer.

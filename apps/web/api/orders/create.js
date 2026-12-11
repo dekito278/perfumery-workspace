@@ -25,6 +25,7 @@ import { sanitizeClientContext } from '../../src/utils/clientContext.js';
 import { resolveTierPrice, tierPricesForLine, indexTierPrices } from '../../src/utils/tierPrice.js';
 import { DEFAULT_ITEM_WEIGHT_GRAM, totalItemWeightGram } from '../../src/utils/itemWeight.js';
 import { isDiscoverySet, weighSetLines } from '../../src/utils/discoverySet.js';
+import { WIRE_BANK } from '../../src/data/wireBank.js';
 import { FREE_VIAL_LINE_QUANTITY, FREE_VIAL_PRICE_LABEL, FREE_VIAL_TAG, freeVialProblem, isFreeVialProduct, weighFreeVialLines } from '../../src/utils/freeVial.js';
 import { sendOrderAlert } from '../../src/utils/orderNotifier.js';
 import { asCustomerCode } from '../../src/utils/customerCode.js';
@@ -931,18 +932,18 @@ const createInternationalOrder = async (res, input, clientContext) => {
     payment_token: paymentToken,
     // The same block Studio's export screen freezes onto its orders (ExportShippingCalculatorPage), read by
     // /payment?order= — the page the Studio message templates and the buyer's portal link to. Without it
-    // that page shows the domestic BCA account for a dollar order. Env names and fallbacks mirror
-    // INTERNATIONAL_TRANSFER_PAYMENT in cartService.js, which the browser cannot share with this file.
+    // that page shows the domestic BCA account for a dollar order. Same sources as
+    // INTERNATIONAL_TRANSFER_PAYMENT in cartService.js: WIRE_BANK (data/wireBank.js) + the BCA account env.
     payment_response: {
       amountUsd: quote.totalUsd,
       currency: 'USD',
       amountIdr: quote.subtotalIdr,
       usdRate: rate,
-      bankName: process.env.VITE_PAY_WIRE_BANK || 'PT Bank SMBC Indonesia Tbk (Jenius)',
-      swift: process.env.VITE_PAY_WIRE_BIC || 'SUNIIDJA',
-      accountNumber: process.env.VITE_PAY_WIRE_ACCOUNT || '',
+      bankName: WIRE_BANK.name,
+      swift: WIRE_BANK.swift,
+      accountNumber: process.env.VITE_PAY_BANK_ACCOUNT || '',
       accountName: process.env.VITE_PAY_BANK_HOLDER || '',
-      bankAddress: process.env.VITE_PAY_WIRE_ADDRESS || '',
+      bankAddress: WIRE_BANK.address,
     },
     courier_name: `DHL Express / US$${quote.shippingUsd}${eta ? ` / ${eta}` : ''}`,
     source: 'storefront',
