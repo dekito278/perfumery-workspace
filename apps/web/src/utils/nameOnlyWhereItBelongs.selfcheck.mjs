@@ -7,7 +7,8 @@
 import assert from 'node:assert/strict';
 import { MESSAGES } from '../i18n/messages.js';
 
-const ALLOWED = new Set(['home.tab', 'home.meta', 'about.tab', 'about.meta', 'about.p1', 'nav.footerTagline']);
+// home.ngSignature: Dekito signs his own thank-you under the home hero (his words, 11 Dec 2026).
+const ALLOWED = new Set(['home.tab', 'home.meta', 'about.tab', 'about.meta', 'about.p1', 'nav.footerTagline', 'home.ngSignature']);
 const named = [];
 for (const [language, table] of Object.entries(MESSAGES)) {
   for (const [key, value] of Object.entries(table)) {

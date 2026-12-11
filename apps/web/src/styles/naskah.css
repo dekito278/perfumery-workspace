@@ -853,12 +853,6 @@ input[type="search"].ng-field::-webkit-search-cancel-button {
   letter-spacing: -0.03em;
 }
 
-.ng-hero__note {
-  margin: -12px 0 0;
-  color: var(--ng-bone);
-  font-size: 15px;
-}
-
 .ng-ring {
   position: absolute;
   top: 120px;
@@ -1896,6 +1890,23 @@ body:has(.solivagant-editorial-home, .ng-scope) [data-sonner-toaster] [data-sonn
 
 /* The first-visit card (WelcomeCard.jsx): a corner card, not a modal. Bottom-left on a wide screen so it
    never meets the back-to-top button on the right; full width above the buy bar on a phone. */
+/* Dekito's thank-you under the hero lead, signed (11 Dec 2026). */
+.ng-hero__thanks {
+  margin: -14px 0 0;
+  max-width: 560px;
+  color: var(--ng-sand);
+  font-family: var(--ng-font-display);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.4;
+}
+.ng-hero__signature {
+  display: block;
+  margin-top: 6px;
+  color: var(--ng-dust);
+  font-size: 18px;
+}
+
 .ng-welcome {
   position: fixed;
   left: clamp(16px, 3vw, 32px);

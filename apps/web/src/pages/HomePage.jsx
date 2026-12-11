@@ -13,7 +13,6 @@ import { buildWhatsAppCheckoutUrl } from '@/services/cartService.js';
 import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
 import { useStorefrontProducts } from '@/hooks/useStorefrontProducts.js';
-import { useAuth } from '@/contexts/AuthContext.jsx';
 import { shortNoteList } from '@/utils/shortNoteList.js';
 import { CURATED_LIMIT_DESKTOP, orderForAbroad, perfumeCountOf, pickCuratedProducts, pickHomeShelf } from '@/utils/curatedProducts.js';
 import { useTierPrices } from '@/hooks/useStorefrontProducts.js';
@@ -102,7 +101,6 @@ const HomePage = () => {
     order: isInternational ? (list) => orderForAbroad(list, exportPriceOf) : (list) => list,
   }), [collectionProducts, publicCatalog, isInternational, exportPriceOf]);
   const perfumeCount = perfumeCountOf(publicCatalog);
-  const { currentUser } = useAuth();
   const featuredName = featured ? splitScriptName(featured.name) : null;
 
   // Journal articles
@@ -175,22 +173,22 @@ const HomePage = () => {
                   index ? <em key={line}><br />{line}</em> : <React.Fragment key={line}>{line}</React.Fragment>
                 ))}
               </h1>
+              {/* Dekito's own words, signed (11 Dec 2026). The member line and the sign-in button left the hero
+                  the same day: a sales line under a signature read as a form. Members are in "Pesan langsung"
+                  further down, and the account is in the header. */}
               <p className="ng-lead">{t('home.ngLead')}</p>
-              {/* The one line that says why to buy here rather than on a marketplace. */}
-              <p className="ng-hero__note">{t('home.note')}</p>
+              <p className="ng-hero__thanks">
+                {t('home.ngThanks')}
+                <span className="ng-hero__signature">{t('home.ngSignature')}</span>
+              </p>
               <div className="flex flex-wrap items-center gap-3.5">
                 <Link to="/catalog" className="ng-btn">
                   {t('home.seeCollection')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                {/* Abroad there is no member price and no account to open (30 Nov 2026): the second button was
-                    "SIGN IN", a door to nothing. What a buyer abroad asks next is how it reaches them. */}
+                {/* Abroad the next question is how it reaches them (30 Nov 2026). */}
                 {region === 'en' ? (
                   <Link to="/help" className="ng-btn ng-btn--ghost">{t('home.shippingCta')}</Link>
-                ) : (
-                  <Link to="/customer" className="ng-btn ng-btn--ghost">
-                    {t(currentUser ? 'nav.account' : 'nav.accountSub')}
-                  </Link>
-                )}
+                ) : null}
               </div>
             </div>
             <p className="ng-hero__scroll ng-mono" aria-hidden="true">
@@ -223,28 +221,19 @@ const HomePage = () => {
                   {firstParagraph(productCopyFor(featured, region).description) ? (
                     <p className="m-0 max-w-[520px] font-ng-display text-[22px] italic leading-snug text-ng-sand md:text-[26px]">{firstParagraph(productCopyFor(featured, region).description)}</p>
                   ) : null}
-                  <dl className="m-0 flex flex-col border-t border-ng-bone/15">
+                  {/* What it smells of, then one line of facts (11 Dec 2026): the labelled rows "Bahan / Ukuran /
+                      Harga" read like a spec sheet, and "Bahan: Green" was not even true. */}
+                  <div className="flex flex-col gap-2 border-t border-ng-bone/15 pt-5 text-[15px]">
                     {shortNoteList(productCopyFor(featured, region).notes, HOME_CARD_NOTE_LIMIT) ? (
-                      <div className="flex justify-between gap-6 border-b border-ng-bone/15 py-3.5 text-[15px]">
-                        <dt className="ng-mono text-ng-ash">{t('home.ngFeatNotes')}</dt>
-                        <dd className="m-0 text-right text-ng-sand">{shortNoteList(productCopyFor(featured, region).notes, HOME_CARD_NOTE_LIMIT)}</dd>
-                      </div>
+                      <p className="m-0 text-ng-sand">{shortNoteList(productCopyFor(featured, region).notes, HOME_CARD_NOTE_LIMIT)}</p>
                     ) : null}
-                    {featured.size ? (
-                      <div className="flex justify-between gap-6 border-b border-ng-bone/15 py-3.5 text-[15px]">
-                        <dt className="ng-mono text-ng-ash">{t('home.ngFeatSize')}</dt>
-                        <dd className="m-0 text-right text-ng-sand">{featured.size}</dd>
-                      </div>
-                    ) : null}
-                    <div className="flex justify-between gap-6 border-b border-ng-bone/15 py-3.5 text-[15px]">
-                      <dt className="ng-mono text-ng-ash">{t('home.ngFeatPrice')}</dt>
-                      <dd className="m-0 flex flex-col items-end gap-1 text-right">
-                        <CardPrice product={featured} />
-                      </dd>
-                    </div>
-                  </dl>
+                    <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-ng-dust">
+                      {featured.size ? <span>{featured.size} ·</span> : null}
+                      <CardPrice product={featured} className="text-ng-bone" />
+                    </p>
+                  </div>
                   <div className="flex flex-wrap gap-3.5">
-                    <Link to={`/catalog/${featured.slug}`} className="ng-btn">{t('home.ngFeatCta')}</Link>
+                    <Link to={`/catalog/${featured.slug}`} className="ng-btn">{t('home.ngFeatCta', { name: featuredName.name })}</Link>
                   </div>
                 </div>
               </div>
@@ -375,15 +364,15 @@ const HomePage = () => {
               <h2 id="home-collab-title" className="ng-display ng-h2 max-w-[980px]">{t('home.collabHeading')}</h2>
               <p className="ng-lead">{t('home.collabBody')}</p>
               <div className="flex flex-wrap gap-3.5">
+                <Link to="/bespoke" className="ng-btn">{t('home.statementCta')}</Link>
                 <a
                   href={buildWhatsAppCheckoutUrl(t('home.collabMessage'))}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ng-btn"
+                  className="ng-btn ng-btn--ghost"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" /> {t('home.collabCta')}
                 </a>
-                <Link to="/bespoke" className="ng-btn ng-btn--ghost">{t('home.statementCta')}</Link>
               </div>
             </div>
           </section>

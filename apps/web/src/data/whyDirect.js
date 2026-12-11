@@ -31,7 +31,8 @@ export const WHY_DIRECT_REASONS = [
     key: 'atelier',
     titleKey: 'why.atelier.title',
     bodyKey: 'why.atelier.body',
-    to: '/bespoke',
+    // To who makes it (11 Dec 2026): "Langsung dari perfumer" sent people to the bespoke form.
+    to: '/about',
     ctaKey: 'why.atelier.cta',
   },
   {
