@@ -21,6 +21,8 @@ const reviewDate = (value, locale) => {
   return new Date(time).toLocaleDateString(locale, { month: 'short', year: 'numeric' });
 };
 
+const translateUrl = (text) => `https://translate.google.com/?sl=id&tl=en&op=translate&text=${encodeURIComponent(text)}`;
+
 export const ReviewItem = ({ review, showProduct = false }) => {
   const { t, isInternational } = useTranslate();
   const locale = isInternational ? 'en-US' : 'id-ID';
@@ -38,6 +40,18 @@ export const ReviewItem = ({ review, showProduct = false }) => {
       </div>
       {review.body ? <p className="m-0 whitespace-pre-line text-[17px] leading-relaxed text-ng-sand">{review.body}</p> : null}
       <p className="ng-mono m-0 text-ng-ash">{date ? `${who} · ${date}` : who}</p>
+      {/* English shop: the review stays as written; this opens Google Translate with its text (11 Dec 2026).
+          Only the words go — never the buyer's name. */}
+      {isInternational && review.body ? (
+        <a
+          href={translateUrl([review.body, review.reply].filter(Boolean).join('\n\n'))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="ng-link self-start text-sm"
+        >
+          {t('review.translate')}
+        </a>
+      ) : null}
       {review.reply ? (
         <div className="border-l-2 border-ng-bone/20 pl-4">
           <p className="ng-mono m-0 text-ng-ash">{t('review.replyFrom')}</p>
