@@ -57,7 +57,8 @@ const IDENTICAL_ON_PURPOSE = new Set([
                         // bank form itself prints, in both languages
   'pay.link.fieldBank', // the label above a bank name, one word, the same one here
   'pay.link.fieldBic',  // an ISO code's name
-  'why.atelier.cta',  // "Bespoke ritual" is the name of the service, not a description of it
+  'home.collabEyebrow', // "BESPOKE" — the section is named after the service, the same word in both (11 Dec 2026)
+  'home.ngSignature',   // "— Dekito": a signature is not translated
   // home.tab left this list on 13 Nov 2026: it is also the WhatsApp card title of the bare domain, and
   // Dekito saw his Indonesian shop shared as "Artisan Perfumery Atelier by Dekito".
   'home.tabMobile',   // same

@@ -53,18 +53,14 @@ assert.match(home, /pickCuratedProducts\(publicCatalog, CURATED_LIMIT_DESKTOP\)/
 assert.doesNotMatch(home, /publicCatalog\.slice\(0, 8\)/, 'and not take the first eight');
 // The phone home retired with the phone storefront (2026-10-31); one home, one cap.
 
-// --- 7. The hero says why, and offers the way in — on both homes, following the session -----------------
-// The hero line moved into the message file when the storefront learned English. Both surfaces must
-// still carry a reason to buy here, and the second CTA must still follow the session.
-assert.match(home, /\{t\('home\.note'\)\}/, 'desktop hero must give the reason to buy here');
-assert.match(MESSAGES.id['home.note'], /Harga member, langsung dari kami\./, 'and in Indonesian it is the member price');
-// In English it cannot be the member price: an international order does not get one. It still has to say
-// something — a hero with no reason is the state this guard was written to prevent.
-assert.doesNotMatch(MESSAGES.en['home.note'], /member/i, 'the English hero must not promise a member price');
-assert.ok(MESSAGES.en['home.note'].length > 20, 'but it must still give a reason to buy here');
-
-// The redesign uppercases in CSS, so the call is optional; following the session is not.
-assert.match(home, /to="\/customer"[\s\S]{0,240}?\{t\(currentUser \? 'nav\.account' : 'nav\.accountSub'\)(\.toUpperCase\(\))?\}/, 'desktop hero second CTA follows the session');
+// --- 7. The hero is Dekito's own words, signed (11 Dec 2026) -------------------------------------------------
+// Until then it carried a member-price line and a sign-in button; under a personal thank-you they read as a
+// form ("terlalu kaku"). The reason to buy here is the "Pesan langsung" section (WhyBuyDirect), the account
+// is in the header.
+assert.match(home, /\{t\('home\.ngThanks'\)\}[\s\S]{0,120}\{t\('home\.ngSignature'\)\}/, 'the hero carries his thank-you and signature');
+assert.match(MESSAGES.id['home.ngLead'], /Saya meracik tiap botol dengan tangan, dalam small batch\./, 'his words, as he wrote them');
+assert.match(MESSAGES.id['home.ngThanks'], /^Terima kasih telah mengikuti perjalanan saya\.$/);
+assert.match(home, /<WhyBuyDirect \/>/, 'the reason to buy here is still on the page');
 assert.match(home, /\{t\('home\.seeCollection'\)\}/, 'the original CTA stays — the reason is added, not swapped in');
 
 // --- 8. The home shows bottles (Dekito, 26 Nov 2026) --------------------------------------------------------

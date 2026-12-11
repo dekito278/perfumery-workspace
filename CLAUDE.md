@@ -32,6 +32,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Voice: "kami"/"kamu", warm, plain, a little cheeky — taken from his own product copy. Use the name
   "Dekito" rarely (brand line only); he found it "terlalu caper". Perfume is "diracik", not "dirakit".
 - Home headline is "Buat yang jalan sendiri." / "For those who wander alone." (what *solivagant* means).
+  Under it, Dekito's own words, signed (11 Dec 2026): "…Saya meracik tiap botol dengan tangan, dalam small batch.
+  Terima kasih telah mengikuti perjalanan saya. — Dekito" (the one place he signs). "Small batch", never "edisi kecil".
 - "kode pelanggan" is the one name for the old SOLI code (no longer handed out; member pricing = member
   code + Google sign-in). "Bespoke ritual" stays as the menu name.
 - The visitor's COUNTRY picks the shop (18 Nov 2026, `apps/web/middleware.js` + `src/utils/shopByCountry.js`):

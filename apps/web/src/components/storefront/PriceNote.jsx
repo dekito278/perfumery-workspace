@@ -58,7 +58,7 @@ const PriceNote = ({ product, variant = null, className = '' }) => {
   const soldOut = variant && variant.stock != null && Number(variant.stock) <= 0;
   if (!overseasPrice && !soldOut && price && memberPrice && memberPrice < price) {
     return (
-      <p className={`mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs font-bold uppercase tracking-[0.12em] text-ng-ember ${className}`}>
+      <p className={`mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs font-bold text-ng-ember ${className}`}>
         {/* Said, not priced (Dekito, 12 Nov 2026): the member price depends on the community code. */}
         <span>{t('price.memberHint')}</span>
         <MemberAskLink className="inline-flex min-h-[44px] items-center font-bold normal-case tracking-normal underline underline-offset-2" />
