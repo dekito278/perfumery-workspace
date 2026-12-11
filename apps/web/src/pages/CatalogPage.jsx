@@ -30,6 +30,7 @@ import { matchesWear } from '@/utils/productWear.js';
 import WearFilter from '@/components/storefront/WearFilter.jsx';
 import { splitScriptName, plainName } from '@/utils/scriptName.js';
 import { productCopyFor } from '@/utils/productCopy.js';
+import { taglineFor } from '@/data/perfumeTaglines.js';
 import { matchesCatalogSearch } from '@/utils/catalogSearch.js';
 
 // Three notes is what fits on a card at phone width without wrapping to a third line.
@@ -315,9 +316,9 @@ const CatalogPage = () => {
                           <h2 className="m-0 font-ng-display text-[24px] font-normal leading-none [overflow-wrap:anywhere] md:text-[28px]">{named.name}</h2>
                           <CardRating stats={reviewStats[product.slug]} className="self-start" />
                         </Link>
-                        {/* What it smells of, in three words — the clamp the cart lines already use. */}
+                        {/* What it smells of: Dekito's one-line tagline, else three notes (the cart lines' clamp). */}
                         <span className="text-[14px] leading-normal text-ng-dust">
-                          {shortNoteList(productCopyFor(product, region).notes, CARD_NOTE_LIMIT)}
+                          {taglineFor(product, region) || shortNoteList(productCopyFor(product, region).notes, CARD_NOTE_LIMIT)}
                         </span>
                         <span className="flex flex-col gap-1 text-[15px]">
                           <CardPrice product={product} />
