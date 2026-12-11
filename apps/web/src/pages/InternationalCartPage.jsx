@@ -210,7 +210,7 @@ const InternationalCartPage = () => {
                       <span className="ng-mono text-ng-ash">{product.category}</span>
                       <span className="font-ng-display text-[26px] leading-none">{splitScriptName(product.name).name}</span>
                       {/* CardPrice, not a conversion of its own: the export price is keyed by variant. */}
-                      <span className="text-[15px]"><CardPrice product={product} /></span>
+                      <span className="text-[15px]"><CardPrice product={product} lead="usd" /></span>
                     </Link>
                   ))}
                 </div>

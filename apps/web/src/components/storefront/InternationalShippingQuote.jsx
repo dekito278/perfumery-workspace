@@ -1,6 +1,7 @@
 import React, { useId, useEffect } from 'react';
 import { Globe } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
+import { useLocalPrice } from '@/hooks/useLocalPrice.js';
 import { useOverseasPrice } from '@/hooks/useOverseasPrice.js';
 import { useExportShippingPolicy, useInternationalQuote } from '@/hooks/useInternationalQuote.js';
 import { destinationOptions, DESTINATION_OTHER, DESTINATION_PICKER_ID } from '@/utils/shippingDestination.js';
@@ -29,6 +30,7 @@ import { SHIPPING_RATE_BOTTLE_SIZE_ML } from '@/data/internationalShippingRates.
  */
 const InternationalShippingQuote = ({ product = null, variant = null, quote = null, className = '' }) => {
   const { t, region } = useTranslate();
+  const { localFor } = useLocalPrice();
   // useOverseasPrice, not useExportPrice: GATED, so this block appears in exactly the places
   // InternationalPrice appears — the English shop, and a reader the detection places abroad. The ungated
   // hook hands the export price to everyone, and with it this whole panel would open on the Indonesian
@@ -169,7 +171,11 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           <span className="text-sm font-bold uppercase tracking-[0.08em] text-ng-bone">
             {t('intlQuote.total')}
           </span>
-          <strong className="text-lg font-bold text-ng-bone">US${totalUsd}</strong>
+          <span className="text-right">
+            <strong className="text-lg font-bold text-ng-bone">US${totalUsd}</strong>
+            {/* The buyer's own money, under the dollar here: this is the number they send. */}
+            {localFor(totalUsd) ? <span className="block text-xs font-semibold text-ng-dust">≈ {localFor(totalUsd)}</span> : null}
+          </span>
         </div>
       ) : null}
       {/* When it arrives, from the same table the draft reads — so the message says what the page said. */}
