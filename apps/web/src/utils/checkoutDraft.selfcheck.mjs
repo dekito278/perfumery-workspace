@@ -18,7 +18,7 @@ const source = readFileSync(join(here, '..', 'services', 'cartService.js'), 'utf
 // The gift rule is IMPORTED into the harness, not restubbed: getCartSummary now asks which lines are the
 // free vial, and a copy written here would keep agreeing with itself while the shop's rule moved.
 const freeVialUrl = new URL('./freeVial.js', import.meta.url).href;
-const runnable = `import { isFreeVialLine } from '${freeVialUrl}';\n`
+const runnable = `import { isFreeVialLine } from '${freeVialUrl}';\nimport { WIRE_BANK } from '${new URL('../data/wireBank.js', import.meta.url).href}';\n`
   + 'const STUB_ENV = {};\nconst normalizeWhatsAppPhoneNumber = (v = "") => String(v).replace(/\\D/g, "");\n'
   + source.replace(/^(?:import|export)[\s\S]*?from '[^']+';\n/gm, '').replace(/import\.meta\.env/g, 'STUB_ENV');
 const { buildCheckoutDraft, buildOrderNotes } = await import(

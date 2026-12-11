@@ -106,7 +106,8 @@ for (const field of ['bankName', 'swift', 'accountNumber', 'accountName']) {
 // Since 2026-10-21 the figure comes from VITE_PAY_WIRE_BIC with the real code as its fallback, so the
 // assertion is on the CODE wherever it sits rather than on the literal — a placeholder would fail it in
 // either position, which is what this line is for.
-assert.match(cart, /swift: (?:payEnv\('VITE_PAY_WIRE_BIC', )?'[A-Z]{6}[A-Z0-9]{2,5}'/,
+assert.match(cart, /swift: WIRE_BANK\.swift,/, 'the SWIFT/BIC comes from data/wireBank.js');
+assert.match((await import('../data/wireBank.js')).WIRE_BANK.swift, /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/,
   'the SWIFT/BIC must be a real code, not a placeholder');
 
 assert.match(calculator, /INTERNATIONAL_TRANSFER_PAYMENT\.swift/,

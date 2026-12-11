@@ -34,16 +34,25 @@ for (const file of ['services/cartService.js', 'pages/ExportShippingCalculatorPa
       + 'a wire form naming the old one is a transfer that gets queried');
   }
 }
-assert.match(cart, /PT Bank SMBC Indonesia Tbk \(Jenius\)/, 'the current name is the fallback');
+// Since 11 Dec 2026 the wire goes to BCA (Dekito: "ganti ke BCA"): name, SWIFT and address from data/wireBank.js.
+assert.match(cart, /bankName: WIRE_BANK\.name,\s*swift: WIRE_BANK\.swift,/, 'the wire block names the bank from WIRE_BANK');
+const { WIRE_BANK } = await import('../data/wireBank.js');
+assert.equal(WIRE_BANK.swift, 'CENAIDJA', "the wire goes to BCA (CENAIDJA)");
+assert.match(WIRE_BANK.name, /Bank Central Asia/);
 
 // --- 2. One set of variables, not two -----------------------------------------------------------------
 // /pay/<token> reads VITE_PAY_*. The cart's two payment blocks now read the SAME names, so setting them
 // once in Vercel fills both — two sets would mean half the shop updated after a bank change.
 const details = read('data', 'paymentDetails.js');
-for (const name of ['VITE_PAY_BANK_NAME', 'VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_BANK_HOLDER',
-  'VITE_PAY_WIRE_BANK', 'VITE_PAY_WIRE_BIC', 'VITE_PAY_WIRE_ACCOUNT', 'VITE_PAY_WIRE_ADDRESS']) {
+for (const name of ['VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_BANK_HOLDER']) {
   assert.ok(details.includes(name), `${name} is read by the payment page`);
   assert.ok(cart.includes(name), `${name} is read by the cart too — one set of variables, not two`);
+}
+assert.ok(details.includes('VITE_PAY_BANK_NAME'), 'the bank block names its bank from the environment');
+// The old Jenius wire variables must not come back: they would put two different banks in front of a buyer.
+for (const [file, source] of [['cartService.js', cart], ['paymentDetails.js', details],
+  ['api/orders/create.js', readFileSync(join(src, '..', 'api', 'orders', 'create.js'), 'utf8')]]) {
+  assert.doesNotMatch(source.replace(/^\s*\/\/.*$/gm, ''), /VITE_PAY_WIRE_/, `${file} reads the retired VITE_PAY_WIRE_* again`);
 }
 
 // --- 3. The environment wins, and §0 is finally met ---------------------------------------------------
@@ -52,14 +61,14 @@ for (const name of ['VITE_PAY_BANK_NAME', 'VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_BAN
 // nowhere in this repository.
 assert.match(cart, /const payEnv = \(name, fallback = ''\) =>/,
   'an unset variable must read as empty rather than undefined');
-for (const field of ['bankName', 'accountNumber', 'accountName', 'swift']) {
+for (const field of ['accountNumber', 'accountName']) {
   assert.match(cart, new RegExp(`${field}: payEnv\\('VITE_PAY_`),
     `${field} comes from the environment first`);
 }
 
 // NO FALLBACK FOR THE THINGS §0 NAMES. A second argument here would put the value back in the repo,
 // which is the whole thing the brief was written against.
-for (const sensitive of ['VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_WIRE_ACCOUNT', 'VITE_PAY_BANK_HOLDER']) {
+for (const sensitive of ['VITE_PAY_BANK_ACCOUNT', 'VITE_PAY_BANK_HOLDER']) {
   assert.match(cart, new RegExp(`payEnv\\('${sensitive}'\\)`),
     `${sensitive} must be read with no fallback — §0 keeps it out of the source`);
   assert.doesNotMatch(cart, new RegExp(`payEnv\\('${sensitive}',`),
@@ -101,14 +110,13 @@ assert.deepEqual(looksLikeAnAccount, [],
 
 // WHAT STAYED is published by the banks themselves and is not what §0 is about. Keeping these means a
 // preview deploy still renders a recognisable block instead of a row of blanks that reads as a bug.
-for (const [name, fallback] of [['VITE_PAY_BANK_NAME', 'BCA'], ['VITE_PAY_WIRE_BIC', 'SUNIIDJA']]) {
+for (const [name, fallback] of [['VITE_PAY_BANK_NAME', 'BCA']]) {
   assert.match(cart, new RegExp(`payEnv\\('${name}', '`),
     `${name} keeps its published fallback (${fallback})`);
 }
 
 // --- 4. The bank address, which a wire form asks for and this block never had -------------------------
-assert.match(cart, /bankAddress: payEnv\('VITE_PAY_WIRE_ADDRESS', ''\)/,
-  'no fallback for the address: one invented here would be worse than none');
+assert.match(cart, /bankAddress: WIRE_BANK\.address,/, 'the wire block carries BCA\'s published head-office address');
 const tool = read('pages', 'ExportShippingCalculatorPage.jsx');
 assert.match(tool, /bankAddress: INTERNATIONAL_TRANSFER_PAYMENT\.bankAddress/,
   'and it is frozen onto the order with the rest, so an order written today does not depend on the '
