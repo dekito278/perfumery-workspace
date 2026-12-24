@@ -360,7 +360,7 @@ const ProductForm = ({ product = null, onSaved, backTo = '' }) => {
               {categories.map((category) => <option key={category.name} value={category.name}>{category.name}</option>)}
               {form.category && !categories.some((category) => category.name === form.category) ? <option value={form.category}>{form.category}</option> : null}
             </select>
-            <span className={hint}>Keluarga aroma untuk filter katalog. Label LIMITED dan RESERVE diatur dengan centang di tab Aroma &amp; tampil di toko.</span>
+            <span className={hint}>Keluarga aroma untuk filter katalog. Label LIMITED dan PRIVE diatur dengan centang di tab Aroma &amp; tampil di toko.</span>
           </label>
           <label>
             <span className={caption}>Ringkasan aroma{required}</span>
@@ -652,8 +652,8 @@ const ProductForm = ({ product = null, onSaved, backTo = '' }) => {
             <label className="flex items-start gap-3 rounded-2xl border bg-stone-100 px-4 py-3 text-sm font-bold text-stone-800">
               <input type="checkbox" checked={Boolean(form.reserve)} onChange={(event) => updateField('reserve', event.target.checked)} className="mt-1" />
               <span>
-                <span className="block">Lini RESERVE</span>
-                <span className="mt-1 block text-xs font-semibold opacity-75">Label RESERVE untuk bahan alami yang langka.</span>
+                <span className="block">Lini PRIVE</span>
+                <span className="mt-1 block text-xs font-semibold opacity-75">Label PRIVE untuk bahan alami yang langka.</span>
               </span>
             </label>
           </div>

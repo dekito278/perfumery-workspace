@@ -97,9 +97,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   doc, diff it against the database, translate the other language, run the SQL. "(isi di sini)" = still empty. Taglines
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
   older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
-- Owner content: Samhain still has no description, no notes and no stock; Ambar Segara and Bloody Luwak have no stock (Bloody
-  Luwak and ELDF still on name-card covers). Ambar's label reads "Ambar Sagara" / "Privé" while the site says
-  "Ambar Segara" / "Reserve" — asked, not renamed. Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
+- Owner content: Samhain still has no description, no notes and no stock; Ambar Sagara and Bloody Luwak have no stock (Bloody
+  Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
+  (slug still `ambar-segara`), and the line is "Prive" on screen, `reserve` in code. Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
   La tulipe, Maskumambang, Sudra, Wayback, Wongka; the Studio tick "Foto utama = foto botol" makes an upload count.

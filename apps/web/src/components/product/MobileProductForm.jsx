@@ -449,7 +449,7 @@ const MobileProductForm = ({ product = null, onSaved, backTo = '' }) => {
             {categories.map((category) => <option key={category.name} value={category.name}>{category.name}</option>)}
             {form.category && !categories.some((category) => category.name === form.category) ? <option value={form.category}>{form.category}</option> : null}
           </select>
-          <span className={fieldHint}>Keluarga aroma untuk filter katalog. Label LIMITED dan RESERVE diatur dengan centang di bagian Tampil di toko.</span>
+          <span className={fieldHint}>Keluarga aroma untuk filter katalog. Label LIMITED dan PRIVE diatur dengan centang di bagian Tampil di toko.</span>
         </label>
         <label className="grid gap-1.5">
           <ProductInputLabel>Ringkasan aroma{requiredMark}</ProductInputLabel>
@@ -724,8 +724,8 @@ const MobileProductForm = ({ product = null, onSaved, backTo = '' }) => {
         <label className="flex items-start gap-3 rounded-2xl bg-stone-100 px-3 py-3 text-xs font-bold text-stone-800">
           <input type="checkbox" checked={Boolean(form.reserve)} onChange={(event) => updateField('reserve', event.target.checked)} className="mt-0.5" />
           <span>
-            <span className="block">Lini RESERVE</span>
-            <span className="mt-0.5 block text-[10px] font-semibold opacity-75">Label RESERVE untuk bahan alami yang langka.</span>
+            <span className="block">Lini PRIVE</span>
+            <span className="mt-0.5 block text-[10px] font-semibold opacity-75">Label PRIVE untuk bahan alami yang langka.</span>
           </span>
         </label>
         <TestimonialsField value={form.testimonials} onChange={(next) => updateField('testimonials', next)} mobile />

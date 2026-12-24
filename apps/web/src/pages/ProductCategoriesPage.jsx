@@ -79,7 +79,7 @@ const ProductCategoriesPage = () => {
             </div>
             <h1 className="text-3xl font-bold sm:text-4xl">Kategori produk</h1>
             <p className="max-w-2xl text-base text-muted-foreground">
-              Kategori = keluarga aroma. Dipakai sebagai filter di katalog dan pilihan di form produk. Label LIMITED dan RESERVE tidak diatur di sini — pakai centang di form produk.
+              Kategori = keluarga aroma. Dipakai sebagai filter di katalog dan pilihan di form produk. Label LIMITED dan PRIVE tidak diatur di sini — pakai centang di form produk.
             </p>
           </div>
           <div className="dashboard-hero-panel">
