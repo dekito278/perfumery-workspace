@@ -80,19 +80,25 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Refund within 3 working days of approval.
 - Footer "Tetap terhubung" is WhatsApp-only (no email list).
 
-## Open items (as of 26 Nov 2026)
-- Owner content: stock for Samhain / Ambar Segara (Studio batch → Stok → "Tambah stok" adds to an existing
-  product); descriptions, notes and photos for Samhain, Bloody Luwak, Ambar Segara; bottle photos for
-  HUG N°1, Maskumambang, Sudra (white label cards today).
-- New bottle photos (26 Nov 2026, live, SQL 20261126090000 run): 11 perfumes are served from
-  `public/brand/products/<slug>/*.webp` (1200×1600 webp, front-with-label first); old storage files kept, unused.
-  Add more the same way: optimise into that folder, add the slug + file list to a new manual SQL, guard
-  `bottlePhotosExist` checks every listed file exists. Or, with no code: Dekito uploads the photo in Studio and ticks "Foto utama = foto botol"
-  (tag `Main photo: bottle`, hidden in the app but passed by the public view; `hasBottlePhoto` reads both).
-- Discovery sets are live (SQL 20261118120000, 20261119090000, 20261119100000 run) but stock is 0 until
-  Dekito fills it in Studio. A set ships as 250 g (his scale, 19 Nov 2026; Set Lengkap's own weight not
-  given yet). Still waiting: the code printed on the Rp50.000/Rp100.000 card (make it a voucher).
-- Studio product screens read the full table since 19 Nov 2026 (#694): drafts show, internal tags survive.
+## Open items (checked on live data, 24 Dec 2026)
+- SQL waiting for Dekito: `20261222090000_eldf_and_formula_updates.sql` (new perfume Everyone Like Dark
+  Fragrance, Patchouli so sexy + Animal Farm notes; its cover is live since #731) and
+  `20261222100000_jason_voorhees_notes_and_copy.sql` (run only after he approves the copy). Every other file in
+  `supabase/manual/README.md` is marked with what is known about it.
+- Owner content: Samhain, Bloody Luwak, Ambar Segara still have no description, no notes and no stock (name-card
+  covers). Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
+- "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
+  still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
+  La tulipe, Maskumambang, Sudra, Wayback, Wongka; the Studio tick "Foto utama = foto botol" makes an upload count.
+- Card payments abroad: DOKU has no card channel active (Settings → Service, 30 Nov 2026). Dekito applies via
+  "+ Tambah Layanan" and then allows foreign cards in Settings → Cards → Country & BIN Filtering; only then can
+  the EN help/cart say "pay by card". PayPal is permanently banned — never suggest it.
+- Bottle photos: add more the same way as Nov 2026 — optimise into `public/brand/products/<slug>/*.webp`
+  (1200×1600 + -240/-600 copies), list them in a new manual SQL, guard `bottlePhotosExist` checks the files.
+- Discovery sets: Set Lengkap stock 0 and its own weight not given; still waiting for the code printed on the
+  Rp50.000/Rp100.000 card (make it a voucher).
+- Build note: one perfume with unbalanced ID/EN copy only warns in the build log (`snippetBalance.js`); a
+  catalogue-wide imbalance still fails the build.
 
 ## Verifying Studio screens
 - Studio needs an admin session, which we never have. Run the dev server with

@@ -12,5 +12,26 @@ SQL that must never be applied by a migration run, only by hand and on purpose.
 | `20261016090000_who_can_write_check.sql` | **hanya membaca**: tiga SELECT yang menjawab siapa boleh MENULIS ke setiap tabel, tabel mana yang RLS-nya mati, dan daftar lengkapnya | kapan saja, dan setelah setiap perubahan kebijakan — ini satu-satunya pertanyaan yang tidak bisa dijawab dari luar database |
 | `20261018090000_ifra_zero_means_not_recorded.sql` | turns the 76 `ifra_limit_percent = 0` profiles into NULL, which is what they mean — 94 others already hold NULL | once, by hand; re-running matches nothing |
 | `20261018090100_pyramid_placement_56_used_materials.sql` | BLOCK 1 fills `pyramid_placement` for the 29 formula-used materials that have a reference profile behind the suggestion (measured 78% accurate, so ~6 will be wrong); BLOCK 2 lists the 27 with no evidence as comments for Dekito to place himself | block 1 whenever you want; block 2 is a worksheet, not a script |
+| `20261009090100_launch_years_to_fill.sql` | superseded by 20261011080000 | **never** — kept for history |
+| `20261009120000_journal_title_spelling.sql` | "Vorhees" → "Voorhees" in the one journal article | once |
+| `20261011080000_launch_years_are_per_perfume.sql` | launch years per perfume, left empty until Dekito states them | once |
+| `20261116090000_jason_voorhees_typos.sql` | two typos in the journal article "Kisah Jason Voorhees" | once |
+| `20261115090000_three_new_variants.sql` | adds Samhain, Bloody Luwak, Ambar Segara (prices, name-card covers) | once — **run** (rows live) |
+| `20261115100000_names_and_vanille_slug.sql` | product names in Dekito's spelling; J'adore la Vanille's own slug | once — **run** (slug live) |
+| `20261115110000_batch_and_process_photos.sql` | batch label/size and process photos columns; recreates the public view | once — **run** (columns live) |
+| `20261118120000_discovery_sets.sql` | the five discovery sets | once — **run** |
+| `20261119090000_discovery_sets_live.sql` | discovery sets: overseas prices, shown in the shop | once — **run** |
+| `20261119100000_discovery_sets_english.sql` | discovery sets: English descriptions | once — **run** |
+| `20261120090000_buyer_reviews.sql` | verified buyer reviews: table, public view, stats, RPCs | once — **run** |
+| `20261126090000_bottle_photos.sql` | 11 perfumes' main image from `/brand/products/` | after the photos deploy — **run** |
+| `20261126120000_claim_past_orders.sql` | old buyers link a past order (order number + WhatsApp number) | after buyer_reviews — **run** |
+| `20261126150000_animal_farm_bottle_photo.sql` | Animal Farm's main image from `/brand/products/` | after the photo deploys — **run** |
+| `20261129090000_chypre_oud_product.sql` | adds Chypre Oud, priced as Aquilaria tuberosa | once — **run** |
+| `20261130090000_abroad_prices_and_shipping_support.sql` | export prices +US$5 (85/99/145/165/190); DHL support 45/65 (support later replaced by the flat rule) | once (price step runs once only) — **run** |
+| `20261210090000_flat_abroad_shipping.sql` | flat abroad shipping: US$65 an order, free from US$500 | once — **run** (columns live) |
+| `20261210120000_chypre_oud_description.sql` | Chypre Oud description (ID + EN) | once — **run** |
+| `20261211090000_bespoke_standard_size.sql` | bespoke 30 ml: "Ukuran standar." | once — **run** |
+| `20261222090000_eldf_and_formula_updates.sql` | adds Everyone Like Dark Fragrance (priced as La rose); Patchouli so sexy and Animal Farm notes | after the ELDF cover deploys (#731) — **not run yet** (checked 24 Dec 2026) |
+| `20261222100000_jason_voorhees_notes_and_copy.sql` | Jason Voorhees: 13 notes from Parfumo + new description | **only after Dekito approves the copy** — not run yet |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
