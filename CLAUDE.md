@@ -27,7 +27,13 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 
 ## Standing rules from Dekito
 - Never change prices (IDR or USD), perfume notes/accords, or the WhatsApp order-confirmation flow.
-- Never edit his database directly: write SQL in `supabase/manual/*.sql` and ask him to run it.
+- Database changes (since 24 Dec 2026, Dekito: "kamu kerjakan semuanya sendiri" — he works from his phone): write the
+  SQL in `supabase/manual/*.sql` as before, then RUN IT YOURSELF with `supabase/run-sql.sh <file>` (Supabase
+  Management API; his access token is a network secret for api.supabase.com on the cloud environment
+  "perfumery-workspace", never in a file or variable). Back up the touched rows with a SELECT first, read them
+  back after, check the live page, and mark the file "run" in `supabase/manual/README.md`. Anything touching
+  prices, stock, orders or payments: ask him before running. If the call answers 401, the token was revoked or
+  replaced — ask him for a new one (Account → Access Tokens, `sbp_…`, not a project key).
 - Never invent product content (descriptions, notes, photos).
 - Voice: "kami"/"kamu", warm, plain, a little cheeky — taken from his own product copy. Use the name
   "Dekito" rarely (brand line only); he found it "terlalu caper". Perfume is "diracik", not "dirakit".
@@ -81,10 +87,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Footer "Tetap terhubung" is WhatsApp-only (no email list).
 
 ## Open items (checked on live data, 24 Dec 2026)
-- SQL waiting for Dekito: `20261222090000_eldf_and_formula_updates.sql` (new perfume Everyone Like Dark
-  Fragrance, Patchouli so sexy + Animal Farm notes; its cover is live since #731) and
-  `20261222100000_jason_voorhees_notes_and_copy.sql` (run only after he approves the copy). Also `20261224090000_bloody_luwak_notes_and_story.sql` (notes + story from the Gallery by Flo page). Every other file in
-  `supabase/manual/README.md` is marked with what is known about it.
+- Run on 24 Dec 2026 (by Claude): ELDF + Patchouli so sexy + Animal Farm notes, and Bloody Luwak notes + story —
+  all checked on the live pages. Still waiting: `20261222100000_jason_voorhees_notes_and_copy.sql`, which runs
+  only once Dekito approves the description Claude wrote. `supabase/manual/README.md` marks every file.
 - Owner content: Samhain and Ambar Segara still have no description, no notes and no stock; Bloody Luwak has no stock (name-card
   covers). Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
