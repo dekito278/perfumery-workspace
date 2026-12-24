@@ -37,6 +37,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261224090000_bloody_luwak_notes_and_story.sql` | Bloody Luwak: five notes and the story from its Gallery by Flo page (ID translation) | once — **run** 24 Dec 2026 (by Claude) |
 | `20261225090000_ambar_segara_profile.sql` | Ambar Segara: notes, when to wear, story (EN by Dekito, ID translated) | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225100000_product_doc_edits.sql` | category, year, intensity, concentration and when to wear, from Dekito's product doc | once — **run** 25 Dec 2026 (by Claude) |
-| `20261225110000_ambar_segara_samhain_bottle_photos.sql` | Ambar Segara (4) and Samhain (2): bottle photos replace the name cards | once, right after the PR that adds the photos is live |
+| `20261225110000_ambar_segara_samhain_bottle_photos.sql` | Ambar Segara (4) and Samhain (2): bottle photos replace the name cards | once — **run** 25 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
