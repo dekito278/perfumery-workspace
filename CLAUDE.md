@@ -97,7 +97,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   doc, diff it against the database, translate the other language, run the SQL. "(isi di sini)" = still empty. Taglines
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
   older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
-- Owner content: Samhain still has no description, no notes and no stock; Ambar Sagara and Bloody Luwak have no stock (Bloody
+- Owner content: Samhain has notes and a story (25 Dec 2026) but no stock and no "when to wear", and its formula PDF lists 4 IFRA
+  warnings to check before it sells; Ambar Sagara and Bloody Luwak have no stock (Bloody
   Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
   (slug still `ambar-segara`), and the line is "Prive" on screen, `reserve` in code. Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
