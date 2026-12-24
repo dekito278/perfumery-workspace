@@ -34,7 +34,7 @@ import { useTranslate } from '@/hooks/useTranslate.js';
 import ProductStoryLink from '@/components/storefront/ProductStoryLink.jsx';
 import { relatedFor } from '@/utils/relatedProducts.js';
 import { productCopyFor } from '@/utils/productCopy.js';
-import { taglineFor } from '@/data/perfumeTaglines.js';
+import { characterFor, taglineFor } from '@/data/perfumeTaglines.js';
 import { useLocalPrice } from '@/hooks/useLocalPrice.js';
 import InternationalPrice from '@/components/storefront/InternationalPrice.jsx';
 import FreeVialNote from '@/components/storefront/FreeVialNote.jsx';
@@ -489,6 +489,8 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
               <div className="flex flex-col gap-4">
                 <p className="ng-mono m-0 text-ng-ash">{t('pdp.ngDetails')}</p>
                 <ul className="ng-tags">
+                  {/* The scent's character in Dekito's words ("Rose honey"), where he gave one. */}
+                  {characterFor(product, region) ? <li>{characterFor(product, region)}</li> : null}
                   {/* Typed in Indonesian in Studio, with no English field: the English shop shows none rather than "TENANG". */}
                   {isPlaceholderMood(product.mood) || isInternational ? null : <li>{product.mood}</li>}
                   {/* Not on a discovery set: these are the catalogue's defaults there, not facts about the set. */}

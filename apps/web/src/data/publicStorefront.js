@@ -9,6 +9,7 @@ import {
   normalizeProductVariants,
   productMainPhotoIsBottle,
 } from '@/services/productCatalogService.js';
+import { familiesOf } from '@/utils/productBadge.js';
 import { normalizeWear } from '@/utils/productWear.js';
 
 const splitList = (value) => {
@@ -211,6 +212,15 @@ export const toPublicFragrance = (product = {}) => {
   };
 };
 
+// Same family first, then the other limited bottles: a perfume alone in its family (Marine, Musk) still
+// has something to show beside it.
+const relatedByFamily = (product, catalog) => {
+  const families = familiesOf(product.category);
+  const others = catalog.filter((item) => item.slug !== product.slug);
+  const kin = others.filter((item) => familiesOf(item.category).some((family) => families.includes(family)));
+  return [...kin, ...others.filter((item) => product.limited && item.limited && !kin.includes(item))];
+};
+
 export const getPublicFragranceCatalog = (studioProducts = []) => {
   const mappedStudioProducts = studioProducts.map(toPublicFragrance);
   const merged = mappedStudioProducts;
@@ -219,7 +229,7 @@ export const getPublicFragranceCatalog = (studioProducts = []) => {
       ...product,
       relatedFragrances: product.relatedFragrances.length
         ? product.relatedFragrances
-        : catalog.filter((item) => item.slug !== product.slug && item.category === product.category).slice(0, 3).map((item) => item.slug),
+        : relatedByFamily(product, catalog).slice(0, 3).map((item) => item.slug),
     }));
 };
 
