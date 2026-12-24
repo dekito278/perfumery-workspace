@@ -1,6 +1,7 @@
 # supabase/manual
 
-SQL that must never be applied by a migration run, only by hand and on purpose.
+SQL that must never be applied by a migration run, only by hand and on purpose — since 24 Dec 2026 run with
+`supabase/run-sql.sh <file>` (see CLAUDE.md).
 
 | file | what it does | when to run |
 | --- | --- | --- |
@@ -31,8 +32,8 @@ SQL that must never be applied by a migration run, only by hand and on purpose.
 | `20261210090000_flat_abroad_shipping.sql` | flat abroad shipping: US$65 an order, free from US$500 | once — **run** (columns live) |
 | `20261210120000_chypre_oud_description.sql` | Chypre Oud description (ID + EN) | once — **run** |
 | `20261211090000_bespoke_standard_size.sql` | bespoke 30 ml: "Ukuran standar." | once — **run** |
-| `20261222090000_eldf_and_formula_updates.sql` | adds Everyone Like Dark Fragrance (priced as La rose); Patchouli so sexy and Animal Farm notes | after the ELDF cover deploys (#731) — **not run yet** (checked 24 Dec 2026) |
+| `20261222090000_eldf_and_formula_updates.sql` | adds Everyone Like Dark Fragrance (priced as La rose); Patchouli so sexy and Animal Farm notes | after the ELDF cover deploys (#731) — **run** 24 Dec 2026 (by Claude, `supabase/run-sql.sh`) |
 | `20261222100000_jason_voorhees_notes_and_copy.sql` | Jason Voorhees: 13 notes from Parfumo + new description | **only after Dekito approves the copy** — not run yet |
-| `20261224090000_bloody_luwak_notes_and_story.sql` | Bloody Luwak: five notes and the story from its Gallery by Flo page (ID translation) | once — not run yet |
+| `20261224090000_bloody_luwak_notes_and_story.sql` | Bloody Luwak: five notes and the story from its Gallery by Flo page (ID translation) | once — **run** 24 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
