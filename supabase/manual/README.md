@@ -35,5 +35,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261222090000_eldf_and_formula_updates.sql` | adds Everyone Like Dark Fragrance (priced as La rose); Patchouli so sexy and Animal Farm notes | after the ELDF cover deploys (#731) — **run** 24 Dec 2026 (by Claude, `supabase/run-sql.sh`) |
 | `20261222100000_jason_voorhees_notes_and_copy.sql` | Jason Voorhees: 13 notes from Parfumo + new description | **only after Dekito approves the copy** — not run yet |
 | `20261224090000_bloody_luwak_notes_and_story.sql` | Bloody Luwak: five notes and the story from its Gallery by Flo page (ID translation) | once — **run** 24 Dec 2026 (by Claude) |
+| `20261225090000_ambar_segara_profile.sql` | Ambar Segara: notes, when to wear, story (EN by Dekito, ID translated) | once — **run** 25 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
