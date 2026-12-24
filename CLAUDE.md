@@ -83,9 +83,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 ## Open items (checked on live data, 24 Dec 2026)
 - SQL waiting for Dekito: `20261222090000_eldf_and_formula_updates.sql` (new perfume Everyone Like Dark
   Fragrance, Patchouli so sexy + Animal Farm notes; its cover is live since #731) and
-  `20261222100000_jason_voorhees_notes_and_copy.sql` (run only after he approves the copy). Every other file in
+  `20261222100000_jason_voorhees_notes_and_copy.sql` (run only after he approves the copy). Also `20261224090000_bloody_luwak_notes_and_story.sql` (notes + story from the Gallery by Flo page). Every other file in
   `supabase/manual/README.md` is marked with what is known about it.
-- Owner content: Samhain, Bloody Luwak, Ambar Segara still have no description, no notes and no stock (name-card
+- Owner content: Samhain and Ambar Segara still have no description, no notes and no stock; Bloody Luwak has no stock (name-card
   covers). Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
