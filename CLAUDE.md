@@ -90,7 +90,12 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Run on 24 Dec 2026 (by Claude): ELDF + Patchouli so sexy + Animal Farm notes, and Bloody Luwak notes + story —
   all checked on the live pages. Still waiting: `20261222100000_jason_voorhees_notes_and_copy.sql`, which runs
   only once Dekito approves the description Claude wrote. `supabase/manual/README.md` marks every file.
-- Owner content: Samhain and Ambar Segara still have no description, no notes and no stock; Bloody Luwak has no stock (name-card
+- Product copy is edited by Dekito in the Claude Doc "Profil parfum SOLIVAGANT (isi sekali)"
+  (https://claude.ai/artifact/2myFuBPBcHxf9oJJT2Dn1H): one field, once, one language. When he says "sudah", read the
+  doc, diff it against the database, translate the other language, run the SQL. "(isi di sini)" = still empty. Taglines
+  live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
+  older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
+- Owner content: Samhain still has no description, no notes and no stock; Ambar Segara and Bloody Luwak have no stock (name-card
   covers). Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
