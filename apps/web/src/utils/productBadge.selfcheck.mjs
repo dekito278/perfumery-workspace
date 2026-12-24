@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { cardLabels, catalogCategoryPills, familyLabel, isLimitedProduct, matchesCatalogCategory } from './productBadge.js';
+import { cardLabels, catalogCategoryPills, familyLabel, isLimitedProduct, matchesCatalogCategory, familiesOf } from './productBadge.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const strip = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
@@ -153,6 +153,18 @@ assert.equal(matchesCatalogCategory(stillFiled, 'Limited'), true, 'one not yet r
 assert.equal(matchesCatalogCategory(ordinary, 'Limited'), false, 'an ordinary perfume is not limited');
 assert.equal(matchesCatalogCategory(ordinary, 'Floral'), true, 'and families still match on the category');
 assert.equal(matchesCatalogCategory(ordinary, 'All'), true, 'All matches everything');
+
+// --- A finer family name (Dekito's doc, 25 Dec 2026) answers to every main family in it ---------------
+assert.deepEqual(familiesOf('Woody Floral'), ['Woody', 'Floral']);
+assert.deepEqual(familiesOf('Dark Woody'), ['Woody']);
+assert.deepEqual(familiesOf('Discovery Set'), ['Discovery Set'], 'a name with no main family stays whole');
+assert.deepEqual(familiesOf(''), []);
+const fine = { slug: 'f', category: 'Woody Floral', limited: true };
+for (const pill of ['Woody', 'Floral', 'Limited']) assert.equal(matchesCatalogCategory(fine, pill), true, pill);
+assert.equal(matchesCatalogCategory(fine, 'Gourmand'), false);
+assert.deepEqual(catalogCategoryPills([fine, { category: 'Dark Woody' }]), ['All', 'Woody', 'Floral', 'Limited'],
+  'no pill for a name only one bottle carries');
+assert.deepEqual(cardLabels(fine), ['Woody Floral', 'Limited'], 'the card prints his words, not the pill');
 
 // --- The pill LIST is the other half, and it is built from the category too ---------------------------
 // The matcher above finds all ten. It can only be reached through a pill, and the pills come from the

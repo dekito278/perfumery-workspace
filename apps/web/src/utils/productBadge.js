@@ -66,6 +66,23 @@ export const familyLabel = (product = {}) => {
 };
 
 /**
+ * The main families, the ones that get a pill of their own. Dekito also files perfumes under a finer
+ * name ("Woody Floral", "Dark Woody", "Woody Green" — his doc, 25 Dec 2026): the card prints his words,
+ * and the perfume answers to each main family inside them. Without this every fine name became a pill
+ * holding one bottle, and Aquilaria left FLORAL.
+ */
+const MAIN_FAMILIES = ['Floral', 'Woody', 'Gourmand', 'Fresh', 'Marine', 'Musk'];
+
+/** The pills a category answers to: the main families named in it, or the category itself. */
+export const familiesOf = (category) => {
+  const name = String(category || '').trim();
+  const words = name.toLowerCase().split(/\s+/);
+  const found = MAIN_FAMILIES.filter((family) => words.includes(family.toLowerCase()));
+  if (found.length) return found.sort((a, b) => words.indexOf(a.toLowerCase()) - words.indexOf(b.toLowerCase()));
+  return name ? [name] : [];
+};
+
+/**
  * Does this perfume belong under that filter pill?
  *
  * The mirror of the bug at the top of this file, which nobody did. Splitting `limited` out of `category`
@@ -82,7 +99,7 @@ export const matchesCatalogCategory = (product = {}, category = '') => {
   if (!category || category === 'All') return true;
   const badge = badgeNamed(category);
   if (badge) return wearsBadge(product, badge);
-  return String(product?.publicCategory || product?.category || '') === category;
+  return familiesOf(product?.publicCategory || product?.category).includes(category);
 };
 
 /**
@@ -106,8 +123,9 @@ export const catalogCategoryPills = (products = []) => {
   const list = Array.isArray(products) ? products : [];
   const pills = ['All'];
   for (const product of list) {
-    const category = String(product?.publicCategory || product?.category || '').trim();
-    if (category && !pills.includes(category)) pills.push(category);
+    for (const family of familiesOf(product?.publicCategory || product?.category)) {
+      if (!pills.includes(family)) pills.push(family);
+    }
   }
   // Each badge's pill is kept alive by the badge: present while anything wears it, absent when nothing
   // does — which is also why RESERVE costs nothing until Dekito flags the first bottle.
