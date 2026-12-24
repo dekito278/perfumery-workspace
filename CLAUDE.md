@@ -98,7 +98,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
   older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
 - Owner content: Samhain still has no description, no notes and no stock; Ambar Segara and Bloody Luwak have no stock (Bloody
-  Luwak, ELDF and Samhain still on name-card covers). Ambar's label reads "Ambar Sagara" / "Privé" while the site says
+  Luwak and ELDF still on name-card covers). Ambar's label reads "Ambar Sagara" / "Privé" while the site says
   "Ambar Segara" / "Reserve" — asked, not renamed. Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
