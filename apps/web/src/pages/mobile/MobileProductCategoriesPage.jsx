@@ -70,7 +70,7 @@ const MobileProductCategoriesPage = () => {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-[#1f2937]">Kategori produk</h2>
-              <p className="mt-1 text-xs font-semibold text-[#6b7280]">Kategori = keluarga aroma untuk filter katalog. Label LIMITED dan RESERVE pakai centang di form produk.</p>
+              <p className="mt-1 text-xs font-semibold text-[#6b7280]">Kategori = keluarga aroma untuk filter katalog. Label LIMITED dan PRIVE pakai centang di form produk.</p>
             </div>
             <Tags className="h-5 w-5 text-amber-700" />
           </div>

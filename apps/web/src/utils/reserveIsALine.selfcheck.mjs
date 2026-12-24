@@ -5,6 +5,8 @@
 // The October 2026 brief used "Reserve" as though it were a price tier. It is not — Dekito, 23 Oct
 // 2026: "Reserve itu nama lini baru". This pins the shape so the word cannot drift back.
 //
+// On screen the line is called "Prive", as printed on the bottle (Dekito, 25 Dec 2026); the column is `reserve`.
+//
 // The thing most worth guarding is that it is INERT. Ambar Segara is not in the catalogue yet, so
 // nothing wears the badge, and a buyer must see exactly today's screen: no badge on any card, and no
 // RESERVE pill. A feature that quietly changes the shop before its first product exists is worse than
@@ -30,19 +32,19 @@ const today = [
   { name: 'Jata Bhumi', category: 'Limited' },
 ];
 const pillsToday = catalogCategoryPills(today);
-assert.ok(!pillsToday.includes('Reserve'),
-  `a RESERVE pill appears with nothing in the line: ${pillsToday.join(', ')}. The shop must look exactly `
+assert.ok(!pillsToday.includes('Prive'),
+  `a PRIVE pill appears with nothing in the line: ${pillsToday.join(', ')}. The shop must look exactly `
   + 'as it does today until Dekito ticks the first bottle');
 for (const product of today) {
-  assert.ok(!cardLabels(product).includes('Reserve'),
-    `${product.name} wears a RESERVE badge it was never given: ${cardLabels(product).join(' / ')}`);
+  assert.ok(!cardLabels(product).includes('Prive'),
+    `${product.name} wears a PRIVE badge it was never given: ${cardLabels(product).join(' / ')}`);
 }
 
 // --- 2. It appears the moment one is flagged ---------------------------------------------------------
 const ambar = { name: 'Ambar Segara', category: 'Amber', reserve: true };
 assert.ok(isReserveProduct(ambar), 'a flagged perfume is not recognised as being in the line');
 const pillsWithLine = catalogCategoryPills([...today, ambar]);
-assert.ok(pillsWithLine.includes('Reserve'), `the pill never shows up: ${pillsWithLine.join(', ')}`);
+assert.ok(pillsWithLine.includes('Prive'), `the pill never shows up: ${pillsWithLine.join(', ')}`);
 assert.deepEqual(pillsWithLine.slice(0, pillsToday.length), pillsToday,
   'adding the line reordered the pills that were already there — today\'s screen must be a prefix of '
   + `tomorrow's: ${pillsWithLine.join(', ')}`);
@@ -52,15 +54,16 @@ assert.deepEqual(pillsWithLine.slice(0, pillsToday.length), pillsToday,
 // it smells of. Ambar Segara is an amber, and must answer to AMBER as well as to RESERVE.
 assert.equal(familyLabel(ambar), 'Amber', 'the family was swallowed by the line name');
 assert.ok(matchesCatalogCategory(ambar, 'Amber'), 'a Reserve bottle vanished from its own scent family');
-assert.ok(matchesCatalogCategory(ambar, 'Reserve'), 'the RESERVE pill does not find the bottle in it');
-assert.ok(!matchesCatalogCategory({ name: 'La Rose', category: 'Floral' }, 'Reserve'),
-  'the RESERVE pill matches a perfume that is not in the line');
-assert.deepEqual(cardLabels(ambar), ['Amber', 'Reserve'], 'the card must say both, family first');
+assert.ok(matchesCatalogCategory(ambar, 'Prive'), 'the PRIVE pill does not find the bottle in it');
+assert.ok(!matchesCatalogCategory({ name: 'La Rose', category: 'Floral' }, 'Prive'),
+  'the PRIVE pill matches a perfume that is not in the line');
+assert.ok(matchesCatalogCategory(ambar, 'reserve'), 'an old ?family=reserve match is still the same line');
+assert.deepEqual(cardLabels(ambar), ['Amber', 'Prive'], 'the card must say both, family first');
 
 // Both badges at once must work, since a Reserve bottle is likely to be limited too.
 const both = { name: 'X', category: 'Woody', limited: true, reserve: true };
-assert.deepEqual(productBadges(both).map((badge) => badge.label), ['Limited', 'Reserve']);
-assert.deepEqual(cardLabels(both), ['Woody', 'Limited', 'Reserve']);
+assert.deepEqual(productBadges(both).map((badge) => badge.label), ['Limited', 'Prive']);
+assert.deepEqual(cardLabels(both), ['Woody', 'Limited', 'Prive']);
 assert.ok(isLimitedProduct(both) && isReserveProduct(both));
 
 // --- 4. The flag survives every hop from the row to the screen ---------------------------------------

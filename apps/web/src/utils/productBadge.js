@@ -15,6 +15,9 @@ const LIMITED = 'limited';
 /**
  * Badges that are NOT scent families.
  *
+ * The line's name on screen is "Prive", as printed on the bottle (Dekito, 25 Dec 2026); it was "Reserve"
+ * until then, and the column and the code still say `reserve`.
+ *
  * LIMITED says how rare something is. RESERVE (added 2026-10-24) is the name of a line — Dekito's own
  * words: "jalan kecil yang aku buka buat bahan-bahan alami yang langka". Neither answers "what does
  * this smell like", so neither belongs in `category`, and both need the same three things: a badge on
@@ -26,13 +29,13 @@ const LIMITED = 'limited';
  */
 const BADGES = [
   { key: 'limited', label: 'Limited', legacyCategory: true },
-  { key: 'reserve', label: 'Reserve', legacyCategory: false },
+  { key: 'reserve', label: 'Prive', legacyCategory: false },
 ];
 
 /** The badge a pill name refers to, or undefined when the pill is an ordinary scent family. */
 const badgeNamed = (category) => {
   const wanted = String(category || '').trim().toLowerCase();
-  return BADGES.find((badge) => badge.key === wanted);
+  return BADGES.find((badge) => badge.key === wanted || badge.label.toLowerCase() === wanted);
 };
 
 /** Does this perfume wear that badge? Its own column, plus the legacy category seat where there is one. */
@@ -130,7 +133,7 @@ export const catalogCategoryPills = (products = []) => {
   // Each badge's pill is kept alive by the badge: present while anything wears it, absent when nothing
   // does — which is also why RESERVE costs nothing until Dekito flags the first bottle.
   for (const badge of BADGES) {
-    const already = pills.some((pill) => String(pill).trim().toLowerCase() === badge.key);
+    const already = pills.some((pill) => String(pill).trim().toLowerCase() === badge.label.toLowerCase());
     if (!already && list.some((product) => wearsBadge(product, badge))) pills.push(badge.label);
   }
   return pills;
