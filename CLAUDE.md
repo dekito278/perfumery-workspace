@@ -100,7 +100,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Owner content: Samhain has notes and a story (25 Dec 2026) but no stock, and its formula PDF lists 4 IFRA
   warnings to check before it sells; Ambar Sagara and Bloody Luwak have no stock (Bloody
   Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
-  (slug still `ambar-segara`), and the line is "Prive" on screen, `reserve` in code. Jata Bhumi was reformulated ("more bright, marine, touch of earthy smoke") — notes not given yet.
+  (slug still `ambar-segara`), and the line is "Prive" on screen, `reserve` in code. Jata Bhumi's stock is the new formula, and its page
+  describes that one. On 25 Dec 2026 every perfume with thin notes got a full Fragrantica-style pyramid he approved: look at
+  Fragrantica pages of comparable perfumes, mark what is a guess, and wait for his "gas".
 - "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
   La tulipe, Maskumambang, Sudra, Wayback, Wongka; the Studio tick "Foto utama = foto botol" makes an upload count.
