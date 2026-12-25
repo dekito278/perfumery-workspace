@@ -48,5 +48,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261225190000_sudra_notes_story_wear.sql` | Sudra: 14 notes, a story set in a rice field at dawn, worn morning and late afternoon | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225200000_hug_luwak_jata_notes_and_story.sql` | HUG N°1, Bloody Luwak and Jata Bhumi (new formula): full notes and updated stories; Bloody Luwak: when to wear | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225210000_pantura_notes_second_version.sql` | Pantura: full notes from the second version, and one line saying the first version is at Gallery by Flo | once — **run** 25 Dec 2026 (by Claude) |
+| `20261225220000_four_perfumes_notes_and_story.sql` | Maskumambang, Aquilaria tuberosa, Animal Farm and Patchouli so sexy: full notes and updated stories | once — **run** 25 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
