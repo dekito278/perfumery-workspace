@@ -85,6 +85,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   brief is agreed. Abroad: duties on recipient, no shipping refund if refused at customs.
 - Refund within 3 working days of approval.
 - Footer "Tetap terhubung" is WhatsApp-only (no email list).
+- `/terms` and `/privacy` in both shops (26 Dec 2026, `src/data/legalPages.js`): the policies are the Help page's own
+  `help.*` sentences, and the privacy page names every service that receives buyer data. A new tracker, service or
+  order field means changing it, and the date in `legal.updated`. Guard: `legalPages`.
 
 ## Open items (checked on live data, 24 Dec 2026)
 - Run on 24–25 Dec 2026 (by Claude): ELDF, Patchouli so sexy, Animal Farm, Bloody Luwak, Ambar Segara, Jason Voorhees
@@ -97,6 +100,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   doc, diff it against the database, translate the other language, run the SQL. "(isi di sini)" = still empty. Taglines
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
   older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
+  Parked by him on 26 Dec 2026 ("di save dulu"): suggested start is Maskumambang (floating unborn child, water, wet jasmine,
+  prayer) as the pattern for the Macapat series; start only when he says so.
 - Owner content: Samhain has notes and a story (25 Dec 2026) but no stock, and its formula PDF lists 4 IFRA
   warnings to check before it sells; Ambar Sagara and Bloody Luwak have no stock (Bloody
   Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
