@@ -43,5 +43,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261225140000_wongka_notes_samhain_wear.sql` | Wongka!: full notes from its Studio formula; Samhain: when to wear | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225150000_seven_perfumes_full_notes.sql` | Full Fragrantica-style notes for J'adore la Vetiver, La tulipe, J'adore la Vanille, Ayang-ayang, Vanille Planifolia, .Wayback and Wongka! | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225160000_la_rose_notes_and_story.sql` | La rose: Javanese rose and honey notes, and a new first paragraph from his words | once — **run** 25 Dec 2026 (by Claude) |
+| `20261225170000_l_iris_notes_and_story.sql` | L'iris: 17 notes around iris pallida and white suede, and a longer story | once — **run** 25 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
