@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import OrderAgreement from '@/components/storefront/OrderAgreement.jsx';
 import { useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
@@ -158,6 +159,7 @@ const InternationalOrderForm = ({ quote }) => {
         {saving ? t('cart.intl.placing') : t('cart.intl.place', { total: `US$${quote.totalUsd}` })}
       </button>
       <p className="m-0 text-sm leading-relaxed text-ng-dust">{t('cart.intl.placeHow')}</p>
+      <OrderAgreement />
     </form>
   );
 };

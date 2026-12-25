@@ -5,6 +5,7 @@ import { buildWhatsAppCheckoutUrl, getStorefrontWhatsAppNumber } from '@/service
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useReviewStats } from '@/hooks/useReviews.js';
 import { instagramUrl } from '@/data/brandProfile.js';
+import LegalLinks from '@/components/storefront/LegalLinks.jsx';
 
 
 // `key` is what the code branches on — the WhatsApp link hangs off the info column — and it must not be
@@ -87,6 +88,7 @@ const StorefrontFooter = () => {
         <div className="ng-footer__bottom ng-mono">
           <small>&copy; {new Date().getFullYear()} {siteFacts.footerOwner}</small>
           {/* It read "· ID / EN" — letters that looked like the switch and did nothing when tapped. */}
+          <LegalLinks linkClassName="ng-link" />
           <span className="ng-footer__place">{t('nav.footerPlace')}</span>
         </div>
       </div>

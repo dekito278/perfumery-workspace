@@ -5,6 +5,7 @@ import StaleCatalogNotice from '@/components/storefront/StaleCatalogNotice.jsx';
 import { addressLooksAbroad } from '@/utils/addressAbroad.js';
 import CartPriceChange from '@/components/storefront/CartPriceChange.jsx';
 import React, { useMemo, useState } from 'react';
+import OrderAgreement from '@/components/storefront/OrderAgreement.jsx';
 import AbroadAskLink from '@/components/storefront/AbroadAskLink.jsx';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
@@ -462,6 +463,7 @@ const CheckoutPage = () => {
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
                     {saving ? t('checkout.processing') : t('checkout.placeOrder')}
                   </button>
+                  <OrderAgreement />
                 </form>
 
                 <aside className="ng-panel ng-sticky flex flex-col gap-5" aria-labelledby="checkout-summary-title">

@@ -2,6 +2,7 @@ import { useSiteFacts } from '@/hooks/useSiteFacts.js';
 import InternationalCheckoutNotice from '@/components/storefront/InternationalCheckoutNotice.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import OrderAgreement from '@/components/storefront/OrderAgreement.jsx';
 import AbroadAskLink from '@/components/storefront/AbroadAskLink.jsx';
 import { Helmet } from 'react-helmet';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
@@ -1243,6 +1244,7 @@ const BespokePage = () => {
                     {saving ? t('bsp.saving') : (isManualPayment ? t('bsp.orderUpload') : t('bsp.orderPay'))}
                     {isManualPayment ? <CheckCircle2 className="h-4 w-4" /> : <CreditCard className="h-4 w-4" />}
                   </button>
+                  <OrderAgreement />
                 </div>
               ) : null}
             </form>

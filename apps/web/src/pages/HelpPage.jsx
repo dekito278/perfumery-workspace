@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import AskAtelierButton from '@/components/storefront/AskAtelierButton.jsx';
+import LegalLinks from '@/components/storefront/LegalLinks.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useSiteFacts } from '@/hooks/useSiteFacts.js';
 import { useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
@@ -115,6 +116,7 @@ const HelpContent = () => {
 
         <Section id="help-privacy" title={t('help.privacyTitle')}>
           <p className="m-0">{t('help.privacy')}</p>
+          <LegalLinks />
         </Section>
 
         <Section id="help-contact" title={t('help.contactTitle')}>

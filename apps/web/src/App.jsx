@@ -136,6 +136,7 @@ const StoryEditorPage = lazyRoute(() => import('@/pages/StoryEditorPage.jsx'));
 const MobileLoginPage = lazyRoute(() => import('@/pages/mobile/MobileLoginPage.jsx'));
 const AboutPage = lazyRoute(() => import('@/pages/AboutPage.jsx'));
 const HelpPage = lazyRoute(() => import('@/pages/HelpPage.jsx'));
+const LegalPage = lazyRoute(() => import('@/pages/LegalPage.jsx'));
 const ReviewsPage = lazyRoute(() => import('@/pages/ReviewsPage.jsx'));
 // The international cart is lazy like the phone's: it is one shop's page, not every visitor's.
 const InternationalCartPage = lazyRoute(() => import('@/pages/InternationalCartPage.jsx'));
@@ -214,6 +215,9 @@ const storefrontRoutePrefixes = [
   '/about',
   '/bespoke',
   '/journal',
+  '/help',
+  '/terms',
+  '/privacy',
   '/reviews',
   '/cart',
   '/checkout',
@@ -528,6 +532,8 @@ function AppRoutes() {
         <Route path="/articles/:slug" element={<PublicJournalArticlePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/help" element={<HelpPage />} />
+        <Route path="/terms" element={<LegalPage doc="terms" />} />
+        <Route path="/privacy" element={<LegalPage doc="privacy" />} />
         {/* Verified buyer reviews, all perfumes (Dekito, 20 Nov 2026). */}
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/bespoke" element={<BespokePage />} />

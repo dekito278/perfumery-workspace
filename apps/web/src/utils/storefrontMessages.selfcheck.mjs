@@ -329,6 +329,8 @@ const PAGES_FULLY_TRANSLATED = [
   ['pages', 'PaymentInstructionsPage.jsx'],
   // /help: order, shipping, tracking, a broken parcel, privacy, contact — in both shops (13 Nov 2026).
   ['pages', 'HelpPage.jsx'],
+  // /terms and /privacy, in both shops (26 Dec 2026).
+  ['pages', 'LegalPage.jsx'],
   // /reviews: verified buyer reviews, in both shops (20 Nov 2026).
   ['pages', 'ReviewsPage.jsx'],
   // One component behind /about and /mobile/about, in both shops. The English half is the one a
