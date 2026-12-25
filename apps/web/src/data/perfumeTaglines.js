@@ -18,7 +18,7 @@ export const PERFUME_TAGLINES = {
   'j-adore-la-vanille': ['Vanila tua, gelap, resinous.', 'Old vanilla, dark and resinous.'],
   'j-adore-la-vetiver': ['Akar wangi kering, lime tipis.', 'Dry vetiver, a thin lime.'],
   'jason-voorhees': ['Lumut basah, kulit, asap tipis.', 'Wet moss, leather, thin smoke.'],
-  'jata-bhumi': ['Laut asin dan asap dupa.', 'Salt sea and incense smoke.'],
+  'jata-bhumi': ['Udara laut, asap, tanah basah.', 'Sea air, smoke, wet earth.'],
   'l-iris': ['Powdery, lalu leathery.', 'Powdery, then leathery.'],
   'la-rose': ['Mawar baru dipetik, masih basah.', 'A fresh-picked rose, still wet.'],
   'la-tulipe': ['Muguet bening, tulip yang diam.', 'Clear muguet, a quiet tulip.'],
