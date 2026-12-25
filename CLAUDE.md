@@ -79,7 +79,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 
 ## Policies he agreed (16 Nov 2026) — on the Help page, guarded by returnsPolicyIsWritten
 - Damaged/wrong/short parcel: report within 2×24 h with an unboxing video → resend or full refund incl.
-  shipping (window can be set in Studio → Fakta toko).
+  shipping (window can be set in Studio → Fakta toko). ABROAD (26 Dec 2026, DHL is too dear for him): the price of the
+  affected bottle only, or a new one with the next order; shipping back only if the whole parcel was our mistake; a dented
+  box is not covered; photos + video, packaging kept. Change of mind abroad: the bottle's price, not the first shipping.
 - Change of mind: sealed bottle within 7 days, return shipping on the buyer; opened bottles no return.
 - Cancel free before paying (24 h hold); paid-not-shipped = full refund. Bespoke refundable until the
   brief is agreed. Abroad: duties on recipient, no shipping refund if refused at customs.
