@@ -40,5 +40,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261225110000_ambar_segara_samhain_bottle_photos.sql` | Ambar Segara (4) and Samhain (2): bottle photos replace the name cards | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225120000_ambar_sagara_name.sql` | Ambar Segara becomes Ambar Sagara, as on the bottle (name and story; slug unchanged) | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225130000_samhain_notes_and_story.sql` | Samhain: notes from his formula, and a story of people circling a fire in a field, as he asked | once — **run** 25 Dec 2026 (by Claude) |
+| `20261225140000_wongka_notes_samhain_wear.sql` | Wongka!: full notes from its Studio formula; Samhain: when to wear | once — **run** 25 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
