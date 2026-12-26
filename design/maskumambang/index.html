@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <title>Contoh halaman Maskumambang</title>
-<meta name="claude:search" content="Preview of a scrolling perfume story page. Short looping films of a golden drop in dark red water, floating jasmine, incense smoke and cream silk play behind a short story and the perfume notes as the reader scrolls. A button turns on a soft underwater background sound. Also called a product landing page or scrollytelling page.">
+<meta name="claude:search" content="Preview of a scrolling perfume story page. Short looping films of a golden drop in dark red water, floating jasmine, incense smoke and cream silk play behind a short story and the perfume notes as the reader scrolls. A button turns on a slow gamelan piece. Also called a product landing page or scrollytelling page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--milk:#f8eedc;--night:#160405;--ink:#2b100b;--cream:#f1e6d2}
 *{box-sizing:border-box;min-width:0}
@@ -29,19 +29,23 @@ h1 span{display:inline-block;will-change:transform;animation:bob 7s ease-in-out 
 .name{position:absolute;inset:0 0 50%;display:grid;place-content:center}
 .mirror{font:400 clamp(48px,13.2vw,124px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;transform:scaleY(-1);opacity:.2;margin-top:-4px;-webkit-mask:linear-gradient(transparent 25%,#000);mask:linear-gradient(transparent 25%,#000)}
 @keyframes bob{from{transform:translateY(-5px) rotate(-1.4deg)}to{transform:translateY(7px) rotate(1.4deg)}}
-.tag{font:italic 400 23px/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
-.price{margin:0 0 18px;font-size:17px}
+.tag{font:italic 500 clamp(21px,6.1vw,25px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.price{margin:0 0 18px;font-size:17px;font-weight:500}
 .buy{width:min(100%,340px)}
-.say{font:400 clamp(30px,7.6vw,50px)/1.22 "Cormorant Garamond",Georgia,serif;max-width:17em;margin:0;text-wrap:balance;position:relative;z-index:1}
-.small{font-size:17px;max-width:30em;margin:0 0 34px}
+.say{font:600 clamp(29px,7.9vw,54px)/1.2 "Cormorant Garamond",Georgia,serif;max-width:17em;margin:0;text-wrap:balance;position:relative;z-index:1}
+.small{font-size:18px;font-weight:500;max-width:30em;margin:0 0 34px}
 .say+.say{margin-top:.9em}
-#story section:not(#blanket) :is(.say,.small){text-shadow:0 0 14px #2a0504,0 0 3px #2a050499}
-#hero :is(.tag,.price){text-shadow:0 0 10px #2a0504}#birth{align-content:start;padding-top:20vh;padding-top:20svh}
+/* A soft dark pool travels with the words, so they never sit straight on the film. */
+#story section:not(#blanket) :is(.say,.small,.tag,.price){color:#fffaf0;text-shadow:0 1px 2px #120203,0 0 12px #120203}
+.veil{position:absolute;z-index:-1;inset:-190px -24px;pointer-events:none;background:linear-gradient(transparent,#1202031f 14%,#12020366 27%,#120203b0 41%,#120203b8 50%,#120203b0 59%,#12020366 73%,#1202031f 86%,transparent)}
+#hero::after{content:'';position:absolute;z-index:-1;inset:auto 0 -190px;height:520px;pointer-events:none;background:linear-gradient(transparent,#12020366 16%,#120203b0 30%,#120203c4 48%,#120203b0 62%,#12020355 80%,transparent)}#hero{z-index:0;overflow:visible}
+#birth .veil{background:linear-gradient(transparent,#1202031f 12%,#12020366 24%,#120203b0 38%,#120203d1 62%,#120203b8 72%,#12020355 86%,transparent)}.words{position:relative;z-index:0}
+#birth{align-content:start;padding-top:20vh;padding-top:20svh}
 #blanket{color:var(--ink);min-height:150vh;min-height:150svh;padding:0;display:block;overflow:visible;margin-top:30vh;margin-top:30svh}
 #silk{position:absolute;inset:0;overflow:clip;background:#f1e6d2;clip-path:url(#hem)}
 #silk .film{position:sticky;inset:auto;top:0;height:100vh;height:100lvh;opacity:1}
 #silk::after{content:'';position:absolute;inset:auto 0 0;height:60vh;background:linear-gradient(transparent,#f1e6d2 92%)}
-#blanket .say{position:sticky;top:44vh;top:44svh;margin:0 auto;padding:0 24px;width:fit-content;max-width:100%}
+#blanket .say{color:#1d0704;text-shadow:0 0 14px #fbf3e4,0 0 5px #fbf3e4;position:sticky;top:44vh;top:44svh;margin:0 auto;padding:0 24px;width:fit-content;max-width:100%}
 #blanket::before{content:'';display:block;height:36vh;height:36svh}#shade{position:absolute;inset:-70px 0 auto;height:150px;background:linear-gradient(transparent,#1a0501a6)}
 .w{display:inline-block}
 .live .w{opacity:0;transform:translateY(22px) rotate(2deg);transition:opacity 1s,transform 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
@@ -50,9 +54,9 @@ h1 span{display:inline-block;will-change:transform;animation:bob 7s ease-in-out 
 @keyframes fall{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 #notes{background:var(--cream);color:var(--ink);padding:64px 24px 76px;position:relative;z-index:1}
 #notes>div{max-width:920px;margin:auto}
-h2{font:400 clamp(34px,8vw,48px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
+h2{font:500 clamp(34px,8vw,48px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
 dl{margin:0 0 44px}dl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid #2b100b33}
-dt{font-size:15px;padding-top:5px}dd{margin:0;font:400 25px/1.32 "Cormorant Garamond",Georgia,serif}
+dt{font-size:15px;font-weight:500;padding-top:5px}dd{margin:0;font:500 25px/1.32 "Cormorant Garamond",Georgia,serif}
 .end{display:grid;gap:14px;justify-items:start}.end p{margin:0}.end button{background:var(--ink);color:var(--milk)}
 .end strong{font:400 36px/1 "Cormorant Garamond",Georgia,serif}
 #msg{position:fixed;left:16px;right:16px;bottom:18px;z-index:9;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1d0606;color:var(--milk);padding:12px 18px;border:1px solid #f8eedc4d;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -68,10 +72,10 @@ dt{font-size:15px;padding-top:5px}dd{margin:0;font:400 25px/1.32 "Cormorant Gara
 <section id="hero"><div class="name"><h1 id="title" aria-label="Maskumambang">Maskumambang</h1><div class="mirror" aria-hidden="true">Maskumambang</div></div>
 <p class="tag">Melati sambac, cempaka, olibanum.</p><p class="price">Rp 999.000 · 30 ml · tersisa 3 botol</p>
 <button class="buy" type="button">Tambah ke keranjang</button><div class="hint" aria-hidden="true"></div></section>
-<section id="birth"><p class="small">Dari seri Macapat. Maskumambang adalah tembang yang pertama, tentang sesuatu yang masih mengambang: kehidupan yang baru mulai terbentuk di dalam perut ibu.</p>
-<p class="say">Belum punya nama, belum punya wujud, tapi sudah ada.</p></section>
-<section id="mother"><p class="say">Ibu di sini adalah melati sambac yang basah, ditemani cempaka yang sama basahnya.</p></section>
-<section id="prayer"><p class="say">Olibanum memberi hangat yang tenang seperti doa,</p></section>
+<section id="birth"><div class="words"><div class="veil"></div><p class="small">Dari seri Macapat. Maskumambang adalah tembang yang pertama, tentang sesuatu yang masih mengambang: kehidupan yang baru mulai terbentuk di dalam perut ibu.</p>
+<p class="say">Belum punya nama, belum punya wujud, tapi sudah ada.</p></div></section>
+<section id="mother"><div class="words"><div class="veil"></div><p class="say">Ibu di sini adalah melati sambac yang basah, ditemani cempaka yang sama basahnya.</p></div></section>
+<section id="prayer"><div class="words"><div class="veil"></div><p class="say">Olibanum memberi hangat yang tenang seperti doa,</p></div></section>
 <section id="blanket"><div id="shade"></div><div id="silk"><div class="film" data-f="silk"></div></div><p class="say">lalu musk menutupnya seperti selimut.</p></section>
 </div>
 <div id="notes"><div><h2>Dari semprotan pertama, sampai jejak terakhir.</h2><dl>
@@ -88,8 +92,7 @@ $('#title').innerHTML=[...'Maskumambang'].map((c,i)=>`<span aria-hidden="true" s
 // Words surface one after another. Without script, or with reduced motion, they simply stand there.
 document.querySelectorAll('.say').forEach(p=>{p.innerHTML=p.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')});
 if(!still&&'IntersectionObserver'in self){document.documentElement.classList.add('live');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.35});$$('.say').forEach(p=>io.observe(p))}
-const depth=()=>Math.min(1,scrollY/Math.max(1,story.offsetHeight-innerHeight));
-const BEAT=1.25;let beatAt=0,ctx=null,on=false,poke=()=>{};
+let ctx=null,on=false,poke=()=>{};
 
 // Four short looping films. Each is fetched whole, just before it is needed, and only plays while it can be seen.
 const EXT=document.createElement('video').canPlayType('video/mp4; codecs="avc1.4d401f"')?'mp4':'webm',films={};
@@ -102,7 +105,6 @@ const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix
 let h=1,L={};const measure=()=>{h=innerHeight;for(const id of['hero','birth','mother','prayer','blanket']){const e=$('#'+id);L[id]={top:e.offsetTop,h:e.offsetHeight}}};measure();new ResizeObserver(measure).observe(story);
 // Bokeh close to the lens: it passes faster than the page, which is what gives the depth.
 const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5;return x-Math.floor(x)},dots=still?[]:Array.from({length:7},(_,i)=>{const e=document.createElement('i'),w=26+rnd(i)*88;e.style.cssText=`width:${w}px;height:${w}px;left:${rnd(i+20)*100}%;top:0;opacity:${.25+rnd(i+9)*.4}`;$('#near').append(e);return{e,w,y:rnd(i+50),s:1.25+rnd(i+70)*.9,p:rnd(i+31)*6}});
-const texts=['birth','mother','prayer'].map(id=>[...document.querySelectorAll('#'+id+'>p')]).flat();
 let ss=scrollY;const put=(f,o,x,y,z)=>{f.el.style.opacity=o.toFixed(3);if(o>0)f.el.style.transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${z.toFixed(4)})`;see(f,o>.01)};
 const draw=(T,dt)=>{ss+=(scrollY-ss)*(1-Math.exp(-dt*10));if(Math.abs(scrollY-ss)<.3)ss=scrollY;const s=ss,at=(id,o)=>L[id].top+o*h;
 const a=sm(0,at('birth',0),s),b=sm(at('birth',.28),at('mother',-.12),s),c=sm(at('mother',.5),at('prayer',-.02),s),d=sm(at('prayer',.1),at('blanket',0),s);
@@ -114,31 +116,19 @@ if(s>at('birth',-.6))load(films.flower);if(s>at('mother',-.4))load(films.calm);i
 if(!still){films.silk.el.firstChild&&(films.silk.el.style.transform=`scale(${mix(1.22,1.02,sm(at('blanket',-.8),at('blanket',.8),s)).toFixed(4)})`);
 const gone=sm(at('blanket',-.9),at('blanket',-.3),s);for(const q of dots){const y=(((q.y-s/h*q.s*.42-T*.008)%1)+1)%1;q.e.style.transform=`translate3d(${(18*Math.sin(T*.3+q.p)).toFixed(1)}px,${(y*(h+2*q.w)-q.w).toFixed(1)}px,0)`}$('#near').style.opacity=(1-gone).toFixed(2)}};
 load(films.drop);
-poke=e=>{if(!still){const q=document.createElement('div');q.className='ring';q.style.left=e.clientX+'px';q.style.top=e.clientY+'px';document.body.append(q);q.animate([{transform:'scale(.1)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:1500,easing:'cubic-bezier(.1,.6,.3,1)'}).onfinish=()=>q.remove()}if(on&&S)S.bell(ctx.currentTime+.02,PEL[Math.random()*7|0])};
+poke=e=>{if(!still){const q=document.createElement('div');q.className='ring';q.style.left=e.clientX+'px';q.style.top=e.clientY+'px';document.body.append(q);q.animate([{transform:'scale(.1)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:1500,easing:'cubic-bezier(.1,.6,.3,1)'}).onfinish=()=>q.remove()}};
 addEventListener('click',e=>{if(!e.target.closest('button')&&scrollY<L.blanket.top)poke(e)});
 let last=0,sum=0,n=0,T0=0;const loop=ms=>{requestAnimationFrame(loop);const g=ms-last;last=ms;if(scrollY>story.offsetHeight+100)return;const dt=Math.min(.05,Math.max(.001,g/1000));T0+=dt;draw(T0,dt);if(g<300){sum+=g;if(++n%60===0)$('#fps').textContent=`Kelancaran di HP ini: ${Math.round(n*1000/sum)} gambar per detik (60 = mulus). Angka ini hanya ada di contoh.`}};
 if(still){const one=()=>draw(1,9);one();addEventListener('scroll',one,{passive:true})}else requestAnimationFrame(loop);
 
-let out,S;
-// Sound, made here: water, a slow heartbeat, a warm drone, far-off metallophone notes. It opens up as you rise.
-const PEL=[293.7,314.8,343.2,401.2,432.5,462.2,508.4];
-function build(x,out){const rate=x.sampleRate,buf=(s,f)=>{const o=x.createBuffer(1,s*rate|0,rate),d=o.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=f(i/rate,i);return o},
-gain=(v,to)=>{const g=x.createGain();g.gain.value=v;g.connect(to);return g};
-const lid=x.createBiquadFilter();lid.type='lowpass';lid.frequency.value=700;lid.Q.value=.3;lid.connect(out);
-const hall=x.createConvolver();hall.buffer=buf(2.2,t=>(Math.random()*2-1)*Math.exp(-t*2.4));const wet=gain(.5,lid);hall.connect(wet);
-const N=8,raw=buf(N,()=>Math.random()*2-1),d=raw.getChannelData(0),X=rate|0;for(let i=0;i<X;i++){const m=i/X;d[d.length-X+i]=d[d.length-X+i]*Math.sqrt(1-m)+d[i]*Math.sqrt(m)}
-const water=x.createBufferSource();water.buffer=raw;water.loop=true;water.loopStart=1;const bp=x.createBiquadFilter();bp.type='bandpass';bp.frequency.value=340;bp.Q.value=.6;const wg=gain(.2,lid);water.connect(bp);bp.connect(wg);
-for(const[f,a,to]of[[.07,.07,wg.gain],[.11,130,bp.frequency]]){const l=x.createOscillator();l.frequency.value=f;l.connect(gain(a,to));l.start()}water.start();
-const thump=(t,a)=>t<0?0:a*Math.exp(-t*15)*(Math.sin(6.283*(58*t+1.6*(1-Math.exp(-t*30))))+.5*Math.sin(6.283*(118*t+1.2*(1-Math.exp(-t*30))))+.22*Math.sin(6.283*236*t))*Math.min(1,t*160);
-const heart=x.createBufferSource();heart.buffer=buf(BEAT,t=>thump(t,.8)+thump(t-.31,.5));heart.loop=true;const hg=gain(.42,lid);heart.connect(hg);beatAt=x.currentTime;heart.start();
-const dg=gain(.05,lid);dg.connect(hall);for(const f of[146.8,147.5,220.2,293.9]){const o=x.createOscillator();o.frequency.value=f;o.connect(dg);o.start()}
-const bells=gain(.15,hall);bells.connect(gain(.35,lid));const bell=(at,f)=>{for(const[m,a,q]of[[1,1,3.4],[2.76,.16,1.1],[5.4,.05,.5]]){const o=x.createOscillator(),g=x.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(a,at+.03);g.gain.exponentialRampToValueAtTime(.0001,at+q);o.connect(g);g.connect(bells);o.start(at);o.stop(at+q+.1)}};
-return{bell,rise(p,t){lid.frequency.setTargetAtTime(700*Math.pow(8,p),t,.6);hg.gain.setTargetAtTime(.42*(1-.75*p),t,.8)}}}
-window.__build=build;window.__pel=PEL;
-let next=0,timer=0;const btn=$('#sound');
-const tick=()=>{S.rise(depth(),ctx.currentTime);if(ctx.currentTime>next-.3){const a=Math.random()*7|0;S.bell(ctx.currentTime+.1,PEL[a]);if(Math.random()<.6)S.bell(ctx.currentTime+1.25,PEL[(a+2+(Math.random()*3|0))%7]);next=ctx.currentTime+5+Math.random()*4}};
-const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'Matikan suara':'Nyalakan suara';const n=ctx.currentTime;out.gain.cancelScheduledValues(n);out.gain.setTargetAtTime(v?.9:0,n,v?1:.25);clearInterval(timer);if(v)timer=setInterval(tick,250)};
-btn.addEventListener('click',async()=>{try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;const c=ctx.createDynamicsCompressor();out.connect(c);c.connect(ctx.destination);S=build(ctx,out);next=ctx.currentTime+2.5}if(ctx.state!=='running')await ctx.resume();set(!on)}catch(e){say('Suaranya belum bisa diputar di HP ini.')}});
+// Bubaran Udan Mas ("golden rain"), slow and soft. One file, fetched on the first tap; it holds half a second of the
+// loop on either side, so the loop points sit inside it and the seam cannot be heard.
+const LOOP=61.44;let out,busy=false;const btn=$('#sound');
+const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'Matikan suara':'Nyalakan suara';const n=ctx.currentTime;out.gain.cancelScheduledValues(n);out.gain.setTargetAtTime(v?.8:0,n,v?.25:.3)};
+btn.addEventListener('click',async()=>{if(busy)return;busy=true;try{
+if(!ctx){const x=new(window.AudioContext||window.webkitAudioContext)();x.resume();btn.textContent='Memuat suara…';const b=await(await fetch('gending.mp3')).arrayBuffer(),a=await new Promise((y,n)=>x.decodeAudioData(b,y,n));
+out=x.createGain();out.gain.value=0;out.connect(x.destination);const q=x.createBufferSource();q.buffer=a;q.loop=true;q.loopStart=.25;q.loopEnd=.25+LOOP;q.connect(out);q.start(0,.45);ctx=x}
+if(ctx.state!=='running')await ctx.resume();set(!on)}catch(e){btn.textContent='Nyalakan suara';say('Suaranya belum bisa diputar di HP ini.')}busy=false});
 document.addEventListener('visibilitychange',()=>{if(ctx&&on)document.hidden?ctx.suspend():ctx.resume()});
 
 let mt=0;function say(s){$('#msg').textContent=s;$('#msg').classList.add('on');clearTimeout(mt);mt=setTimeout(()=>$('#msg').classList.remove('on'),2600)}
