@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, lintangLines, maskumambangLines, sceneLinesFor } from './sceneLines.js';
+import { ayangLines, lintangLines, maskumambangLines, sceneLinesFor, sudraLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -46,8 +46,18 @@ for (const text of [LA_ID, LA_EN]) {
 }
 assert.equal(lintangLines(AY_ID), null, 'another perfume\'s shape is not read as Lintang Asmoro\'s');
 
+// Sudra (26 Dec 2026): the tribute; the field at dawn; the scent; the wood; what it is about (the English has two sentences there).
+const SU_ID = 'Sudra adalah penghormatan untuk tangan-tangan yang jarang disorot, untuk mereka yang hidupnya berdenyut dari tanah, keringat, dan waktu.\n\nBayangkan sawah pagi-pagi sekali. Embunnya belum kering, tanahnya masih basah, dan ada orang yang sudah mendorong gerobak penuh padi.\n\nKapulaga hijau, allspice, dan cengkeh datang duluan, seperti udara dingin yang pelan-pelan jadi hangat. Lalu padi, rumput basah, dan jerami.\n\nYang tinggal cuma kayu yang hangat dan tidak minta diperhatikan.\n\nSudra bukan tentang kemewahan, tapi tentang keberlangsungan, tentang kerja yang sunyi.';
+const SU_EN = 'Sudra is a tribute to the hands nobody photographs, to people whose lives run on soil, sweat, and time.\n\nPicture a rice field very early in the morning. The dew has not dried, the soil is still wet, and someone is already pushing a cart full of rice.\n\nGreen cardamom, allspice and clove come first, like cold air slowly turning warm. Then rice, wet grass and hay.\n\nAll that stays is a warm wood that asks for no attention.\n\nSudra is not about luxury. It is about continuing, about quiet work.';
+for (const text of [SU_ID, SU_EN]) {
+  const lines = sudraLines(text);
+  assert.ok(lines, 'Sudra\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+}
+assert.equal(sudraLines(LA_ID), null, 'another perfume\'s shape is not read as Sudra\'s');
+
 // Journey pages: the words each beat names exist in that perfume's lines, so no beat is ever empty.
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)]];
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -60,7 +70,7 @@ for (const [slug, lines] of JOURNEYS) {
 const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
