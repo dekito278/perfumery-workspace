@@ -87,6 +87,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   `scene.js` + its lines in `sceneLines.js` + frames/music in `public/brand/scenes/<slug>/`). `design/lintang-asmoro/README.md`.
   Sudra (26 Dec 2026, he chose the concept): rice field before sunrise, dew, a cart of rice on the dyke (nobody drawn), sun
   rises gold, cream. No bottle photo of Sudra exists yet; it joins the end once he sends one. `design/sudra/README.md`.
+  Jata Bhumi (26 Dec 2026): from the bow of a boat at Nadran, offerings drifting off, a sun shower he asked for, the bottle.
+  Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
   bottles before label cards. Bottle photos ship with -240/-600 copies (storageImage.js picks the size).
