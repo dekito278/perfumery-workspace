@@ -67,7 +67,7 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
 assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work/, 'the story is read from the product, not written in the code');
