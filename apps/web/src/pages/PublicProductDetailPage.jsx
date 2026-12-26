@@ -62,6 +62,7 @@ const DESIGNED_OPENINGS = {
   'lintang-asmoro': lazy(() => import('@/scenes/lintang-asmoro/LintangScene.jsx')),
   sudra: lazy(() => import('@/scenes/sudra/SudraScene.jsx')),
   'jata-bhumi': lazy(() => import('@/scenes/jata-bhumi/JataScene.jsx')),
+  pantura: lazy(() => import('@/scenes/pantura/PanturaScene.jsx')),
 };
 
 

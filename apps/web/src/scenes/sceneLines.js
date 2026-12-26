@@ -76,7 +76,18 @@ export const jataLines = (description) => {
   return { invite: invite[0], offering: sea[0], boat: sea[1], scent: scent[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines };
+// Pantura (26 Dec 2026): the long road home; the opening, the road and the fish drying by it; the flowers on the verge
+// (two sentences); the dry-down and the feeling of finally being home (two sentences); and the note on this second blend,
+// which closes the page on cream by the bottle (one paragraph, however many sentences).
+export const panturaLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [road, verge, home] = paragraphs.slice(0, 3).map(sentences);
+  if (road.length !== 2 || verge.length !== 2 || home.length !== 2) return null;
+  return { road: road[0], salt: road[1], verge: verge[0], plain: verge[1], drydown: home[0], home: home[1], blend: paragraphs[3].replace(/\s+/g, ' ') };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
