@@ -1,0 +1,71 @@
+/* Ayang-ayang: from a mint night to amber, then cream. Everything is under .ay (and the shared .mk-day), so no other page changes. */
+.ay { position: relative; color: #f6fbf8; font-family: var(--ng-font-body); }
+.ay-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: #020807; contain: strict; }
+.ay-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ay-film { opacity: 0; transition: opacity .6s; }
+.ay-stage::after { content: ""; position: absolute; inset: 0; background: #f1e6d2; opacity: var(--dawn, 0); pointer-events: none; }
+.ay-near { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ay-near i { position: absolute; top: 0; border-radius: 50%; background: radial-gradient(circle, #e9fff866, #bfeee022 55%, transparent 70%); will-change: transform; }
+
+/* The story is a tall empty room the scroll walks through; what is seen stands still on the screen. */
+.ay-story { position: relative; z-index: 1; height: 780vh; height: 780lvh; }
+.ay-hero { position: absolute; inset: 0 0 auto; height: calc(100vh - 73px); height: calc(100svh - 73px); padding: 0 24px 26px; display: grid; align-content: end; justify-items: center; text-align: center; }
+.ay-hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 58%; pointer-events: none; background: linear-gradient(transparent, #02080766 26%, #020807b8 52%, #020807c9); }
+.ay-name { position: absolute; inset: -73px 0 50%; display: grid; place-content: center; }
+.ay h1 { margin: 0; font: 400 clamp(46px, 13.6vw, 128px)/1 var(--ng-font-display); white-space: nowrap; outline: none; text-shadow: 0 0 22px #bff3e299; }
+/* The name is breathed onto a cold window: it clears out of the mist, then never quite stops being a daydream. */
+.ay h1 span { display: inline-block; will-change: filter, opacity; }
+.ay--mist h1 span { opacity: 0; filter: blur(16px); }
+.ay--clear h1 span { animation: ay-clear 2.6s cubic-bezier(.2, .7, .2, 1) both, ay-haze 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 80ms + .2s), calc(2.8s + var(--i) * -.9s); }
+@keyframes ay-clear { 0% { opacity: 0; filter: blur(16px); transform: translateY(10px) scale(1.06); } 60% { opacity: .95; filter: blur(1.5px); } 100% { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes ay-haze { 0%, 35% { filter: blur(0); opacity: 1; } 100% { filter: blur(1.4px); opacity: .86; } }
+.ay--mist .ay-hero__words { opacity: 0; translate: 0 12px; }
+.ay--clear .ay-hero__words { transition: opacity 1.2s 1.1s, translate 1.4s 1.1s; }
+
+.ay-hero__words { width: min(100%, 420px); }
+.ay :is(.ay-tag, .ay-facts, .ay-say, .ay-small) { text-shadow: 0 1px 2px #020807, 0 0 12px #020807; }
+.ay-tag { margin: 0 0 12px; font: italic 500 clamp(21px, 6.1vw, 25px)/1.3 var(--ng-font-display); }
+.ay-facts { margin: 0 0 18px; font-size: 16px; font-weight: 500; line-height: 1.5; }
+.ay-hero .ng-btn { background: #eef8f3; border-color: #eef8f3; color: #04120f; }
+.ay-hero .ng-btn:hover { background: #fff; }
+
+/* The words live in one place on the screen: the scroll brings each in, word by word, out of a haze, and takes it away. */
+.ay-lines { position: fixed; inset: 0; height: 100vh; height: 100svh; z-index: 1; pointer-events: none; }
+.ay-line { position: absolute; inset: auto 0 0; padding: 0 24px max(9vh, 64px); padding-bottom: max(9svh, 64px); text-align: center; visibility: hidden; }
+.ay-line.is-on { visibility: visible; }
+.ay-line::before { content: ""; position: absolute; z-index: -1; inset: -150px 0 -120px; background: linear-gradient(transparent, #07090859 22%, #070908b8 44%, #070908db 70%, #070908db); opacity: var(--o, 0); }
+.ay-line p { margin: 0 auto; }
+.ay-say { max-width: 17em; font: 600 clamp(29px, 7.9vw, 54px)/1.2 var(--ng-font-display); text-wrap: balance; }
+.ay-line .ay-small { max-width: 30em; margin: 0 auto 22px; font-size: 18px; font-weight: 500; line-height: 1.6; }
+.ay-w { display: inline-block; }
+/* By the bottle, on cream: dark words under it. */
+.ay-line--day { padding-bottom: max(11vh, 76px); padding-bottom: max(11svh, 76px); }
+.ay-line--day::before { display: none; }
+.ay-line--day .ay-say { color: #22110a; text-shadow: 0 0 14px #fbf3e4, 0 0 5px #fbf3e4; font-size: clamp(26px, 7vw, 46px); }
+
+/* Under the header, clear of the buy button, the buy bar, the welcome card and back-to-top, which all live at the bottom. */
+.ay-music { position: fixed; z-index: 39; right: 16px; top: 84px; transition: top .35s ease; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid #eef8f366; border-radius: 50%; background: #04100ee0; color: #eef8f3; cursor: pointer; }
+body:has(.ng-header-wrap.is-hidden) .ay-music { top: calc(16px + env(safe-area-inset-top)); }
+
+/* On a laptop the words stand on the left and the journey keeps the flower and the bottle on the right. */
+.ay--wide .ay-hero { justify-items: start; text-align: left; align-content: center; padding: 24px var(--ng-edge) 72px; }
+.ay--wide .ay-name { position: static; display: block; margin-bottom: 18px; }
+.ay--wide h1 { font-size: clamp(64px, 8.1vw, 148px); }
+.ay--wide .ay-hero::after { inset: -100px auto -240px 0; width: 62%; height: auto; background: linear-gradient(90deg, #020807a6, #02080780 45%, transparent); -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.ay--wide .ay-line { inset: 50% auto auto 0; translate: 0 -50%; width: min(50vw, 700px); padding: 0 0 0 var(--ng-edge); text-align: left; }
+.ay--wide .ay-line p { margin-inline: 0; }
+.ay--wide .ay-line::before { inset: -45vh -10vw -45vh -20vw; background: radial-gradient(closest-side, #070908c2, #07090899 40%, #07090847 70%, transparent); }
+.ay--wide .ay-say { font-size: clamp(38px, 3.7vw, 60px); }
+.ay--wide .ay-line--day .ay-say { font-size: clamp(32px, 3vw, 50px); }
+
+/* The header lies on the film until the page moves. */
+body:has(.ay) .ng-header-wrap:not(.is-scrolled) .ng-header { background: linear-gradient(#020807cc, #02080780 60%, transparent) padding-box; border-color: transparent; backdrop-filter: none; }
+
+/* Reduced motion or data saver: one picture behind the words, which simply stand there. */
+.ay--still .ay-story { height: auto; }
+.ay--still .ay-hero { position: relative; }
+.ay--still .ay-lines { position: static; height: auto; }
+.ay--still .ay-line, .ay--still.ay--wide .ay-line { position: relative; inset: auto; translate: none; width: auto; visibility: visible; padding: 90px var(--ng-edge); --o: 1; }
+.ay--still .ay-line--day { background: #f1e6d2; padding-block: 110px; }
+.ay--still .ay-w, .ay--still .ay-small { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ay h1 span { animation: none !important; opacity: 1 !important; filter: none !important; } }

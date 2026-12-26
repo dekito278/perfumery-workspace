@@ -26,7 +26,27 @@ export const maskumambangLines = (description) => {
   };
 };
 
-const SCENES = { maskumambang: maskumambangLines };
+// Ayang-ayang (26 Dec 2026): a question; a paragraph on where it came from (its last sentence stands alone); and the
+// scent in three sentences — what it smells of, how it feels, and what it is like, which closes the page by the bottle.
+export const ayangLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [question, origin, scent] = paragraphs;
+  const asked = sentences(question);
+  const originLines = sentences(origin);
+  const scentLines = sentences(scent);
+  if (asked.length !== 1 || !/\?["”’)]*$/.test(asked[0]) || originLines.length < 2 || scentLines.length !== 3) return null;
+  return {
+    question: asked[0],
+    origin: originLines.slice(0, -1).join(' '),
+    daydream: originLines[originLines.length - 1],
+    scent: scentLines[0],
+    feeling: scentLines[1],
+    memory: scentLines[2],
+  };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

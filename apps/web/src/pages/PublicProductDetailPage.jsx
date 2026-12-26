@@ -58,6 +58,7 @@ import { sceneLinesFor } from '@/scenes/sceneLines.js';
 // The perfumes with a page of their own design, each loaded only on its own page.
 const DESIGNED_OPENINGS = {
   maskumambang: lazy(() => import('@/scenes/maskumambang/MaskumambangScene.jsx')),
+  'ayang-ayang': lazy(() => import('@/scenes/ayang-ayang/AyangScene.jsx')),
 };
 
 
