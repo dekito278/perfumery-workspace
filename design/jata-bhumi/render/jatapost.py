@@ -77,7 +77,7 @@ def frame(i):
     x=np.clip(x,0,1)
     return Image.fromarray((x*255+np.random.default_rng(i).uniform(-1.2,1.2,(H,W,1))).clip(0,255).astype(np.uint8))
 
-def one(i): frame(i).save(f'{OUT}/{i:03d}.webp',quality=60 if WIDE else 58,method=5)
+def one(i): frame(i).save(f'{OUT}/{i:03d}.webp',quality=60 if WIDE else 40,method=5)
 
 if __name__=='__main__':
     if sys.argv[1]=='look':
