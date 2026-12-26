@@ -92,6 +92,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   the bottle; music nods to roadside dangdut/tarling. Its last line is the note on the second blend (Gallery by Flo).
   Wongka! (26 Dec 2026): misty forest, three waterfalls that breathe, dripping leaves, drops rising like fireflies, cream;
   no bottle yet (no clean photo; it joins the end once he sends one). Music: kalimba-like, own synthesis.
+  Chypre Oud (26 Dec 2026): moss forest after rain, late sun in shafts, wild roses wet with rain, moss close up on a trunk,
+  a cool dark, cream; no bottle photo in /brand/products yet. Music: felt piano in D minor, in three, own synthesis.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+import { ayangLines, chypreLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -90,7 +90,18 @@ for (const text of [WK_ID, WK_EN]) {
 assert.equal(wongkaLines(SU_ID), null, 'another perfume\'s shape is not read as Wongka!\'s');
 assert.equal(wongkaLines(PA_ID), null, 'another perfume\'s shape is not read as Wongka!\'s');
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)]];
+// Chypre Oud (26 Dec 2026): the classic; the opening; the flowers; the chypre base; leather, tobacco and dry oud; when to wear it.
+const CO_ID = 'Chypre yang klasik, dengan oud di dasarnya.\n\nDibukanya terang dan sedikit pedas: bergamot, jeruk nipis dan jeruk pahit, lalu lada merah muda dan kapulaga. Setelah itu mawar, iris dan melati sambac masuk pelan, bersama olibanum dan suede yang lembut.\n\nDasarnya yang bikin dia chypre: oakmoss, patchouli dan labdanum. Di sana juga ada kulit, tembakau, nada cendana, dan oud yang kering dan gelap. Paling pas buat sore yang hujan dan malam yang sejuk.';
+const CO_EN = 'A classic chypre, with oud at its base.\n\nIt opens bright and a little spicy: bergamot, lime and bitter orange, then pink pepper and cardamom. Rose, orris and jasmine sambac follow slowly, with olibanum and a soft suede.\n\nThe base is what makes it a chypre: oakmoss, patchouli and labdanum. Down there too are leather, tobacco, a sandalwood note, and an oud that is dry and dark. Best on a rainy afternoon or a cool night.';
+for (const text of [CO_ID, CO_EN]) {
+  const lines = chypreLines(text);
+  assert.ok(lines, 'Chypre Oud\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+}
+assert.equal(chypreLines(WK_ID), null, 'another perfume\'s shape is not read as Chypre Oud\'s');
+assert.equal(chypreLines(SU_ID), null, 'another perfume\'s shape is not read as Chypre Oud\'s');
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -100,10 +111,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);

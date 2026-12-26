@@ -5,6 +5,7 @@
 .jr--sudra { --jr-night: 6 10 12; --jr-shade: 8 10 9; --jr-glow: 236 228 200; --jr-ink: 248 246 238; }
 .jr--pantura { --jr-night: 30 22 16; --jr-shade: 22 14 8; --jr-glow: 255 226 180; --jr-ink: 255 252 246; }
 .jr--wongka { --jr-night: 6 20 16; --jr-shade: 4 14 11; --jr-glow: 220 248 232; --jr-ink: 250 253 251; }
+.jr--chypre-oud { --jr-night: 10 14 9; --jr-shade: 6 9 6; --jr-glow: 250 226 186; --jr-ink: 252 250 245; }
 .jr--jata-bhumi { --jr-night: 3 18 24; --jr-shade: 4 14 18; --jr-glow: 214 240 246; --jr-ink: 250 252 252; }
 .jr { position: relative; color: rgb(var(--jr-ink)); font-family: var(--ng-font-body); }
 .jr-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: rgb(var(--jr-night)); contain: strict; }

@@ -64,6 +64,7 @@ const DESIGNED_OPENINGS = {
   'jata-bhumi': lazy(() => import('@/scenes/jata-bhumi/JataScene.jsx')),
   pantura: lazy(() => import('@/scenes/pantura/PanturaScene.jsx')),
   wongka: lazy(() => import('@/scenes/wongka/WongkaScene.jsx')),
+  'chypre-oud': lazy(() => import('@/scenes/chypre-oud/ChypreScene.jsx')),
 };
 
 
