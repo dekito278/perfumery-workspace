@@ -66,7 +66,17 @@ export const sudraLines = (description) => {
   return { tribute: tribute[0], picture: field[0], field: field[1], spices: scent[0], harvest: scent[1], wood: wood[0], quiet: paragraphs[4].replace(/\s+/g, ' ') };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines };
+// Jata Bhumi (26 Dec 2026): the invitation to Nadran; the offerings let go; the boat, the sky, the wind; and the scent from
+// the deck, which closes the page on cream by the bottle.
+export const jataLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [invite, sea, scent] = paragraphs.map(sentences);
+  if (invite.length !== 1 || sea.length !== 2 || scent.length !== 1) return null;
+  return { invite: invite[0], offering: sea[0], boat: sea[1], scent: scent[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

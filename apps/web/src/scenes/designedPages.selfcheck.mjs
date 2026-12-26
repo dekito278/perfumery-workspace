@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, lintangLines, maskumambangLines, sceneLinesFor, sudraLines } from './sceneLines.js';
+import { ayangLines, jataLines, lintangLines, maskumambangLines, sceneLinesFor, sudraLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -56,8 +56,18 @@ for (const text of [SU_ID, SU_EN]) {
 }
 assert.equal(sudraLines(LA_ID), null, 'another perfume\'s shape is not read as Sudra\'s');
 
+// Jata Bhumi (26 Dec 2026): the invitation; the offerings and the boat; the scent from the deck.
+const JB_ID = 'Bayangin, lo lagi ikut upacara Nadran di Indramayu.\n\nSesajen dilepas ke laut sebagai penghormatan untuk yang menjaga air. Perahu goyang, langitnya terang, dan angin laut lewat di mana-mana.\n\nJata Bhumi adalah aroma dari atas kapal itu: udara laut yang lapang, asap kayu bakar yang tipis, tanah basah, dan sisi animalik yang tetap segar.';
+const JB_EN = 'Picture yourself at a Nadran ceremony in Indramayu.\n\nOfferings are released into the sea in honour of whatever keeps the water. The boat rocks, the sky is bright, and the sea wind gets into everything.\n\nJata Bhumi is the scent from the deck of that boat: open sea air, a thin line of firewood smoke, wet earth, and an animalic side that stays fresh.';
+for (const text of [JB_ID, JB_EN]) {
+  const lines = jataLines(text);
+  assert.ok(lines, 'Jata Bhumi\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+}
+assert.equal(jataLines(SU_ID), null, 'another perfume\'s shape is not read as Jata Bhumi\'s');
+
 // Journey pages: the words each beat names exist in that perfume's lines, so no beat is ever empty.
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)]];
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -67,10 +77,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
