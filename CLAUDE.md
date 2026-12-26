@@ -86,7 +86,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
 - Cancel free before paying (24 h hold); paid-not-shipped = full refund. Bespoke refundable until the
   brief is agreed. Abroad: duties on recipient, no shipping refund if refused at customs.
 - Refund within 3 working days of approval.
-- Footer "Tetap terhubung" is WhatsApp-only (no email list).
+- Footer "Tetap terhubung" is WhatsApp-only (no email list). Shop email for buyers (26 Dec 2026): dekito@solivagantscent.com, a shop
+  fact (Studio → Fakta toko), shown on Help, Terms and Privacy.
 - `/terms` and `/privacy` in both shops (26 Dec 2026, `src/data/legalPages.js`): the policies are the Help page's own
   `help.*` sentences, and the privacy page names every service that receives buyer data. A new tracker, service or
   order field means changing it, and the date in `legal.updated`. Guard: `legalPages`.
@@ -103,7 +104,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
   older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
   Parked by him on 26 Dec 2026 ("di save dulu"): suggested start is Maskumambang (floating unborn child, water, wet jasmine,
-  prayer) as the pattern for the Macapat series; start only when he says so.
+  prayer) as the pattern for the Macapat series. 26 Dec 2026: he said go on, but AGREE THE CONCEPT WITH HIM FIRST.
 - Owner content: Samhain has notes and a story (25 Dec 2026) but no stock, and its formula PDF lists 4 IFRA
   warnings to check before it sells; Ambar Sagara and Bloody Luwak have no stock (Bloody
   Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
