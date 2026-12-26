@@ -90,6 +90,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   Jata Bhumi (26 Dec 2026): from the bow of a boat at Nadran, offerings drifting off, a sun shower he asked for, the bottle.
   Pantura (26 Dec 2026): a jam on the hot north-coast road at midday, salted fish on racks, flowers on the verge, dusk,
   the bottle; music nods to roadside dangdut/tarling. Its last line is the note on the second blend (Gallery by Flo).
+  Wongka! (26 Dec 2026): misty forest, three waterfalls that breathe, dripping leaves, drops rising like fireflies, cream;
+  no bottle yet (no clean photo; it joins the end once he sends one). Music: kalimba-like, own synthesis.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed

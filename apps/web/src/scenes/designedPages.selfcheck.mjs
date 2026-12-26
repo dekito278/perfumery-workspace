@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines } from './sceneLines.js';
+import { ayangLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -78,7 +78,19 @@ for (const text of [PA_ID, PA_EN]) {
 assert.equal(panturaLines(SU_ID), null, 'another perfume\'s shape is not read as Pantura\'s');
 assert.equal(panturaLines(LA_ID), null, 'another perfume\'s shape is not read as Pantura\'s');
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)]];
+// Wongka! (26 Dec 2026): the strange place; the breathing waterfall; that moment; the playful zen; the magic. Its name ends in "!".
+const WK_ID = 'Kadang, ketenangan datang dari tempat yang aneh.\n\nDari suara air terjun yang seolah bernafas, dari aroma dedaunan basah yang terasa hidup, dan dari keheningan yang justru bermain-main dengan imajinasi.\n\nWongka! adalah tentang momen itu. Tentang zen yang tak kaku, tentang tenang yang punya jiwa bermain. Sebuah aroma yang menenangkan, lembut, tapi diam-diam punya sihir di baliknya.';
+const WK_EN = 'Sometimes calm arrives from somewhere strange.\n\nFrom the sound of a waterfall that seems to be breathing, from the smell of wet leaves that feels alive, and from a silence that plays with your imagination instead of settling it.\n\nWongka! is about that moment. About a zen that is not stiff, about a calm with a sense of play in it. A scent that soothes, gentle, and quietly keeps some magic behind it.';
+for (const text of [WK_ID, WK_EN]) {
+  const lines = wongkaLines(text);
+  assert.ok(lines, 'Wongka!\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+  assert.match(lines.moment, /^Wongka! /, 'the name is not cut off as a sentence of its own');
+}
+assert.equal(wongkaLines(SU_ID), null, 'another perfume\'s shape is not read as Wongka!\'s');
+assert.equal(wongkaLines(PA_ID), null, 'another perfume\'s shape is not read as Wongka!\'s');
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -88,10 +100,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
