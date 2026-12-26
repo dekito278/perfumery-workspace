@@ -233,7 +233,10 @@ const CatalogPage = () => {
                   {!products.length ? t('catalog.ngEyebrowBare')
                     : shownSetsOnly ? t('catalog.ngEyebrowSets', { count: filteredProducts.length })
                       : filteredProducts.length !== products.length ? t('catalog.ngEyebrowFiltered', { shown: shownPerfumeCount, count: perfumeCount })
-                        : t('catalog.ngEyebrow', { count: perfumeCount })}</p>
+                        // The sets are named beside the perfumes, so "24 perfumes" and the "All 29" pill add up (buyer
+                        // audit, 26 Dec 2026: 24 + 5 sets read as two different catalogues).
+                        : products.length > perfumeCount ? t('catalog.ngEyebrowWithSets', { count: perfumeCount, sets: products.length - perfumeCount })
+                          : t('catalog.ngEyebrow', { count: perfumeCount })}</p>
                 <h1 className="ng-display ng-h1">{t('catalog.title')}</h1>
               </div>
               <p className="ng-lead max-w-[440px] !text-base">{t('catalog.ngLead')}</p>
