@@ -56,7 +56,17 @@ export const lintangLines = (description) => {
   return { name: name[0], dream: sky[0], star: sky[1], laundry: yard[0], yard: yard[1], kantil: yard[2], late: late[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines };
+// Sudra (26 Dec 2026): the tribute; the field at dawn (two sentences); the scent (two sentences); the wood that stays; and
+// what it is about, which closes the page on cream (one paragraph, however many sentences).
+export const sudraLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 5) return null;
+  const [tribute, field, scent, wood] = paragraphs.slice(0, 4).map(sentences);
+  if (tribute.length !== 1 || field.length !== 2 || scent.length !== 2 || wood.length !== 1) return null;
+  return { tribute: tribute[0], picture: field[0], field: field[1], spices: scent[0], harvest: scent[1], wood: wood[0], quiet: paragraphs[4].replace(/\s+/g, ' ') };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

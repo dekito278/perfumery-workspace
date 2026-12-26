@@ -60,6 +60,7 @@ const DESIGNED_OPENINGS = {
   maskumambang: lazy(() => import('@/scenes/maskumambang/MaskumambangScene.jsx')),
   'ayang-ayang': lazy(() => import('@/scenes/ayang-ayang/AyangScene.jsx')),
   'lintang-asmoro': lazy(() => import('@/scenes/lintang-asmoro/LintangScene.jsx')),
+  sudra: lazy(() => import('@/scenes/sudra/SudraScene.jsx')),
 };
 
 
