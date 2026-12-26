@@ -80,6 +80,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   another shape shows the ordinary page. Text needs strong contrast ("masih terlalu nyaru"). Music is Udan Mas, slow and
   clean, synthesised by us (`design/maskumambang/render/gending.py`), starts by itself where the browser allows it, else
   on the first tap; off stays off. Films: `design/maskumambang/README.md`.
+  Ayang-ayang (26 Dec 2026, agreed): mint night → misted name → a white flower never reached → amber, petals to gold → cream
+  and the new bottle cut from his photo; no person drawn; own synthesised piano tune. `design/ayang-ayang/README.md`.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
   bottles before label cards. Bottle photos ship with -240/-600 copies (storageImage.js picks the size).

@@ -1,0 +1,22 @@
+/* The rest of a designed perfume page, in the cream light its opening ends on (Maskumambang, Ayang-ayang). The shop's text colours are fixed for a dark page, so the ones
+   this page uses are answered here. Contrast on the cream, measured: bone 14.4, sand 11.3, dust 8.2, ash 6.5, ember 6.2. */
+.mk-day {
+  --ng-ink: #f1e6d2; --ng-deep: #eaddc4; --ng-card: #e6d8bd; --ng-bone: #2b100b; --ng-sand: #452319; --ng-dust: #5d382b; --ng-ash: #6d4738; --ng-faint: #6d4738; --ng-ember: #96310f;
+  --ng-line: rgba(43, 16, 11, .18); --ng-line-strong: rgba(43, 16, 11, .38);
+  --background: 39 53% 88%; --foreground: 9 59% 11%; --card: 40 44% 82%; --card-foreground: 9 59% 11%; --muted-foreground: 16 37% 27%; --border: 34 34% 74%; --input: 24 26% 52%; --primary: 9 59% 11%; --primary-foreground: 39 53% 88%; --ring: 9 59% 11%;
+  position: relative; z-index: 1; background: #f1e6d2; color: #2b100b;
+}
+
+.mk-day .text-ng-bone { color: var(--ng-bone); }
+.mk-day .text-ng-sand { color: var(--ng-sand); }
+.mk-day .text-ng-dust { color: var(--ng-dust); }
+.mk-day :is(.text-ng-ash, .text-ng-faint) { color: var(--ng-ash); }
+.mk-day .text-ng-ember { color: var(--ng-ember); }
+.mk-day [class*="border-ng-bone/"] { border-color: var(--ng-line); }
+.mk-day .ng-btn:hover { background: #4a1f16; border-color: #4a1f16; color: var(--ng-ink); }
+.mk-day .ng-btn--ghost { border-color: var(--ng-line-strong); }
+.mk-day .ng-btn--ghost:hover { background: rgba(43, 16, 11, .07); border-color: var(--ng-bone); color: var(--ng-bone); }
+.mk-day .bg-ng-card { background-color: var(--ng-card); }
+.mk-day .bg-ng-deep { background-color: var(--ng-deep); }
+.mk-day .bg-ng-bone { background-color: var(--ng-bone); }
+.mk-day [class*="bg-ng-ink/"] { background-color: rgba(241, 230, 210, .92); }

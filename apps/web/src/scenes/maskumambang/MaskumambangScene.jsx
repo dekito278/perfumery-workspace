@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { createMusic } from '@/scenes/sceneMusic.js';
 import { startStage } from '@/scenes/maskumambang/engine.js';
+import '@/scenes/day.css';
 import '@/scenes/maskumambang/maskumambang.css';
 
 // The opening of Maskumambang's page, agreed with Dekito on 26 Dec 2026: inside the womb, from the dark to the light,
