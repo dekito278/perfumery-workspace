@@ -6,6 +6,7 @@ import { normalizeSiteFacts } from '../src/data/siteFacts.js';
 import fs from 'node:fs';
 import { isFreeVialProduct } from '../src/utils/freeVial.js';
 import { shopNameFor } from '../src/utils/discoverySet.js';
+import { plainName } from '../src/utils/scriptName.js';
 import { getOptimizedStorageImageUrl } from '../src/utils/storageImage.js';
 import { PRODUCT_HERO_SIZES, PRODUCT_HERO_WIDTH, getOptimizedProductImageUrl, getProductImageSrcSet } from '../src/utils/productImageSrcSet.js';
 import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH, brandedTitle, metaSnippet as snippet, productMetaDescription, stripTrailingBrand } from '../src/utils/seo.js';
@@ -189,7 +190,8 @@ export const fetchPublicProducts = async (env) => {
     .filter((row) => !isFreeVialProduct({ tags: row.tags }))
     .map((row) => ({
       slug: String(row.slug),
-      name: String(row.name).trim(),
+      // The Latin name only (26 Dec 2026): the aksara and its zero-width space reached search titles as noise.
+      name: plainName(row.name),
       category: row.category || 'Fragrance',
       priceNumber: Number(row.price_number || 0),
       // Carried so the Offer can state real availability instead of assuming every product is in stock.
