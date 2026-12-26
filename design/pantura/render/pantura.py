@@ -140,6 +140,7 @@ def build(spp,w=RW,h=RH):
         for xx in ((-W/2+.2,W/2-.2) if W>.5 else (0,)):
             box(s,'brake' if toward>0 else 'lamp',(xx,rear-.03,.95 if kind in('car','bike') else .7),(.32 if W>.5 else .12,.04,.14),brake,o)
             box(s,'head',(xx,-rear+.03,.75),(.3 if W>.5 else .1,.04,.12),head,o)
+        o['L']=L; o['W']=W
         return o,L
     traffic=[]
     for x,start,gap in ((-1.75,7,1.6),(-5.3,3,1.4)):
@@ -152,6 +153,9 @@ def build(spp,w=RW,h=RH):
     for k in range(40):                                                   # motorbikes filtering between the queues, far ahead
         o,L=vehicle('bike',-3.5+R.uniform(-.3,.3),R.uniform(70,500),1); traffic.append(o)
     base=[o.location.y for o in traffic]
+    if os.path.exists('clip_pantura.json'):                               # the camera slips through a gap in the queue, never through a car
+        for k in json.load(open('clip_pantura.json')):
+            for ch in [traffic[k],*traffic[k].children_recursive]: ch.hide_render=True
     cm=cam(s,(-3.5,-6,.85),(-3.5,20,.9),30 if WIDE else 22,8,12); c=cm.data
 
     def at(p):
@@ -174,7 +178,34 @@ def build(spp,w=RW,h=RH):
         cm.location=(x,y,z)
         dirv=Vector((-math.sin(yaw)*math.cos(pitch),math.cos(yaw)*math.cos(pitch),math.sin(pitch))); cm.rotation_euler=dirv.to_track_quat('-Z','Y').to_euler()
         c.dof.focus_distance=12*(1-v)+1.1*v+30*up; c.dof.aperture_fstop=8*(1-v)+2.2*v
+    at.traffic=traffic
     return s,at
+
+def clip(s,at):
+    hit=set()
+    for i in range(B):
+        at(i/(B-1)); c=s.camera.location
+        for k,o in enumerate(at.traffic):
+            if abs(c.x-o.location.x)<o['W']/2+.6 and abs(c.y-o.location.y)<o['L']/2+.8 and c.z<3.6: hit.add(k)
+    return sorted(hit)
+
+def seen(s,at,ks):
+    F=[]
+    for i in range(B):
+        at(i/(B-1)); bpy.context.view_layer.update()
+        for k in ks:
+            o=at.traffic[k]; L,W=o['L'],o['W']
+            for dx in (-W/2,W/2):
+                for dy in (-L/2,L/2):
+                    for dz in (0,3.2):
+                        q=world_to_camera_view(s,s.camera,o.location+Vector((dx,dy,dz)))
+                        if q.z>0 and -.1<q.x<1.1 and -.1<q.y<1.1: F.append(i); break
+                    else: continue
+                    break
+                else: continue
+                break
+            if F and F[-1]==i: break
+    return F
 
 def horizon(s,at):
     """Where the far road meets the sky, per picture: the heat shimmer sits on that line."""
@@ -189,6 +220,8 @@ if __name__=='__main__':
     if sys.argv[1]=='still':
         pct=int(os.environ.get('PCT',60)); s,at=build(int(sys.argv[2]),RW*pct//100,RH*pct//100)
         for p in map(float,sys.argv[3:]): at(p); out(s,os.path.abspath(f'p_{p}{SUF}.png'))
+    elif sys.argv[1]=='clip':
+        s,at=build(4); ks=[k for k in clip(s,at) if k]; print('CLIP',ks); json.dump(ks,open('clip_pantura.json.new','w')); print('SEEN',seen(s,at,ks))
     elif sys.argv[1]=='horizon':
         s,at=build(4); json.dump(horizon(s,at),open(f'hz_pantura{SUF}.json','w'))
     else:

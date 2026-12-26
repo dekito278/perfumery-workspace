@@ -59,7 +59,12 @@ def frame(i):
     x=np.clip(x,0,1)
     return Image.fromarray((x*255+np.random.default_rng(i).uniform(-1.2,1.2,(H,W,1))).clip(0,255).astype(np.uint8))
 
-def one(i): frame(i).save(f'{OUT}/{i:03d}.webp',quality=60 if WIDE else 44,method=5)
+def one(i):
+    im=frame(i); q=60 if WIDE else 44; cap=(58 if WIDE else 29)*1024
+    while True:
+        im.save(f'{OUT}/{i:03d}.webp',quality=q,method=5)
+        if os.path.getsize(f'{OUT}/{i:03d}.webp')<cap or q<=20: break
+        q-=4
 
 if __name__=='__main__':
     if sys.argv[1]=='look':
