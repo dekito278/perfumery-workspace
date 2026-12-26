@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, maskumambangLines, sceneLinesFor } from './sceneLines.js';
+import { ayangLines, lintangLines, maskumambangLines, sceneLinesFor } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -36,13 +36,35 @@ assert.equal(ayangLines(AY_ID).memory, 'Seperti mengenang seseorang yang memang 
 assert.equal(ayangLines(ID), null, 'another perfume\'s shape is not read as Ayang-ayang\'s');
 assert.ok(sceneLinesFor('ayang-ayang', AY_EN), 'the English shop gets the scene too');
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx']];
-const scene = SCENES.map(([dir, file]) => read(`src/scenes/${dir}/${file}`) + read(`src/scenes/${dir}/engine.js`)).join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach/, 'the story is read from the product, not written in the code');
+// Lintang Asmoro (26 Dec 2026): the name; the woman and her star; the washing, the yard and kantil; the late night.
+const LA_ID = 'Lintang Asmoro, "bintang cinta".\n\nDi bayanganku ada perempuan yang sedang jatuh cinta, duduk di teras, memandangi langit sampai larut. Langitnya putih, tapi ada satu bintang yang paling terang, dan dia memilih bintang itu.\n\nBajunya masih wangi cucian yang baru kering. Dari halaman ada melati, muguet, dan kantil. Orang Jawa bilang kantil itu kumantil, selalu melekat, seperti perasaan yang tidak mau pergi.\n\nLalu malam makin larut, dan yang tinggal cuma musk dan cendana yang hangat di kulit.';
+const LA_EN = 'Lintang Asmoro, "the star of love".\n\nIn my head there is a woman who has just fallen in love, sitting on a porch, watching the sky until it is late. The sky is white, but one star is the brightest, and that is the one she chooses.\n\nHer clothes still smell of laundry that has just dried. From the yard come jasmine, lily-of-the-valley and kantil, the white champaca. The Javanese say kantil is kumantil, always clinging, like a feeling that will not leave.\n\nThen the night gets later, and all that stays is musk and sandalwood, warm on the skin.';
+for (const text of [LA_ID, LA_EN]) {
+  const lines = lintangLines(text);
+  assert.ok(lines, 'Lintang Asmoro\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+}
+assert.equal(lintangLines(AY_ID), null, 'another perfume\'s shape is not read as Lintang Asmoro\'s');
+
+// Journey pages: the words each beat names exist in that perfume's lines, so no beat is ever empty.
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)]];
+const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
+for (const [slug, lines] of JOURNEYS) {
+  const { beats, slug: own, frames, key } = settings[slug];
+  assert.equal(own, slug);
+  for (const beat of beats) for (const part of [beat.small, beat.say].filter(Boolean)) assert.ok(lines[part], `${slug}: the beat "${part}" has words`);
+  assert.equal(key[key.length - 1][1], frames - 1, `${slug}: the journey ends on its last picture`);
+  for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
+}
+
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx']];
+const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
+  ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
-const FRAMES = Number(read(`src/scenes/${slug}/engine.js`).match(/const FRAMES = (\d+);/)[1]);
+const FRAMES = Number(read(`src/scenes/${slug}/${slug === 'maskumambang' ? 'engine' : 'scene'}.js`).match(/const FRAMES = (\d+);/)[1]);
 for (const [dir, cap] of [['j', 30], ['jw', 60]]) {
   let total = 0;
   for (let i = 0; i < FRAMES; i += 1) {
@@ -62,13 +84,13 @@ for (const name of ['drop', 'fall']) for (const size of ['', '-wide']) {
   assert.ok(fs.statSync(film).size < 1400 * 1024, `${name}${size}.mp4 is over 1.4 MB: too heavy for a phone line`);
 }
 for (const size of ['', '-wide']) assert.ok(fs.existsSync(path.join(media, `drop${size}.jpg`)), `drop${size}.jpg stands in until the film plays`);
-for (const file of ['maskumambang/udan-mas.mp3', 'ayang-ayang/ayang.mp3']) assert.ok(fs.statSync(path.join(WEB, 'public/brand/scenes', file)).size < 800 * 1024, `${file}: the music stays under 800 KB`);
+for (const file of ['maskumambang/udan-mas.mp3', ...JOURNEYS.map(([slug]) => settings[slug].music.replace('/brand/scenes/', ''))]) assert.ok(fs.statSync(path.join(WEB, 'public/brand/scenes', file)).size < 800 * 1024, `${file}: the music stays under 800 KB`);
 assert.match(read('vercel.json'), /media-src 'self' blob:/, 'the films play from memory, which the security header must allow');
 
 const music = read('src/scenes/sceneMusic.js');
 assert.match(music, /listen\(\);[\s\S]*start\(\)/, 'the music starts by itself, or on the first tap where the browser asks for one');
 assert.match(music, /remember\('off'\)/, 'turned off stays off');
-for (const [dir, file] of SCENES) assert.match(read(`src/scenes/${dir}/${file}`), /data-music-toggle/, `${dir}: music that starts by itself always has its off button`);
+for (const file of ['maskumambang/MaskumambangScene.jsx', 'journey/JourneyScene.jsx']) assert.match(read(`src/scenes/${file}`), /data-music-toggle/, `${file}: music that starts by itself always has its off button`);
 
 const page = read('src/pages/PublicProductDetailPage.jsx');
 for (const [dir] of SCENES) assert.match(page, new RegExp(`lazy\\(\\(\\) => import\\('@/scenes/${dir}/`), `the ${dir} scene is loaded on its own page only`);

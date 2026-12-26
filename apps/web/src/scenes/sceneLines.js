@@ -46,7 +46,17 @@ export const ayangLines = (description) => {
   };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines };
+// Lintang Asmoro (26 Dec 2026): the name and its meaning; the woman and her star (two sentences); the washing, the yard
+// and kantil (three sentences); and the late night, which closes the page by the bottle.
+export const lintangLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [name, sky, yard, late] = paragraphs.map(sentences);
+  if (name.length !== 1 || sky.length !== 2 || yard.length !== 3 || late.length !== 1) return null;
+  return { name: name[0], dream: sky[0], star: sky[1], laundry: yard[0], yard: yard[1], kantil: yard[2], late: late[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

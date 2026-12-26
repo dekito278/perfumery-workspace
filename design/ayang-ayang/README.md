@@ -1,6 +1,6 @@
 # Ayang-ayang page: the journey and the music
 
-The shop's version is `apps/web/src/scenes/ayang-ayang/` (engine.js plays it). Agreed with Dekito (26 Dec 2026, "gas"):
+The shop's version is `apps/web/src/scenes/ayang-ayang/scene.js`, played by the shared `apps/web/src/scenes/journey/`. Agreed with Dekito (26 Dec 2026, "gas"):
 sad, but warming. No face and no person is drawn; the words are his own product description, cut by `ayangLines` in
 `apps/web/src/scenes/sceneLines.js` (a question; where it came from; the scent in three sentences). Same pattern as
 Maskumambang: a journey the scroll plays above the ordinary product page, with the page's own buy button.
