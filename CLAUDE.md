@@ -74,8 +74,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   Old buyers link a past order on the account page (order number + WhatsApp number, SQL
   `20261126120000_claim_past_orders.sql`, 10 misses/hour lock) so it becomes reviewable.
 - Designed perfume pages (26 Dec 2026, `src/scenes/`, guard `designedPages`): the opening above the ordinary product page.
-  Maskumambang: rendered 3D films (he found live WebGL "patah-patah" and "basic"), from dark red to cream, no picture of
-  an unborn child, no sung tembang. Words are cut from the product's own description (`sceneLines.js`); a description of
+  Maskumambang: one rendered journey the scroll plays (drop falls, the camera dives in, a jasmine bud opens with the scroll,
+  smoke becomes cloth; he found live WebGL "patah-patah" and "basic"), from dark red to cream, no picture of
+  an unborn child, no sung tembang. Its bottle joins the end once he sends photos. Words are cut from the product's own description (`sceneLines.js`); a description of
   another shape shows the ordinary page. Text needs strong contrast ("masih terlalu nyaru"). Music is Udan Mas, slow and
   clean, synthesised by us (`design/maskumambang/render/gending.py`), starts by itself where the browser allows it, else
   on the first tap; off stays off. Films: `design/maskumambang/README.md`.

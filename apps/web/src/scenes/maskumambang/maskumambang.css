@@ -1,73 +1,77 @@
-/* Maskumambang: from the dark red inside, to cream light. Everything is under .mk or .mk-day, so no other page changes. */
+/* Maskumambang: one journey from the dark red inside to cream light. Everything is under .mk or .mk-day, so no other page changes. */
 .mk { position: relative; color: #fffaf0; font-family: var(--ng-font-body); }
 .mk-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: #1c0303; contain: strict; }
-.mk-film { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; transform-origin: 50% 50%; }
-.mk-film[data-film="drop"] { opacity: 1; }
-.mk-film > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
-.mk-film video { opacity: 0; transition: opacity .6s; }
-.mk-film video.is-on { opacity: 1; }
-.mk--wide .mk-stage .mk-film { transform-origin: 68.7% 50%; }
-.mk--wide .mk-stage [data-film="calm"] { transform-origin: 68.7% 80%; }
+.mk-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mk-stage video { object-fit: cover; opacity: 0; }
+.mk-stage video.is-on, .mk-loop:not([src]) { opacity: 1; }
+.mk-film { opacity: 0; }
+.mk-stage::after { content: ""; position: absolute; inset: 0; background: #f1e6d2; opacity: var(--dawn, 0); pointer-events: none; }
 .mk-near { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .mk-near i { position: absolute; top: 0; border-radius: 50%; background: radial-gradient(circle, #ffb27a66, #ff8a4a22 55%, transparent 70%); will-change: transform; }
 .mk-ring { position: fixed; z-index: 3; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 1.5px solid #ffd9a8b3; pointer-events: none; }
 
-.mk-scene { position: relative; z-index: 1; min-height: 115vh; min-height: 115svh; padding: 90px 24px; display: grid; align-content: center; justify-items: center; text-align: center; overflow: clip; }
-.mk-hero { min-height: calc(100vh - 73px); min-height: calc(100svh - 73px); align-content: end; padding-bottom: 26px; overflow: visible; }
+/* The story is a tall empty room the scroll walks through; what is seen stands still on the screen. */
+.mk-story { position: relative; z-index: 1; height: 780vh; height: 780lvh; }
+.mk-hero { position: absolute; inset: 0 0 auto; height: calc(100vh - 73px); height: calc(100svh - 73px); padding: 0 24px 26px; display: grid; align-content: end; justify-items: center; text-align: center; }
+.mk-hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 58%; pointer-events: none; background: linear-gradient(transparent, #12020366 26%, #120203b8 52%, #120203c4); }
 .mk-name { position: absolute; inset: -73px 0 52%; display: grid; place-content: center; }
 .mk h1, .mk-mirror { margin: 0; font: 400 clamp(46px, 13.2vw, 124px)/1 var(--ng-font-display); white-space: nowrap; }
 .mk h1 { outline: none; }
 .mk h1 span { display: inline-block; will-change: transform; animation: mk-bob 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -1.13s); }
 .mk-mirror { transform: scaleY(-1); opacity: .2; margin-top: -4px; -webkit-mask: linear-gradient(transparent 25%, #000); mask: linear-gradient(transparent 25%, #000); }
 @keyframes mk-bob { from { transform: translateY(-5px) rotate(-1.4deg); } to { transform: translateY(7px) rotate(1.4deg); } }
+/* The drop's ripple brings the letters. */
+.mk--wait h1 span { opacity: 0; }
+.mk--ripple h1 span { animation: mk-rise 1.5s cubic-bezier(.16, .8, .25, 1) both, mk-bob 7s ease-in-out infinite alternate; animation-delay: calc(var(--m) * 95ms), calc(1.5s + var(--m) * 95ms); }
+@keyframes mk-rise { 0% { opacity: 0; transform: translateY(34px) scale(.92) rotate(3deg); filter: blur(9px); } 45% { opacity: 1; transform: translateY(-9px) rotate(-2deg); filter: blur(0); } 70% { transform: translateY(5px) rotate(.8deg); } 100% { opacity: 1; transform: translateY(-5px) rotate(-1.4deg); } }
+.mk--wait :is(.mk-mirror, .mk-hero__words) { opacity: 0; translate: 0 12px; }
+.mk--ripple :is(.mk-mirror, .mk-hero__words) { transition: opacity 1.1s .55s, translate 1.3s .55s; }
 
-/* A soft dark pool travels with the words, so they never sit straight on the film (Dekito: "masih terlalu nyaru"). */
-.mk-scene :is(.mk-say, .mk-small, .mk-tag, .mk-facts) { text-shadow: 0 1px 2px #120203, 0 0 12px #120203; }
-.mk-words { position: relative; z-index: 0; }
-.mk-veil { position: absolute; z-index: -1; inset: -190px -24px; pointer-events: none; background: linear-gradient(transparent, #1202031f 14%, #12020366 27%, #120203b0 41%, #120203b8 50%, #120203b0 59%, #12020366 73%, #1202031f 86%, transparent); }
-.mk-birth .mk-veil { background: linear-gradient(transparent, #1202031f 12%, #12020366 24%, #120203b0 38%, #120203d1 62%, #120203b8 72%, #12020355 86%, transparent); }
-.mk-hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 -190px; height: 520px; pointer-events: none; background: linear-gradient(transparent, #12020366 16%, #120203b0 30%, #120203c4 48%, #120203b0 62%, #12020355 80%, transparent); }
 .mk-hero__words { width: min(100%, 420px); }
+.mk :is(.mk-tag, .mk-facts, .mk-say, .mk-small) { text-shadow: 0 1px 2px #120203, 0 0 12px #120203; }
 .mk-tag { margin: 0 0 12px; font: italic 500 clamp(21px, 6.1vw, 25px)/1.3 var(--ng-font-display); }
 .mk-facts { margin: 0 0 18px; font-size: 16px; font-weight: 500; line-height: 1.5; }
 .mk-hero .ng-btn { background: #f8eedc; border-color: #f8eedc; color: #1c0806; }
 .mk-hero .ng-btn:hover { background: #fff; }
-.mk-say { margin: 0; max-width: 17em; font: 600 clamp(29px, 7.9vw, 54px)/1.2 var(--ng-font-display); text-wrap: balance; }
-.mk-small { margin: 0 auto 34px; max-width: 30em; font-size: 18px; font-weight: 500; line-height: 1.6; }
-.mk-birth { align-content: start; padding-top: 20vh; padding-top: 20svh; }
 
-.mk-blanket { display: block; min-height: 150vh; min-height: 150svh; margin-top: 30vh; margin-top: 30svh; padding: 0; overflow: visible; }
-.mk-shade { position: absolute; inset: -70px 0 auto; height: 150px; background: linear-gradient(transparent, #1a0501a6); }
-.mk-silk { position: absolute; inset: 0; overflow: clip; background: #f1e6d2; clip-path: url(#mk-hem); }
-.mk-silk .mk-film { position: sticky; inset: auto; top: 0; height: 100vh; height: 100lvh; opacity: 1; }
-.mk-silk::after { content: ""; position: absolute; inset: auto 0 0; height: 60vh; background: linear-gradient(transparent, #f1e6d2 92%); }
-.mk-blanket::before { content: ""; display: block; height: 36vh; height: 36svh; }
-.mk-scene.mk-blanket .mk-say { position: sticky; top: 44vh; top: 44svh; width: fit-content; max-width: 100%; margin: 0 auto; padding: 0 24px; color: #1d0704; text-shadow: 0 0 14px #fbf3e4, 0 0 5px #fbf3e4; }
-
+/* The words live in one place on the screen: the scroll brings each in, word by word, and takes it away. */
+.mk-lines { position: fixed; inset: 0; height: 100vh; height: 100svh; z-index: 1; pointer-events: none; }
+.mk-line { position: absolute; inset: auto 0 0; padding: 0 24px max(9vh, 64px); padding-bottom: max(9svh, 64px); text-align: center; visibility: hidden; }
+.mk-line.is-on { visibility: visible; }
+.mk-line::before { content: ""; position: absolute; z-index: -1; inset: -150px 0 -120px; background: linear-gradient(transparent, #12020359 22%, #120203b8 44%, #120203d9 70%, #120203d9); opacity: var(--o, 0); }
+.mk-line p { margin: 0 auto; }
+.mk-say { max-width: 17em; font: 600 clamp(29px, 7.9vw, 54px)/1.2 var(--ng-font-display); text-wrap: balance; }
+.mk-line .mk-small { max-width: 30em; margin: 0 auto 22px; font-size: 18px; font-weight: 500; line-height: 1.6; }
 .mk-w { display: inline-block; }
-.mk.is-live .mk-w { opacity: 0; transform: translateY(22px) rotate(2deg); transition: opacity 1s, transform 1.3s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i) * 70ms); }
-.mk.is-live .is-seen .mk-w { opacity: 1; transform: none; }
+.mk-line--day { inset: 40vh 0 auto; inset-block-start: 40svh; padding-bottom: 0; }
+.mk-line--day::before { display: none; }
+.mk-line--day .mk-say { color: #1d0704; text-shadow: 0 0 14px #fbf3e4, 0 0 5px #fbf3e4; }
 
 /* Under the header, clear of the buy button, the buy bar, the welcome card and back-to-top, which all live at the bottom. */
 .mk-music { position: fixed; z-index: 39; right: 16px; top: 84px; transition: top .35s ease; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1px solid #f8eedc66; border-radius: 50%; background: #1d0606e0; color: #f8eedc; cursor: pointer; }
 body:has(.ng-header-wrap.is-hidden) .mk-music { top: calc(16px + env(safe-area-inset-top)); }
 
-/* On a laptop the words stand on the left and the films keep their subject on the right. */
-.mk--wide .mk-scene:not(.mk-blanket) { justify-items: start; text-align: left; padding-inline: var(--ng-edge); }
-.mk--wide .mk-hero { align-content: center; padding-block: 24px 72px; }
+/* On a laptop the words stand on the left and the journey keeps its subject on the right. */
+.mk--wide .mk-hero { justify-items: start; text-align: left; align-content: center; padding: 24px var(--ng-edge) 72px; }
 .mk--wide .mk-name { position: static; display: block; margin-bottom: 8px; }
 .mk--wide :is(h1, .mk-mirror) { font-size: clamp(64px, 8.1vw, 148px); }
 .mk--wide .mk-hero::after { inset: -100px auto -240px 0; width: 62%; height: auto; background: linear-gradient(90deg, #120203a6, #12020380 45%, transparent); -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
-.mk--wide .mk-words { width: min(46vw, 640px); }
+.mk--wide .mk-line:not(.mk-line--day) { inset: 50% auto auto 0; translate: 0 -50%; width: min(52vw, 720px); padding: 0 0 0 var(--ng-edge); text-align: left; }
+.mk--wide .mk-line:not(.mk-line--day) p { margin-inline: 0; }
+.mk--still.mk--wide .mk-line:not(.mk-line--day) { width: auto; padding: 90px var(--ng-edge); }
+.mk--wide .mk-line:not(.mk-line--day)::before { inset: -45vh -10vw -45vh -20vw; background: radial-gradient(closest-side, #120203c2, #12020399 40%, #12020347 70%, transparent); }
 .mk--wide .mk-say { font-size: clamp(38px, 3.7vw, 60px); }
-.mk--wide .mk-small { margin-inline: 0; }
-.mk--wide .mk-birth { align-content: center; padding-top: 90px; }
-.mk--wide .mk-words .mk-veil { inset: -160px -140px; background: radial-gradient(closest-side, #120203b3, #12020394 40%, #12020347 70%, transparent); }
 
 /* The header lies on the film until the page moves. */
 body:has(.mk) .ng-header-wrap:not(.is-scrolled) .ng-header { background: linear-gradient(#120203cc, #12020380 60%, transparent) padding-box; border-color: transparent; backdrop-filter: none; }
 
-@media (prefers-reduced-motion: reduce) { .mk h1 span { animation: none; } .mk-film video { transition: none; } }
+/* Reduced motion or data saver: one picture behind the words, which simply stand there. */
+.mk--still .mk-story { height: auto; }
+.mk--still .mk-hero { position: relative; }
+.mk--still .mk-lines { position: static; height: auto; }
+.mk--still .mk-line, .mk--still.mk--wide .mk-line:not(.mk-line--day) { position: relative; inset: auto; translate: none; visibility: visible; padding-block: 90px; --o: 1; }
+.mk--still .mk-line--day { background: #f1e6d2; padding-block: 110px; }
+@media (prefers-reduced-motion: reduce) { .mk h1 span { animation: none !important; } }
 
 /* The rest of the page, in the light the scene ends on. The shop's text colours are fixed for a dark page, so the ones
    this page uses are answered here. Contrast on the cream, measured: bone 14.4, sand 11.3, dust 8.2, ash 6.5, ember 6.2. */
