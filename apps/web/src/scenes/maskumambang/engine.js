@@ -67,7 +67,7 @@ export const startStage = (root, { wide, still }) => {
     root.classList.add('mk--still');
     const picture = new Image();
     picture.onload = () => { if (!alive) return; size(); cover(picture, 1); film.style.opacity = '1'; };
-    picture.src = frameUrl(150, wide);
+    picture.src = frameUrl(0, wide);
     return () => { alive = false; picture.onload = null; root.classList.remove('mk--still'); };
   }
 
