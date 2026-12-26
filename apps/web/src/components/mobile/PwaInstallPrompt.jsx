@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { Download, Share, X } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { isAndroidDevice, isIosDevice, isStandaloneDisplayMode } from '@/utils/pwa.js';
+import { WELCOME_SHOWN_EVENT, welcomeShownThisVisit } from '@/utils/welcomeCard.js';
 import { INSTALL_PROMPT_SCROLL_PX, recordVisit, shouldSurfaceInstallPrompt } from '@/utils/mobileFirstScreen.js';
 
 const DISMISS_KEY = 'solivagant-pwa-install-dismissed-v2';
@@ -45,6 +46,13 @@ const PwaInstallPrompt = () => {
     typeof window === 'undefined' ? 0 : recordVisit(window.localStorage, window.sessionStorage)
   ));
   const [scrolledPx, setScrolledPx] = useState(0);
+  // Stands aside for the whole visit once the welcome card has shown (welcomeCard.js): two cards stacked.
+  const [welcomeVisit, setWelcomeVisit] = useState(() => typeof window !== 'undefined' && welcomeShownThisVisit());
+  useEffect(() => {
+    const onWelcome = () => setWelcomeVisit(true);
+    window.addEventListener(WELCOME_SHOWN_EVENT, onWelcome);
+    return () => window.removeEventListener(WELCOME_SHOWN_EVENT, onWelcome);
+  }, []);
 
   // Track how far this visit has scrolled; the gate reads it. Passive, and it stops listening once the
   // threshold is crossed — there is nothing more to learn after that.
@@ -133,7 +141,7 @@ const PwaInstallPrompt = () => {
     dismiss();
   };
 
-  if (!visible || platform === 'other') {
+  if (!visible || welcomeVisit || platform === 'other') {
     return null;
   }
 

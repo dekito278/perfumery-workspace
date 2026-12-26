@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { instagramUrl } from '@/data/brandProfile.js';
-import { isWelcomePage } from '@/utils/welcomeCard.js';
+import { isWelcomePage, WELCOME_SHOWN_EVENT, WELCOME_THIS_VISIT_KEY } from '@/utils/welcomeCard.js';
 
 // Remembered for good once it has been shown, so it greets a visitor once and not every visit.
 const WELCOME_SEEN_KEY = 'solivagant.welcomeSeen.v1';
@@ -30,6 +30,8 @@ const WelcomeCard = () => {
     const show = () => {
       write(window.localStorage, WELCOME_SEEN_KEY, '1');
       write(window.sessionStorage, WELCOME_OPEN_KEY, '1');
+      write(window.sessionStorage, WELCOME_THIS_VISIT_KEY, '1');
+      window.dispatchEvent(new Event(WELCOME_SHOWN_EVENT));
       setOpen(true);
     };
     const onScroll = () => { if (window.scrollY > 400) show(); };
