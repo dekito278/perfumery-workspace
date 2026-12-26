@@ -87,7 +87,19 @@ export const panturaLines = (description) => {
   return { road: road[0], salt: road[1], verge: verge[0], plain: verge[1], drydown: home[0], home: home[1], blend: paragraphs[3].replace(/\s+/g, ' ') };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines };
+// Wongka! (26 Dec 2026): the strange place calm comes from; the breathing waterfall; that moment, the playful zen, the magic.
+// The name itself ends in "!", so a lone first word is joined back to the sentence it opens.
+export const wongkaLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second] = paragraphs.slice(0, 2).map(sentences);
+  const third = sentences(paragraphs[2]);
+  if (third.length > 1 && !/\s/.test(third[0])) third.splice(0, 2, `${third[0]} ${third[1]}`);
+  if (first.length !== 1 || second.length !== 1 || third.length !== 3) return null;
+  return { strange: first[0], waterfall: second[0], moment: third[0], zen: third[1], magic: third[2] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
