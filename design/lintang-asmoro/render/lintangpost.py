@@ -26,8 +26,9 @@ def load(i):
     return np.asarray(Image.open(p).convert('RGB').resize(SIZE,Image.LANCZOS)).astype(float)/255
 
 def grade(x,i):
-    glow=gaussian_filter(np.clip(x-.6,0,None),(H/70,H/70,0))*1.2
+    glow=gaussian_filter(np.clip(x-.82,0,None),(H/70,H/70,0))*.7
     x=x+glow
+    x=np.where(x>.72,.72+(x-.72)*.55,x)                                                  # a soft shoulder: washing close to the lens stays cloth, not a white hole
     v=((X-CX)/(1.0 if WIDE else 1.25))**2+((Y-.45)/1.05)**2; x=x*(1-.45*np.clip(v*1.6,0,1)[...,None])
     if WIDE: x=x*(1-.25*sst(.45,0,X)[...,None])
     return np.clip(x,0,1)
