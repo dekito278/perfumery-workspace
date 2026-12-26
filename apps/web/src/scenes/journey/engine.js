@@ -1,12 +1,8 @@
-// What moves on the Ayang-ayang page (Dekito, 26 Dec 2026: "gas"). One journey that the scroll plays: the name in the
-// mist of a window; white petals in mint moonlight and one white flower the camera goes towards, which keeps drifting
-// away; the light warms to amber and the petals turn to gold dust; the bottle from his own photos at the end, on cream.
-// The pictures are rendered in design/ayang-ayang/render. Plain DOM work outside React, so scrolling never re-renders.
+// What moves on a journey page (Ayang-ayang, Lintang Asmoro; Dekito, 26 Dec 2026). One rendered journey that the scroll
+// plays, from night to the cream the product page stands on, with the bottle from his own photos at the end. Each perfume
+// gives its pictures, its pace and its colours in scenes/<slug>/scene.js. Plain DOM work outside React, so scrolling
+// never re-renders.
 
-const ROOT = '/brand/scenes/ayang-ayang';
-const FRAMES = 226;
-// Which picture stands at which depth of the page, in screens. A monotone curve runs through them, so the speed never jumps.
-const KEY = [[0, 0], [0.3, 6], [0.9, 26], [1.6, 50], [2.4, 80], [3.1, 98], [3.8, 120], [4.5, 145], [5.2, 170], [5.8, 196], [6.3, 212], [6.9, FRAMES - 1]];
 const KEEP = 9; // unpacked pictures on either side of the reader: a picture of the film is a few MB in memory
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -14,21 +10,20 @@ const smooth = (a, b, x) => { const k = clamp01((x - a) / (b - a)); return k * k
 const noise = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); };
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 
-export const frameUrl = (i, wide) => `${ROOT}/${wide ? 'jw' : 'j'}/${String(i).padStart(3, '0')}.webp`;
-export const musicUrl = `${ROOT}/ayang.mp3`;
+export const frameUrl = (root, i, wide) => `${root}/${wide ? 'jw' : 'j'}/${String(i).padStart(3, '0')}.webp`;
 
-const slopes = (() => {
+const slopesOf = (KEY) => {
   const n = KEY.length; const d = []; const m = [];
   for (let i = 0; i < n - 1; i += 1) d[i] = (KEY[i + 1][1] - KEY[i][1]) / (KEY[i + 1][0] - KEY[i][0]);
   m[0] = d[0]; m[n - 1] = 0;
   for (let i = 1; i < n - 1; i += 1) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 / (1 / d[i - 1] + 1 / d[i]);
   return m;
-})();
-/** The picture that belongs at `s` screens down the page. */
-export const pictureAt = (s) => {
+};
+/** The picture that belongs at `s` screens down the page: a monotone curve through KEY, so the speed never jumps. */
+export const pictureAt = (KEY, s, slopes = slopesOf(KEY)) => {
   const last = KEY.length - 1;
   if (s <= 0) return 0;
-  if (s >= KEY[last][0]) return FRAMES - 1;
+  if (s >= KEY[last][0]) return KEY[last][1];
   let i = 0;
   while (s > KEY[i + 1][0]) i += 1;
   const h = KEY[i + 1][0] - KEY[i][0]; const t = (s - KEY[i][0]) / h; const a = t * t; const b = a * t;
@@ -36,12 +31,15 @@ export const pictureAt = (s) => {
 };
 
 /** Starts the scene inside `root` and returns the function that stops it. `still`: one picture, nothing moves. */
-export const startStage = (root, { wide, still }) => {
+export const startStage = (root, { scene, wide, still }) => {
+  const { root: ROOT, frames: FRAMES, key: KEY, stillFrame, specks: tint, warm: [warmFrom, warmTo], nightEnds } = scene;
+  const slopes = slopesOf(KEY);
+  const url = (i) => frameUrl(ROOT, i, wide);
   const $ = (s) => root.querySelector(s);
-  const stage = $('.ay-stage'); const near = $('.ay-near'); const story = $('.ay-story'); const hero = $('.ay-hero');
-  const words = $('.ay-lines'); const film = $('.ay-film'); const dustCanvas = $('.ay-dust');
-  const lines = [...root.querySelectorAll('.ay-line')].map((el) => ({
-    el, from: Number(el.dataset.from), to: Number(el.dataset.to), parts: [...el.querySelectorAll('.ay-small, .ay-w')], day: el.classList.contains('ay-line--day'), on: false,
+  const stage = $('.jr-stage'); const near = $('.jr-near'); const story = $('.jr-story'); const hero = $('.jr-hero');
+  const words = $('.jr-lines'); const film = $('.jr-film'); const dustCanvas = $('.jr-dust');
+  const lines = [...root.querySelectorAll('.jr-line')].map((el) => ({
+    el, from: Number(el.dataset.from), to: Number(el.dataset.to), parts: [...el.querySelectorAll('.jr-small, .jr-w')], day: el.classList.contains('jr-line--day'), on: false,
   }));
   const abort = new AbortController();
   let alive = true; let frame = 0;
@@ -62,15 +60,15 @@ export const startStage = (root, { wide, still }) => {
   };
 
   // The name comes out of the mist on the glass once, on arrival.
-  root.classList.add('ay--mist');
-  const clear = setTimeout(() => { root.classList.remove('ay--mist'); root.classList.add('ay--clear'); }, 120);
+  root.classList.add('jr--mist');
+  const clear = setTimeout(() => { root.classList.remove('jr--mist'); root.classList.add('jr--clear'); }, 120);
 
   if (still) {
-    root.classList.add('ay--still');
+    root.classList.add('jr--still');
     const picture = new Image();
     picture.onload = () => { if (!alive) return; size(); cover(picture, 1); film.style.opacity = '1'; };
-    picture.src = frameUrl(40, wide);
-    return () => { alive = false; clearTimeout(clear); picture.onload = null; root.classList.remove('ay--still', 'ay--mist', 'ay--clear'); };
+    picture.src = url(stillFrame);
+    return () => { alive = false; clearTimeout(clear); picture.onload = null; root.classList.remove('jr--still', 'jr--mist', 'jr--clear'); };
   }
 
   // Kept as small files; only the pictures around the reader are unpacked. Every 8th first, so one is always near.
@@ -84,7 +82,7 @@ export const startStage = (root, { wide, still }) => {
       for (let q = 0; q < Math.min(queue.length, 40); q += 1) { const cost = q * 2 + Math.abs(queue[q] - cur - 12) * 0.5; if (cost < best) { best = cost; pick = q; } }
       const i = queue.splice(pick, 1)[0];
       loading += 1;
-      fetch(frameUrl(i, wide), { signal: abort.signal })
+      fetch(url(i), { signal: abort.signal })
         .then((answer) => (answer.ok ? answer.blob() : Promise.reject(new Error(String(answer.status)))))
         .then((blob) => { files[i] = blob; })
         .catch(() => { if (alive) setTimeout(() => { queue.push(i); pull(); }, 1500); })
@@ -117,15 +115,15 @@ export const startStage = (root, { wide, still }) => {
     return true;
   };
 
-  // Specks of light that never stop: moonlit white at first, gold once the amber comes.
+  // Specks of light that never stop, in the night's colour at first and the warm one later.
   const dg = dustCanvas.getContext('2d');
   const specks = Array.from({ length: wide ? 60 : 44 }, (_, i) => ({ x: noise(i), y: noise(i + 60), z: 0.35 + noise(i + 90) * 1.3, p: noise(i + 30) * 6.28, r: i % 6 ? 0.6 + noise(i + 7) * 1.1 : 2.2 + noise(i + 7) * 3 }));
   const dust = (T, s, o) => {
     const w = dustCanvas.width; const h = dustCanvas.height; const u = h / 500;
     dg.clearRect(0, 0, w, h);
     if (o <= 0) return;
-    const warm = smooth(3.4, 4.6, s);
-    const small = `rgb(${mix([222, 246, 238], [255, 214, 150], warm)})`; const big = `rgb(${mix([170, 225, 210], [255, 170, 90], warm)})`;
+    const warm = smooth(warmFrom, warmTo, s);
+    const small = `rgb(${mix(tint.small[0], tint.small[1], warm)})`; const big = `rgb(${mix(tint.big[0], tint.big[1], warm)})`;
     for (const q of specks) {
       // they drift down like petals, and down faster as the page goes down
       const y = ((((q.y + s * q.z * 0.35 + T * 0.012 * q.z) % 1) + 1) % 1) * 1.1 - 0.05;
@@ -153,13 +151,13 @@ export const startStage = (root, { wide, still }) => {
     if (!visible) return;
     // At rest the picture breathes a few frames back and forth, so the petals never freeze; even before the first scroll.
     const breath = (0.6 + smooth(0.2, 0.8, s)) * (1.4 * Math.sin(T * 0.7) + 0.7 * Math.sin(T * 0.43 + 1)) + (s < 0.2 ? 2 : 0);
-    cur = Math.min(FRAMES - 1, Math.max(0, pictureAt(s) + breath));
+    cur = Math.min(FRAMES - 1, Math.max(0, pictureAt(KEY, s, slopes) + breath));
     unpack();
     film.style.opacity = paint(cur) ? '1' : '0';
-    const night = 1 - smooth(5.5, 6.0, s);
+    const night = 1 - smooth(nightEnds[0], nightEnds[1], s);
     dust(T, s, night);
     near.style.opacity = night.toFixed(2);
-    stage.style.setProperty('--warm', smooth(3.4, 4.6, s).toFixed(3));
+    stage.style.setProperty('--warm', smooth(warmFrom, warmTo, s).toFixed(3));
     for (const q of dots) {
       const y = ((((q.y + s * q.s * 0.3 + T * 0.01) % 1) + 1) % 1) * (window.innerHeight + 2 * q.w) - q.w;
       q.el.style.transform = `translate3d(${(18 * Math.sin(T * 0.3 + q.p)).toFixed(1)}px,${y.toFixed(1)}px,0)`;
@@ -205,6 +203,6 @@ export const startStage = (root, { wide, still }) => {
     dots.forEach((q) => q.el.remove());
     unpacked.forEach((picture) => picture.close?.());
     unpacked.clear();
-    root.classList.remove('ay--mist', 'ay--clear');
+    root.classList.remove('jr--mist', 'jr--clear');
   };
 };
