@@ -120,7 +120,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   For a new one: look at Fragrantica pages of comparable perfumes, mark what is a guess, and wait for his "gas". Pantura has two versions: Gallery by Flo
   sells the first (their page keeps the old notes), this site sells the second, brighter one, and its story says so. Patchouli so sexy is openly his reconstruction of
   Chanel's Coromandel: say "rekonstruksi", never "replika", and name Chanel only in the story.
-- "New look" bottles announced for Ayang-ayang, Bloody Luwak, Jata Bhumi — photos not received yet. Main image is
+- "New look" bottles: Ayang-ayang's photos arrived 26 Dec 2026 (`4-baru-…`, `5-…`, `6-…`); Bloody Luwak and Jata Bhumi — not received yet. Main image is
   still a storage upload (not a `/brand/products/` bottle photo) for Chypre Oud, HUG N°1, J'adore la Vetiver,
   La tulipe, Maskumambang, Sudra, Wayback, Wongka; the Studio tick "Foto utama = foto botol" makes an upload count.
 - Card payments abroad: DOKU has no card channel active (Settings → Service, 30 Nov 2026). Dekito applies via
