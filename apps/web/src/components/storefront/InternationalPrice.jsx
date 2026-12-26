@@ -48,7 +48,9 @@ import { SHIPPING_RATE_BOTTLE_SIZE_ML } from '@/data/internationalShippingRates.
 // added in the cart". A buyer abroad judges the landed price, and the one they met late was the one that
 // sent them away. Any case the rule cannot price (no country yet, a size it was not written for, a set)
 // keeps the old sentence, which is then still true.
-const InternationalPrice = ({ price, className = '', canOrder = true, size = '', stock = null }) => {
+// shippingNote: off for a discovery set, which rides with a bottle at no extra shipping and has no country picker
+// to "choose below" (buyer audit, 26 Dec 2026).
+const InternationalPrice = ({ price, className = '', canOrder = true, size = '', stock = null, shippingNote = true }) => {
   const { t, region } = useTranslate();
   const { country } = useShippingDestination();
   const policy = useExportShippingPolicy();
@@ -98,7 +100,7 @@ const InternationalPrice = ({ price, className = '', canOrder = true, size = '',
                 : t('intl.deliveredFree', { country: countryNameFor(country, region), total: usd })}
               {twoUsd !== null ? ` ${twoUsd > 0 ? t('intl.twoBottles', { to: twoUsd }) : t('intl.twoBottlesFree')}` : ''}
             </span>
-          ) : <span>{t('intl.priceNote')}</span>}
+          ) : shippingNote ? <span>{t('intl.priceNote')}</span> : null}
         </p>
       ) : null}
     </div>

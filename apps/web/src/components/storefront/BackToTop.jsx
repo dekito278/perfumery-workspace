@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowUp } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useTranslate } from '@/hooks/useTranslate.js';
@@ -36,7 +37,10 @@ const BackToTop = () => {
 
   if (onFormPage) return null;
 
-  return (
+  // Into <body>, like the welcome card: it is mounted in the shop header, which slides away with a transform
+  // when the visitor scrolls down, and took this fixed button with it — 53-144 px above the screen at exactly
+  // the moment it was meant to appear (buyer audit, 26 Dec 2026).
+  return createPortal(
     <button
       type="button"
       className={`back-to-top${shown ? ' is-visible' : ''}`}
@@ -45,7 +49,8 @@ const BackToTop = () => {
       tabIndex={shown ? 0 : -1}
     >
       <ArrowUp className="h-4 w-4" />
-    </button>
+    </button>,
+    document.body,
   );
 };
 

@@ -630,7 +630,7 @@ input[type="search"].ng-field::-webkit-search-cancel-button {
 }
 
 .solivagant-editorial-home .back-to-top,
-.ng-header-wrap .back-to-top {
+body:has(.ng-header-wrap) > .back-to-top {
   border-radius: 0;
   border-color: var(--ng-line-strong);
   background: rgba(14, 12, 10, 0.9);

@@ -50,6 +50,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261225210000_pantura_notes_second_version.sql` | Pantura: full notes from the second version, and one line saying the first version is at Gallery by Flo | once — **run** 25 Dec 2026 (by Claude) |
 | `20261225220000_four_perfumes_notes_and_story.sql` | Maskumambang, Aquilaria tuberosa, Animal Farm and Patchouli so sexy: full notes and updated stories | once — **run** 25 Dec 2026 (by Claude) |
 | `20261226090000_contact_email.sql` | The shop's email on the Help, Terms and Privacy pages | once — **run** 26 Dec 2026 (by Claude) |
-| `20261226100000_ayang_ayang_new_look_bottle_photos.sql` | Ayang-ayang: three photos of the new-look bottle replace the old ones | after the photos deploy — not run yet |
+| `20261226100000_ayang_ayang_new_look_bottle_photos.sql` | Ayang-ayang: three photos of the new-look bottle replace the old ones | after the photos deploy — **run** 26 Dec 2026 (by Claude) |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.
