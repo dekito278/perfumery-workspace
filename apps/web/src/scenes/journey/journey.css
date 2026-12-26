@@ -3,6 +3,7 @@
 .jr--ayang-ayang { --jr-night: 2 8 7; --jr-shade: 7 9 8; --jr-glow: 191 243 226; --jr-ink: 238 248 243; }
 .jr--lintang-asmoro { --jr-night: 5 7 20; --jr-shade: 8 9 20; --jr-glow: 214 222 255; --jr-ink: 244 245 252; }
 .jr--sudra { --jr-night: 6 10 12; --jr-shade: 8 10 9; --jr-glow: 236 228 200; --jr-ink: 248 246 238; }
+.jr--pantura { --jr-night: 30 22 16; --jr-shade: 22 14 8; --jr-glow: 255 226 180; --jr-ink: 255 252 246; }
 .jr--jata-bhumi { --jr-night: 3 18 24; --jr-shade: 4 14 18; --jr-glow: 214 240 246; --jr-ink: 250 252 252; }
 .jr { position: relative; color: rgb(var(--jr-ink)); font-family: var(--ng-font-body); }
 .jr-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: rgb(var(--jr-night)); contain: strict; }

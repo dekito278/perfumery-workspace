@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, jataLines, lintangLines, maskumambangLines, sceneLinesFor, sudraLines } from './sceneLines.js';
+import { ayangLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -67,7 +67,18 @@ for (const text of [JB_ID, JB_EN]) {
 assert.equal(jataLines(SU_ID), null, 'another perfume\'s shape is not read as Jata Bhumi\'s');
 
 // Journey pages: the words each beat names exist in that perfume's lines, so no beat is ever empty.
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)]];
+// Pantura (26 Dec 2026): the road and the fish by it; the verge; the dry-down and home; the note on the second blend.
+const PA_ID = 'Pantura adalah aroma perjalanan panjang menuju pulang. Dibuka citrus yang tipis dan angin asin dari laut jauh, lalu perlahan membawa debu jalan, aspal panas, dan asin yang datang dari ikan yang dijemur di pinggir jalan.\n\nDi tengahnya floral lembut muncul seperti bunga-bunga di bahu jalan. Sederhana, hidup, dan penuh kenangan.\n\nSemuanya kemudian mengering jadi musk hangat, powder lembut, dan woody amber yang teduh. Sebuah aroma tentang jalan, jarak, dan rasa "akhirnya pulang" yang tinggal lama di kulit.\n\nIni racikan kedua Pantura, lebih terang dari yang pertama. Racikan pertamanya ada di Gallery by Flo.';
+const PA_EN = 'Pantura is the smell of a long road home. It opens with thin citrus and salt air off a distant sea, then slowly brings in road dust, hot asphalt, and the salt that comes off fish drying at the roadside.\n\nIn the middle, soft florals appear like the flowers on the verge. Plain, alive, and full of memory.\n\nEverything then dries down into warm musk, soft powder, and a sheltering woody amber. A scent about roads, distance, and the feeling of finally being home, which stays on skin a long time.\n\nThis is the second blend of Pantura, brighter than the first. The first is at Gallery by Flo.';
+for (const text of [PA_ID, PA_EN]) {
+  const lines = panturaLines(text);
+  assert.ok(lines, 'Pantura\'s description as it stands on 26 Dec 2026 fills its scene');
+  assert.equal(Object.values(lines).join(' '), text.replace(/\s+/g, ' '), 'every word of the description is on the page, in order, and nothing else');
+}
+assert.equal(panturaLines(SU_ID), null, 'another perfume\'s shape is not read as Pantura\'s');
+assert.equal(panturaLines(LA_ID), null, 'another perfume\'s shape is not read as Pantura\'s');
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -77,10 +88,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
