@@ -2,7 +2,7 @@ import { useOverseasPrice } from '@/hooks/useOverseasPrice.js';
 import { quotedInternationalPrice } from '@/utils/overseasEnquiry.js';
 import { cardLabels } from '@/utils/productBadge.js';
 import CardPrice from '@/components/storefront/CardPrice.jsx';
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { isDiscoverySet, setContents, setSizeLabel } from '@/utils/discoverySet.js';
 import AbroadAskLink from '@/components/storefront/AbroadAskLink.jsx';
 import { Helmet } from 'react-helmet';
@@ -53,6 +53,12 @@ import { nearestSlug } from '@/utils/nearestSlug.js';
 import { useShippingDestination } from '@/hooks/useShippingDestination.js';
 import AskAtelierButton from '@/components/storefront/AskAtelierButton.jsx';
 import NotFoundPage from '@/pages/NotFoundPage.jsx';
+import { sceneLinesFor } from '@/scenes/sceneLines.js';
+
+// The perfumes with a page of their own design, each loaded only on its own page.
+const DESIGNED_OPENINGS = {
+  maskumambang: lazy(() => import('@/scenes/maskumambang/MaskumambangScene.jsx')),
+};
 
 
 
@@ -72,6 +78,9 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
   // Declared AFTER `product` — putting it above threw "Cannot access before initialization" and killed
   // the whole page while the build stayed green.
   const copy = productCopyFor(product, region);
+  const sceneLines = sceneLinesFor(product?.slug, copy.description);
+  const Opening = sceneLines ? DESIGNED_OPENINGS[product.slug] : null;
+  const hasOpening = Boolean(Opening);
   const productsLoading = Boolean(studioProducts.loading);
   const { story: supabaseStory, loading: storyLoading } = useProductStory(slug);
   const { addItem, items: cartItems } = useCart();
@@ -110,11 +119,13 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
     if (!target) return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => setShowStickyBar(!entry.isIntersecting),
-      { rootMargin: '0px 0px -80px 0px' }
+      // On a designed page the button starts far below its opening, which has a buy button of its own: the bar
+      // waits until the main one has gone by ABOVE, instead of lying over the films.
+      { rootMargin: hasOpening ? '0px 0px 200000px 0px' : '0px 0px -80px 0px' }
     );
     observer.observe(target);
     return () => observer.disconnect();
-  }, [addBtn]);
+  }, [addBtn, hasOpening]);
 
   if (!product) {
     // Don't 404 while the catalog is still loading (cold cache / shared deep link):
@@ -278,6 +289,20 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
     { name: product.name, path: `/catalog/${product.slug}` },
   ], siteOrigin, shopPrefixForRegion(region));
 
+  // Said the same way on the main button and on a designed page's opening.
+  const buyLabel = soldOut ? (
+    <>{t('pdp.soldOut')}</>
+  ) : allInCart ? (
+    <><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {t('pdp.allInCart')}</>
+  ) : lastAddedSlug === product.slug ? (
+    <><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {t('pdp.inCart')}</>
+  ) : (
+    <><ShoppingBag className="h-4 w-4" aria-hidden="true" /> {addCount > 1 && exportPrice
+      ? t('pdp.addManyToCartWithPrice', { count: addCount, price: `US$${usdPriceFor(exportPrice) * addCount}` })
+      : (isInternational && !exportPrice ? t('pdp.addToCart') : t('pdp.addToCartWithPrice', { price: quotedInternationalPrice(exportPrice, selectedPriceLabel).replace(/ /g, '\u00a0') }))}</>
+  );
+  const NameTag = hasOpening ? 'h2' : 'h1';
+
   return (
     <>
       <Helmet>
@@ -307,6 +332,19 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
         <PublicHeader />
         {/* Only the page content is the main landmark; header and footer sit beside it (fresh buyer audit, 15 Nov 2026). */}
         <main id="main-content">
+          {Opening ? (
+            <Suspense fallback={<div className="min-h-[100svh]" aria-hidden="true" />}>
+              <Opening
+                name={named.name}
+                tagline={taglineFor(product, region)}
+                facts={[isInternational ? (exportPrice ? quotedInternationalPrice(exportPrice, selectedPriceLabel) : t('price.onRequest')) : selectedPriceLabel, selectedSize, scarcity].filter(Boolean).join(' · ')}
+                lines={sceneLines}
+              >
+                <button type="button" className="ng-btn ng-btn--lg ng-btn--block" onClick={() => handleAddToCart()} disabled={soldOut}>{buyLabel}</button>
+              </Opening>
+            </Suspense>
+          ) : null}
+          <div className={hasOpening ? 'mk-day' : undefined}>
 
           <section className="ng-section !pt-10">
             <div className="ng-container flex flex-col gap-10">
@@ -333,7 +371,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
                 <div className="ng-pdp__info flex min-w-0 flex-col gap-7">
                   <p className="ng-mono m-0 text-ng-ember">{cardLabels(product).join(' · ')}</p>
                   <div>
-                    <h1 className="ng-display text-[clamp(38px,12vw,56px)] font-normal [overflow-wrap:anywhere] md:text-[clamp(56px,6.5vw,88px)]">{named.name}</h1>
+                    <NameTag className="ng-display text-[clamp(38px,12vw,56px)] font-normal [overflow-wrap:anywhere] md:text-[clamp(56px,6.5vw,88px)]">{named.name}</NameTag>
                     {named.script ? <p className="m-0 mt-2.5 font-ng-java text-[28px] text-ng-ash">{named.script}</p> : null}
                     {taglineFor(product, region) ? <p className="m-0 mt-3 text-[17px] leading-snug text-ng-sand">{taglineFor(product, region)}</p> : null}
                   </div>
@@ -359,9 +397,12 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
 
                   {/* The written description carries blank lines the author typed; a bare {story} collapsed
                       them into one run-on block, the same way bespoke briefs used to render. */}
-                  <div className="ng-prose text-base leading-[1.7] text-ng-sand">
-                    <BriefText text={copy.description} />
-                  </div>
+                  {/* A designed opening has just told these same words, one line at a time. */}
+                  {hasOpening ? null : (
+                    <div className="ng-prose text-base leading-[1.7] text-ng-sand">
+                      <BriefText text={copy.description} />
+                    </div>
+                  )}
 
                   {variants.length > 1 ? (
                     <div className="flex flex-col gap-2">
@@ -395,17 +436,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
                     {/* A discovery set is not a bottle and earns no vial (18 Nov 2026). */}
                     {soldOut || isDiscoverySet(product) ? null : <FreeVialNote products={studioProducts} />}
                     <button ref={setAddBtn} type="button" className="ng-btn ng-btn--lg ng-btn--block" onClick={() => handleAddToCart()} disabled={soldOut}>
-                      {soldOut ? (
-                        <>{t('pdp.soldOut')}</>
-                      ) : allInCart ? (
-                        <><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {t('pdp.allInCart')}</>
-                      ) : lastAddedSlug === product.slug ? (
-                        <><CheckCircle2 className="h-4 w-4" aria-hidden="true" /> {t('pdp.inCart')}</>
-                      ) : (
-                        <><ShoppingBag className="h-4 w-4" aria-hidden="true" /> {addCount > 1 && exportPrice
-                          ? t('pdp.addManyToCartWithPrice', { count: addCount, price: `US$${usdPriceFor(exportPrice) * addCount}` })
-                          : (isInternational && !exportPrice ? t('pdp.addToCart') : t('pdp.addToCartWithPrice', { price: quotedInternationalPrice(exportPrice, selectedPriceLabel).replace(/ /g, '\u00a0') }))}</>
-                      )}
+                      {buyLabel}
                     </button>
                     {soldOut ? (
                       <AskAtelierButton labelKey={isSet ? 'pdp.restockAskSet' : 'pdp.restockAsk'} draftKey="pdp.restockDraft" draftVars={{ name: `${plainName(product.name)} (${selectedSize})` }} className="w-full" />
@@ -558,6 +589,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
             </section>
           ) : null}
 
+          </div>
         </main>
         <StorefrontFooter />
       </div>

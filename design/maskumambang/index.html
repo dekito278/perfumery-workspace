@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Contoh halaman Maskumambang</title>
+<meta name="claude:search" content="Preview of a scrolling perfume story page. Short looping films of a golden drop in dark red water, floating jasmine, incense smoke and cream silk play behind a short story and the perfume notes as the reader scrolls. A button turns on a slow gamelan piece. Also called a product landing page or scrollytelling page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--milk:#f8eedc;--night:#160405;--ink:#2b100b;--cream:#f1e6d2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--milk);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+#stage{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;overflow:hidden;background:#1c0303;contain:strict}
+.film{position:absolute;inset:0;opacity:0;will-change:transform,opacity;transform-origin:50% 50%}
+.film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film video{opacity:0;transition:opacity .6s}.film video.go{opacity:1}
+#near{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#near i{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffb27a66,#ff8a4a22 55%,transparent 70%);will-change:transform}
+.ring{position:fixed;z-index:3;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:1.5px solid #ffd9a8b3;pointer-events:none}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;pointer-events:none}
+header b{font:500 19px "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;transition:color .5s,opacity .3s}
+header b{text-shadow:0 0 9px #2a0504,0 0 2px #2a0504}header.day b{color:var(--ink);text-shadow:none}header.off b{opacity:0}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;cursor:pointer;background:var(--milk);color:#1c0806}
+button:focus-visible{outline:2px solid #ffb27a;outline-offset:3px}
+#sound{pointer-events:auto;min-height:44px;padding:0 16px;background:#1d0606d9;color:var(--milk);border:1px solid #f8eedc59;border-radius:99px;font-size:14px}
+main{position:relative;z-index:1}#story{position:relative;z-index:1}
+section{min-height:115vh;min-height:115svh;padding:90px 24px;display:grid;align-content:center;justify-items:center;text-align:center;position:relative;overflow:clip}
+#hero{min-height:100vh;min-height:100svh;align-content:end;padding-bottom:18px;gap:0}
+h1{font:400 clamp(48px,13.2vw,124px)/1 "Cormorant Garamond",Georgia,serif;margin:0;white-space:nowrap}
+h1 span{display:inline-block;will-change:transform;animation:bob 7s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.13s)}
+.name{position:absolute;inset:0 0 50%;display:grid;place-content:center}
+.mirror{font:400 clamp(48px,13.2vw,124px)/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap;transform:scaleY(-1);opacity:.2;margin-top:-4px;-webkit-mask:linear-gradient(transparent 25%,#000);mask:linear-gradient(transparent 25%,#000)}
+@keyframes bob{from{transform:translateY(-5px) rotate(-1.4deg)}to{transform:translateY(7px) rotate(1.4deg)}}
+.tag{font:italic 500 clamp(21px,6.1vw,25px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 14px}
+.price{margin:0 0 18px;font-size:17px;font-weight:500}
+.buy{width:min(100%,340px)}
+.say{font:600 clamp(29px,7.9vw,54px)/1.2 "Cormorant Garamond",Georgia,serif;max-width:17em;margin:0;text-wrap:balance;position:relative;z-index:1}
+.small{font-size:18px;font-weight:500;max-width:30em;margin:0 0 34px}
+.say+.say{margin-top:.9em}
+/* A soft dark pool travels with the words, so they never sit straight on the film. */
+#story section:not(#blanket) :is(.say,.small,.tag,.price){color:#fffaf0;text-shadow:0 1px 2px #120203,0 0 12px #120203}
+.veil{position:absolute;z-index:-1;inset:-190px -24px;pointer-events:none;background:linear-gradient(transparent,#1202031f 14%,#12020366 27%,#120203b0 41%,#120203b8 50%,#120203b0 59%,#12020366 73%,#1202031f 86%,transparent)}
+#hero::after{content:'';position:absolute;z-index:-1;inset:auto 0 -190px;height:520px;pointer-events:none;background:linear-gradient(transparent,#12020366 16%,#120203b0 30%,#120203c4 48%,#120203b0 62%,#12020355 80%,transparent)}#hero{z-index:0;overflow:visible}
+#birth .veil{background:linear-gradient(transparent,#1202031f 12%,#12020366 24%,#120203b0 38%,#120203d1 62%,#120203b8 72%,#12020355 86%,transparent)}.words{position:relative;z-index:0}
+#birth{align-content:start;padding-top:20vh;padding-top:20svh}
+#blanket{color:var(--ink);min-height:150vh;min-height:150svh;padding:0;display:block;overflow:visible;margin-top:30vh;margin-top:30svh}
+#silk{position:absolute;inset:0;overflow:clip;background:#f1e6d2;clip-path:url(#hem)}
+#silk .film{position:sticky;inset:auto;top:0;height:100vh;height:100lvh;opacity:1}
+#silk::after{content:'';position:absolute;inset:auto 0 0;height:60vh;background:linear-gradient(transparent,#f1e6d2 92%)}
+#blanket .say{color:#1d0704;text-shadow:0 0 14px #fbf3e4,0 0 5px #fbf3e4;position:sticky;top:44vh;top:44svh;margin:0 auto;padding:0 24px;width:fit-content;max-width:100%}
+#blanket::before{content:'';display:block;height:36vh;height:36svh}#shade{position:absolute;inset:-70px 0 auto;height:150px;background:linear-gradient(transparent,#1a0501a6)}
+.w{display:inline-block}
+.live .w{opacity:0;transform:translateY(22px) rotate(2deg);transition:opacity 1s,transform 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms)}
+.live .seen .w{opacity:1;transform:none}
+.hint{width:1px;height:26px;margin:16px auto 0;background:linear-gradient(var(--milk),transparent);animation:fall 2.6s ease-in-out infinite;transform-origin:top}
+@keyframes fall{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#notes{background:var(--cream);color:var(--ink);padding:64px 24px 76px;position:relative;z-index:1}
+#notes>div{max-width:920px;margin:auto}
+h2{font:500 clamp(34px,8vw,48px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
+dl{margin:0 0 44px}dl div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid #2b100b33}
+dt{font-size:15px;font-weight:500;padding-top:5px}dd{margin:0;font:500 25px/1.32 "Cormorant Garamond",Georgia,serif}
+.end{display:grid;gap:14px;justify-items:start}.end p{margin:0}.end button{background:var(--ink);color:var(--milk)}
+.end strong{font:400 36px/1 "Cormorant Garamond",Georgia,serif}
+#msg{position:fixed;left:16px;right:16px;bottom:18px;z-index:9;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#1d0606;color:var(--milk);padding:12px 18px;border:1px solid #f8eedc4d;opacity:0;transition:opacity .3s;pointer-events:none}
+#msg.on{opacity:1}
+
+@media(min-width:760px){#stage .film{left:50%;right:auto;width:min(100vw,62vh);margin-left:max(-50vw,-31vh);-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}section{padding-inline:8vw}dl div{grid-template-columns:140px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){h1 span,.hint{animation:none}}
+</style></head><body>
+<div id="stage" aria-hidden="true"><div class="film" data-f="drop"></div><div class="film" data-f="flower"></div><div class="film" data-f="calm"></div></div><div id="near" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="hem" clipPathUnits="objectBoundingBox"><path d="M0 .024C.13-.004 .27 .002 .41 .02S.70 .041 .84 .018S.97 .006 1 .012V1H0Z"/></clipPath></svg>
+<header id="bar"><b>SOLIVAGANT</b><button id="sound" type="button" aria-pressed="false">Nyalakan suara</button></header>
+<main><div id="story">
+<section id="hero"><div class="name"><h1 id="title" aria-label="Maskumambang">Maskumambang</h1><div class="mirror" aria-hidden="true">Maskumambang</div></div>
+<p class="tag">Melati sambac, cempaka, olibanum.</p><p class="price">Rp 999.000 · 30 ml · tersisa 3 botol</p>
+<button class="buy" type="button">Tambah ke keranjang</button><div class="hint" aria-hidden="true"></div></section>
+<section id="birth"><div class="words"><div class="veil"></div><p class="small">Dari seri Macapat. Maskumambang adalah tembang yang pertama, tentang sesuatu yang masih mengambang: kehidupan yang baru mulai terbentuk di dalam perut ibu.</p>
+<p class="say">Belum punya nama, belum punya wujud, tapi sudah ada.</p></div></section>
+<section id="mother"><div class="words"><div class="veil"></div><p class="say">Ibu di sini adalah melati sambac yang basah, ditemani cempaka yang sama basahnya.</p></div></section>
+<section id="prayer"><div class="words"><div class="veil"></div><p class="say">Olibanum memberi hangat yang tenang seperti doa,</p></div></section>
+<section id="blanket"><div id="shade"></div><div id="silk"><div class="film" data-f="silk"></div></div><p class="say">lalu musk menutupnya seperti selimut.</p></section>
+</div>
+<div id="notes"><div><h2>Dari semprotan pertama, sampai jejak terakhir.</h2><dl>
+<div><dt>Puncak</dt><dd>Watery Notes, Neroli, Green Notes</dd></div>
+<div><dt>Hati</dt><dd>Jasmine Sambac, Cempaka, Olibanum, Lotus, Magnolia</dd></div>
+<div><dt>Dasar</dt><dd>Deer Musk Accord, White Musk, Ambrette, Sandalwood, Orris Root, Amber</dd></div></dl>
+<div class="end"><p>Extrait de Parfum, 30 ml</p><strong>Rp 999.000</strong><button class="buy" type="button">Tambah ke keranjang</button><p>Ini contoh halaman. Tombol belinya belum aktif.</p><p id="fps"></p></div></div></div>
+</main><div id="msg" role="status"></div>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const story=$('#story');
+$('#title').innerHTML=[...'Maskumambang'].map((c,i)=>`<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+
+// Words surface one after another. Without script, or with reduced motion, they simply stand there.
+document.querySelectorAll('.say').forEach(p=>{p.innerHTML=p.textContent.split(' ').map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(' ')});
+if(!still&&'IntersectionObserver'in self){document.documentElement.classList.add('live');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.35});$$('.say').forEach(p=>io.observe(p))}
+let ctx=null,on=false,poke=()=>{};
+
+// Four short looping films. Each is fetched whole, just before it is needed, and only plays while it can be seen.
+const EXT=document.createElement('video').canPlayType('video/mp4; codecs="avc1.4d401f"')?'mp4':'webm',films={};
+$$('.film').forEach(el=>{const k=el.dataset.f,img=new Image();img.alt='';img.src=k+'.jpg';el.append(img);films[k]={el,k,v:null,want:false}});
+const load=async f=>{if(f.v||still)return;const v=f.v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.onplaying=()=>v.classList.add('go');f.el.append(v);try{const b=await(await fetch(f.k+'.'+EXT)).blob();v.src=URL.createObjectURL(b)}catch(e){v.src=f.k+'.'+EXT}if(f.want)v.play().catch(()=>{})};
+const see=(f,yes)=>{if(yes===f.want)return;f.want=yes;if(f.v&&f.v.src)yes?f.v.play().catch(()=>{}):f.v.pause()};
+const wake=()=>Object.values(films).forEach(f=>f.want&&f.v&&f.v.paused&&f.v.play().catch(()=>{}));addEventListener('touchend',wake,{passive:true});addEventListener('click',wake);
+
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+let h=1,L={};const measure=()=>{h=innerHeight;for(const id of['hero','birth','mother','prayer','blanket']){const e=$('#'+id);L[id]={top:e.offsetTop,h:e.offsetHeight}}};measure();new ResizeObserver(measure).observe(story);
+// Bokeh close to the lens: it passes faster than the page, which is what gives the depth.
+const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5;return x-Math.floor(x)},dots=still?[]:Array.from({length:7},(_,i)=>{const e=document.createElement('i'),w=26+rnd(i)*88;e.style.cssText=`width:${w}px;height:${w}px;left:${rnd(i+20)*100}%;top:0;opacity:${.25+rnd(i+9)*.4}`;$('#near').append(e);return{e,w,y:rnd(i+50),s:1.25+rnd(i+70)*.9,p:rnd(i+31)*6}});
+let ss=scrollY;const put=(f,o,x,y,z)=>{f.el.style.opacity=o.toFixed(3);if(o>0)f.el.style.transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) scale(${z.toFixed(4)})`;see(f,o>.01)};
+const draw=(T,dt)=>{ss+=(scrollY-ss)*(1-Math.exp(-dt*10));if(Math.abs(scrollY-ss)<.3)ss=scrollY;const s=ss,at=(id,o)=>L[id].top+o*h;
+const a=sm(0,at('birth',0),s),b=sm(at('birth',.28),at('mother',-.12),s),c=sm(at('mother',.5),at('prayer',-.02),s),d=sm(at('prayer',.1),at('blanket',0),s);
+const sway=Math.sin(T*.33)*.5,H=$('#stage').clientHeight,free=(.27*h+h-215)/2,y0=Math.max(-19,Math.min(0,(free/H-.546)*100)),z0=Math.max(1.02,1.03+2*(Math.abs(y0)/100-(H-h)/H));
+put(films.drop,1-sm(.72,1,b),sway,mix(y0,25,a)*(1-b)+b*3,mix(z0,1.54,a)*(1+b*b*3.4));
+put(films.flower,sm(.5,1,b)*(1-sm(.45,1,c)),-sway,mix(4,-3,sm(at('mother',-.3),at('prayer',0),s)),mix(1.5,1.07,b)*(1+c*c*.9));
+put(films.calm,sm(.35,.9,c)*(s>at('blanket',.25)?0:1),0,-6*c,mix(1.26,1.13,c)*(1+d*.05));
+if(s>at('birth',-.6))load(films.flower);if(s>at('mother',-.4))load(films.calm);if(s>at('prayer',-.6))load(films.silk);see(films.silk,s>at('blanket',-1.1)&&s<L.blanket.top+L.blanket.h);
+if(!still){films.silk.el.firstChild&&(films.silk.el.style.transform=`scale(${mix(1.22,1.02,sm(at('blanket',-.8),at('blanket',.8),s)).toFixed(4)})`);
+const gone=sm(at('blanket',-.9),at('blanket',-.3),s);for(const q of dots){const y=(((q.y-s/h*q.s*.42-T*.008)%1)+1)%1;q.e.style.transform=`translate3d(${(18*Math.sin(T*.3+q.p)).toFixed(1)}px,${(y*(h+2*q.w)-q.w).toFixed(1)}px,0)`}$('#near').style.opacity=(1-gone).toFixed(2)}};
+load(films.drop);
+poke=e=>{if(!still){const q=document.createElement('div');q.className='ring';q.style.left=e.clientX+'px';q.style.top=e.clientY+'px';document.body.append(q);q.animate([{transform:'scale(.1)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:1500,easing:'cubic-bezier(.1,.6,.3,1)'}).onfinish=()=>q.remove()}};
+addEventListener('click',e=>{if(!e.target.closest('button')&&scrollY<L.blanket.top)poke(e)});
+let last=0,sum=0,n=0,T0=0;const loop=ms=>{requestAnimationFrame(loop);const g=ms-last;last=ms;if(scrollY>story.offsetHeight+100)return;const dt=Math.min(.05,Math.max(.001,g/1000));T0+=dt;draw(T0,dt);if(g<300){sum+=g;if(++n%60===0)$('#fps').textContent=`Kelancaran di HP ini: ${Math.round(n*1000/sum)} gambar per detik (60 = mulus). Angka ini hanya ada di contoh.`}};
+if(still){const one=()=>draw(1,9);one();addEventListener('scroll',one,{passive:true})}else requestAnimationFrame(loop);
+
+// Bubaran Udan Mas ("golden rain"), slow and soft. One file, fetched on the first tap; it holds half a second of the
+// loop on either side, so the loop points sit inside it and the seam cannot be heard.
+const LOOP=61.44;let out,busy=false;const btn=$('#sound');
+const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.textContent=v?'Matikan suara':'Nyalakan suara';const n=ctx.currentTime;out.gain.cancelScheduledValues(n);out.gain.setTargetAtTime(v?.8:0,n,v?.25:.3)};
+btn.addEventListener('click',async()=>{if(busy)return;busy=true;try{
+if(!ctx){const x=new(window.AudioContext||window.webkitAudioContext)();x.resume();btn.textContent='Memuat suara…';const b=await(await fetch('gending.mp3')).arrayBuffer(),a=await new Promise((y,n)=>x.decodeAudioData(b,y,n));
+out=x.createGain();out.gain.value=0;out.connect(x.destination);const q=x.createBufferSource();q.buffer=a;q.loop=true;q.loopStart=.25;q.loopEnd=.25+LOOP;q.connect(out);q.start(0,.45);ctx=x}
+if(ctx.state!=='running')await ctx.resume();set(!on)}catch(e){btn.textContent='Nyalakan suara';say('Suaranya belum bisa diputar di HP ini.')}busy=false});
+document.addEventListener('visibilitychange',()=>{if(ctx&&on)document.hidden?ctx.suspend():ctx.resume()});
+
+let mt=0;function say(s){$('#msg').textContent=s;$('#msg').classList.add('on');clearTimeout(mt);mt=setTimeout(()=>$('#msg').classList.remove('on'),2600)}
+document.querySelectorAll('.buy').forEach(b=>b.addEventListener('click',()=>say('Ini contoh halaman, tombolnya belum aktif.')));
+const bar=()=>{const c=$('#bar').classList;c.toggle('day',scrollY+30>$('#blanket').offsetTop);c.toggle('off',scrollY+90>story.offsetHeight)};addEventListener('scroll',bar,{passive:true});bar();
+}</script></body></html>

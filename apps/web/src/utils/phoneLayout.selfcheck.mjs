@@ -18,7 +18,7 @@ const pdp = read('pages', 'PublicProductDetailPage.jsx');
 assert.match(pdp, /<div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-\[72px\]">\s*<div className="relative min-w-0">/,
   'the product grid has a column template on a phone, and the gallery column may shrink');
 assert.match(pdp, /className="ng-pdp__info flex min-w-0 flex-col gap-7"/, 'and so may the text column');
-assert.match(pdp, /<h1 className="ng-display text-\[clamp\(38px,12vw,56px\)\][^"]*\[overflow-wrap:anywhere\][^"]*md:text-\[clamp\(56px,6\.5vw,88px\)\]">/,
+assert.match(pdp, /<(?:h1|NameTag) className="ng-display text-\[clamp\(38px,12vw,56px\)\][^"]*\[overflow-wrap:anywhere\][^"]*md:text-\[clamp\(56px,6\.5vw,88px\)\]">/,
   'the perfume name scales with the screen and wraps rather than cutting "Maskumambang" off');
 
 // Fourth audit, 13 Nov 2026: the home page's featured perfume had the same template-less grid and ran 11px

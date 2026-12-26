@@ -73,6 +73,12 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   pasted quotes stay, headed "Dari chat pembeli". Studio order page has a separate "Minta ulasan" WhatsApp button.
   Old buyers link a past order on the account page (order number + WhatsApp number, SQL
   `20261126120000_claim_past_orders.sql`, 10 misses/hour lock) so it becomes reviewable.
+- Designed perfume pages (26 Dec 2026, `src/scenes/`, guard `designedPages`): the opening above the ordinary product page.
+  Maskumambang: rendered 3D films (he found live WebGL "patah-patah" and "basic"), from dark red to cream, no picture of
+  an unborn child, no sung tembang. Words are cut from the product's own description (`sceneLines.js`); a description of
+  another shape shows the ordinary page. Text needs strong contrast ("masih terlalu nyaru"). Music is Udan Mas, slow and
+  clean, synthesised by us (`design/maskumambang/render/gending.py`), starts by itself where the browser allows it, else
+  on the first tap; off stays off. Films: `design/maskumambang/README.md`.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
   bottles before label cards. Bottle photos ship with -240/-600 copies (storageImage.js picks the size).
@@ -102,9 +108,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   (https://claude.ai/artifact/2myFuBPBcHxf9oJJT2Dn1H): one field, once, one language. When he says "sudah", read the
   doc, diff it against the database, translate the other language, run the SQL. "(isi di sini)" = still empty. Taglines
   live in `apps/web/src/data/perfumeTaglines.js`, not the database. Prices and stock there are information only. The
-  older doc "Profil parfum SOLIVAGANT" is superseded. Next he wants a page per perfume with its own design and story.
-  Parked by him on 26 Dec 2026 ("di save dulu"): suggested start is Maskumambang (floating unborn child, water, wet jasmine,
-  prayer) as the pattern for the Macapat series. 26 Dec 2026: he said go on, but AGREE THE CONCEPT WITH HIM FIRST.
+  older doc "Profil parfum SOLIVAGANT" is superseded. A page per perfume with its own
+  design and story: Maskumambang is the first (26 Dec 2026, `apps/web/src/scenes/`), the pattern for the Macapat series.
+  AGREE THE CONCEPT WITH HIM FIRST for each next one.
 - Owner content: Samhain has notes and a story (25 Dec 2026) but no stock, and its formula PDF lists 4 IFRA
   warnings to check before it sells; Ambar Sagara and Bloody Luwak have no stock (Bloody
   Luwak and ELDF still on name-card covers). The site follows the bottle since 25 Dec 2026: "Ambar Sagara"
