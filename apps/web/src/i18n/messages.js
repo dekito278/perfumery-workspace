@@ -174,6 +174,9 @@ export const MESSAGES = {
     'code.unknown': 'Kode {code} tidak dikenal. Cek lagi penulisannya.',
     'member.codeFailed': 'Kode belum bisa dipakai sekarang. Coba lagi sebentar.',
 
+    'scene.musicOn': 'Nyalakan musik',
+    'scene.musicOff': 'Matikan musik',
+    'scene.musicFailed': 'Musiknya belum bisa diputar. Coba lagi sebentar lagi.',
     'stock.one': 'Tersisa 1 botol',
     'stock.many': 'Tersisa {count} botol',
     'stock.set.one': 'Tersisa 1 set',
@@ -1547,6 +1550,9 @@ export const MESSAGES = {
     'code.unknown': 'The code {code} is not recognised. Check the spelling.',
     'member.codeFailed': 'The code cannot be used right now. Please try again shortly.',
 
+    'scene.musicOn': 'Turn the music on',
+    'scene.musicOff': 'Turn the music off',
+    'scene.musicFailed': 'The music could not be played. Please try again in a moment.',
     'stock.one': '1 bottle left',
     'stock.many': '{count} bottles left',
     'stock.set.one': '1 set left',

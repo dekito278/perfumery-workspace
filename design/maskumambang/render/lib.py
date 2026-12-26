@@ -1,6 +1,7 @@
 import bpy, math, sys, os, time
 import numpy as np
 from mathutils import Vector
+WIDE=bool(os.environ.get('WIDE')); RW,RH=(960,540) if WIDE else (450,976); SUF='_w' if WIDE else ''
 def reset(w=540,h=1170,spp=40):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
@@ -29,7 +30,7 @@ def ico(sub):
     import bmesh; b=bmesh.new(); bmesh.ops.create_icosphere(b,subdivisions=sub,radius=1); v=np.array([x.co[:] for x in b.verts]); f=[[q.index for q in p.verts] for p in b.faces]; b.free(); return v,f
 def backdrop(s,c0,c1,glow,y=9,strength=1.):
     m,n,l=mat('bg'); n.clear(); out=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission'); g=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); q=n.new('ShaderNodeTexGradient'); q.gradient_type='SPHERICAL'; r=n.new('ShaderNodeValToRGB')
-    mp.inputs['Scale'].default_value=(.15,1,.085); mp.inputs['Location'].default_value=glow
+    mp.inputs['Scale'].default_value=(.088 if WIDE else .15,1,.085); mp.inputs['Location'].default_value=glow
     l.new(g.outputs['Object'],mp.inputs[0]); l.new(mp.outputs[0],q.inputs[0]); l.new(q.outputs[0],r.inputs[0]); r.color_ramp.elements[0].color=(*c0,1); r.color_ramp.elements[1].color=(*c1,1); r.color_ramp.elements[1].position=.95; r.color_ramp.interpolation='EASE'
     ns=n.new('ShaderNodeTexNoise'); ns.inputs['Scale'].default_value=.35; ns.inputs['Detail'].default_value=4; mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; mx.inputs[0].default_value=.6; l.new(g.outputs['Object'],ns.inputs['Vector']); l.new(r.outputs[0],mx.inputs[6]); l.new(ns.outputs[1],mx.inputs[7]); l.new(mx.outputs[2],e.inputs[0]); e.inputs[1].default_value=strength*2; l.new(e.outputs[0],out.inputs[0])
     o=mesh(s,'bg',[(-14,0,-18),(14,0,-18),(14,0,18),(-14,0,18)],[(0,1,2,3)],m,False); o.rotation_euler=(0,0,0); o.location=(0,y,0); return o
@@ -39,4 +40,5 @@ def card(s,loc,rad,c0,c1,strength,rot=(0,0,0)):
     """A glowing gradient seen only through glass, never directly."""
     m,n,l=mat('card'); n.clear(); o_=n.new('ShaderNodeOutputMaterial'); e=n.new('ShaderNodeEmission'); g=n.new('ShaderNodeTexCoord'); mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/rad,1/rad,1/rad); q=n.new('ShaderNodeTexGradient'); q.gradient_type='SPHERICAL'; r=n.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='EASE'
     l.new(g.outputs['Object'],mp.inputs[0]); l.new(mp.outputs[0],q.inputs[0]); l.new(q.outputs[0],r.inputs[0]); r.color_ramp.elements[0].color=(0,0,0,1); r.color_ramp.elements[1].color=(*c1,1); k=r.color_ramp.elements.new(.4); k.color=(*c0,1); l.new(r.outputs[0],e.inputs[0]); e.inputs[1].default_value=strength; l.new(e.outputs[0],o_.inputs[0])
+    if WIDE: tp=n.new('ShaderNodeBsdfTransparent'); ad=n.new('ShaderNodeAddShader'); l.new(e.outputs[0],ad.inputs[0]); l.new(tp.outputs[0],ad.inputs[1]); l.new(ad.outputs[0],o_.inputs[0])
     o=mesh(s,'card',[(-rad,0,-rad),(rad,0,-rad),(rad,0,rad),(-rad,0,rad)],[(0,1,2,3)],m,False); o.location=loc; o.rotation_euler=rot; o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False; return o

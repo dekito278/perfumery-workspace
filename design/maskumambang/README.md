@@ -1,6 +1,7 @@
-# Maskumambang page: approved-in-progress sample
+# Maskumambang page: films, music and the first sample
 
-A sample of the first per-perfume page. NOT in the shop yet: Dekito must see it and say "gas" first.
+Dekito said "gas" on 26 Dec 2026. The shop's version is `apps/web/src/scenes/maskumambang/`; this folder keeps the first
+sample and what the films and the music are made with.
 `index.html` plays four 5-second loops (`drop`, `flower`, `calm`, `silk`), each also as a `.jpg` for before it loads.
 Private sample: https://claude.ai/artifact/PQp7BY8fRPZqHzeA6De48o
 
@@ -15,4 +16,5 @@ Re-render: Python 3.11 with `bpy==4.5.18 numpy scipy pillow`, plus ffmpeg, run i
 The music is synthesised by `render/gending.py` from the traditional balungan (gamelan.org, `udanmasbonang.pdf`), so no one's
 recording is used. Text sits on a soft dark pool; keep its contrast well above 4.5:1 (he found the first version too faint).
 
-Still to do: a landscape render for laptops, the English shop, and the working cart button.
+Laptop films: the same commands with `WIDE=1` in front (also for `smoke.py` and `post.py`), about an hour; they come out as
+`<name>_w.mp4` and ship as `<name>-wide.mp4`.
