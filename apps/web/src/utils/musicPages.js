@@ -1,6 +1,10 @@
-// Where the background music plays (Dekito, 27 Dec 2026): the browsing pages only. A product page, the
-// cart/checkout/payment pages, Studio and everything else fade it out. Paths are inside the shop (the
-// router's basename strips /en). Anything not listed has no music.
-const MUSIC_PATHS = [/^\/$/, /^\/home$/, /^\/catalog$/, /^\/journal$/, /^\/articles\/[^/]+$/, /^\/about$/, /^\/help$/, /^\/reviews$/, /^\/bespoke$/];
+// Where the background music plays (Dekito, 28 Dec 2026: "selain di bagian detail produk, seluruhnya nyala"):
+// every shop page, cart, checkout, payment and order pages included. Not on a perfume's own page (it fades out
+// there), and never in Studio or its login. Paths are inside the shop (the router's basename strips /en).
+const MUSIC_PATHS = [
+  /^\/$/, /^\/home$/, /^\/catalog$/, /^\/journal$/, /^\/articles\/[^/]+$/, /^\/about$/, /^\/help$/, /^\/reviews$/,
+  /^\/bespoke$/, /^\/terms$/, /^\/privacy$/, /^\/cart$/, /^\/checkout$/, /^\/payment$/, /^\/pay\/[^/]+$/, /^\/welcome$/,
+  /^\/customer(\/invoice\/[^/]+)?$/, /^\/track(-order)?(\/[^/]+)?$/,
+];
 
 export const musicAllowedOn = (pathname) => MUSIC_PATHS.some((re) => re.test(String(pathname).replace(/\/+$/, '') || '/'));
