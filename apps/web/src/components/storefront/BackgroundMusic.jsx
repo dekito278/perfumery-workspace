@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Pause, Play } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { musicAllowedOn } from '@/utils/musicPages.js';
+import { playPageSound } from '@/utils/pageSound.js';
 
 // Background music in the shop (Dekito, 27–28 Dec 2026): one YouTube video that plays on every shop page except
 // a perfume's own page, where it fades out (that page may have its own music) and fades back in after. One
@@ -83,6 +84,16 @@ const BackgroundMusic = () => {
     else { levelRef.current = VOLUME; send('pauseVideo'); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allowed, intent, mounted]);
+
+  // A soft whoosh on every page change, while the music has sound (pageSound.js).
+  const pathRef = useRef(pathname);
+  useEffect(() => {
+    const from = pathRef.current;
+    if (from === pathname) return;
+    pathRef.current = pathname;
+    // Into, out of and between shop pages (a perfume page included); never inside Studio.
+    if (live.current.intent === 'playing' && (musicAllowedOn(from) || musicAllowedOn(pathname))) playPageSound();
+  }, [pathname]);
 
   // Until the sound is on, every real touch, click or key on a shop page asks for it again.
   useEffect(() => {
