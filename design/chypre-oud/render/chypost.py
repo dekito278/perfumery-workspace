@@ -27,6 +27,8 @@ def frame(i):
     lum=x.mean(2,keepdims=True)
     gold=np.array([1.06,.98,.80]); cool=np.array([.86,.98,1.08])
     x=x*(gold*(1-dark)+cool*dark)
+    # the dark stays readable: lift the shadows (moonlit, cool), keep the shapes
+    x=np.clip(x,0,None)**(1/(1+.9*dark))*(1-.25*dark)+dark*.025*cool*(1.1-.6*Y[...,None])
     x=x*.88+lum*.12*np.array([1,1,.95])
     # light from the upper side, where the sun comes through
     sx=.72 if WIDE else .65; halo=np.exp(-(((X-sx)/.45)**2+((Y-.12)/.40)**2))*(1-dark)*(.10+.08*sst(.05,.25,p)*(1-sst(.45,.6,p)))
