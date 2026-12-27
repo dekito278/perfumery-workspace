@@ -25,6 +25,8 @@ const BackgroundMusic = () => {
   const allowed = musicAllowedOn(pathname);
   const frameRef = useRef(null);
   const fadeRef = useRef(null);
+  const checkRef = useRef(null);
+  const playerRef = useRef({ state: -1, muted: true }); // as the player last reported it
   const levelRef = useRef(VOLUME); // the volume the player should be at, now
   // waiting = no sound yet (playing muted); playing = sound on; paused = the visitor turned it off.
   const [intent, setIntent] = useState(() => (sessionStorage.getItem(OFF_KEY) ? 'paused' : 'waiting'));
@@ -66,6 +68,15 @@ const BackgroundMusic = () => {
     send('unMute');
     send('playVideo');
     setIntent('playing');
+    // Did the browser allow sound? It may leave the video paused or unstarted without saying so (seen on the
+    // live site, 28 Dec 2026: silent, the pill saying "playing"). If there is no sound, play on muted and let
+    // the next touch ask again. Buffering counts as playing.
+    clearTimeout(checkRef.current);
+    checkRef.current = setTimeout(() => {
+      const { state, muted } = playerRef.current;
+      const { intent: wanted, allowed: here } = live.current;
+      if (wanted === 'playing' && here && (muted || ![1, 3].includes(state))) { send('mute'); send('playVideo'); setIntent('waiting'); }
+    }, 2000);
   };
 
   const pause = () => {
@@ -119,9 +130,9 @@ const BackgroundMusic = () => {
       if (data.event === 'onReady' && wanted === 'waiting' && here) start();
       const info = data.info || {};
       if (info.videoData?.title) setTitle(info.videoData.title);
+      if (typeof info.playerState === 'number') playerRef.current.state = info.playerState;
+      if (typeof info.muted === 'boolean') playerRef.current.muted = info.muted;
       if (wanted !== 'playing' || !here) return;
-      // Sound refused (the browser paused the video when it was unmuted): play on muted, wait for a touch.
-      if (info.playerState === 2) { send('mute'); send('playVideo'); setIntent('waiting'); return; }
       // Never louder or softer than the one volume (the first play once came out at full volume).
       if (typeof info.volume === 'number' && !fadeRef.current && Math.abs(info.volume - levelRef.current) > 2) send('setVolume', [levelRef.current]);
     };
@@ -129,6 +140,7 @@ const BackgroundMusic = () => {
     return () => {
       window.removeEventListener('message', onMessage);
       clearInterval(fadeRef.current);
+      clearTimeout(checkRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
