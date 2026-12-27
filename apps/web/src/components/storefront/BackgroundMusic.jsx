@@ -3,17 +3,21 @@ import { useLocation } from 'react-router-dom';
 import { Pause, Play } from 'lucide-react';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { musicAllowedOn } from '@/utils/musicPages.js';
-import { playPageSound } from '@/utils/pageSound.js';
+import { SWELL_PEAK_S, playTransitionSound } from '@/utils/pageSound.js';
 
-// Background music in the shop (Dekito, 27–28 Dec 2026): one YouTube video that plays on every shop page except
-// a perfume's own page, where it fades out (that page may have its own music) and fades back in after. One
-// volume, always the same. It tries to start with sound as soon as the page opens; most browsers refuse a
-// first visit until the visitor touches the page, and then it plays muted and the first tap, click or key
-// turns the sound on. A small floating pill shows what is playing and pauses it; a pause holds for the visit.
+// Background music in the shop (Dekito, 27–28 Dec 2026): one YouTube video on every shop page except a perfume's
+// own page. One volume, always the same. Going into a perfume page a soft swell (pageSound.js) rises while the
+// music slips out under it; coming back, the music returns gently. It tries to start with sound as soon as the
+// page opens; most browsers refuse a first visit until the visitor touches the page, so it plays muted and the
+// first tap, click or key turns the sound on. Back from another tab or app, it carries on by itself. A small
+// floating pill shows what is playing and pauses it; a pause holds for the visit.
 export const MUSIC_VIDEO_ID = 'fpGOOJidaXo';
 const VOLUME = 30; // of 100, the same from the first second
-const FADE_OUT_MS = 1200;
-const FADE_BACK_MS = 1500;
+// The player takes whole steps only, and the last ones (3, 2, 1) are the ones heard as steps: a fade starts or
+// stops at FLOOR, and the step to silence happens under the swell.
+const FLOOR = 3;
+const SLIP_OUT_MS = SWELL_PEAK_S * 1000;
+const RETURN_MS = 1800;
 const OFF_KEY = 'solivagant.music.off';
 // Only these start sound: a scroll or swipe never counts as a touch for the browser (pointerdown did, and the
 // sound it asked for was refused).
@@ -38,45 +42,50 @@ const BackgroundMusic = () => {
   const [failed, setFailed] = useState(false);
 
   const send = (func, args = []) => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+  const setLevel = (level) => { levelRef.current = level; send('setVolume', [Math.round(level)]); };
+  const stopFade = () => { clearInterval(fadeRef.current); fadeRef.current = null; };
 
-  // The ear hears loudness, not the volume number, so the cube root is faded (a straight 30→0 sounds loud and
-  // then cuts out). Fractions every 25 ms, and a tick counts at most 50 ms so a busy page pauses the fade
-  // instead of making it jump to its end.
+  // The ear hears loudness, not the volume number, so the cube root is faded. Timed by the clock, so a busy
+  // page cannot hold it at half volume.
   const fadeTo = (target, ms, then) => {
-    clearInterval(fadeRef.current);
+    stopFade();
     const from = Math.cbrt(levelRef.current);
     const to = Math.cbrt(target);
-    let progress = 0;
-    let last = performance.now();
+    const startedAt = performance.now();
     fadeRef.current = setInterval(() => {
-      const now = performance.now();
-      progress = Math.min(1, progress + Math.min(now - last, 50) / ms);
-      last = now;
-      levelRef.current = (from + (to - from) * progress) ** 3;
-      send('setVolume', [Math.round(levelRef.current * 100) / 100]);
-      if (progress === 1) { clearInterval(fadeRef.current); fadeRef.current = null; then?.(); }
+      const progress = Math.min(1, (performance.now() - startedAt) / ms);
+      setLevel((from + (to - from) * progress) ** 3);
+      if (progress === 1) { stopFade(); then?.(); }
     }, 25);
+  };
+
+  // Did the browser really give sound? A refusal can leave the video unstarted without a word (seen live,
+  // 28 Dec 2026: silent, the pill saying "playing"), and a slow phone can take seconds to start. So: look every
+  // 1.5 s; sound playing = done; muted or paused = refused; still loading = look again, up to 9 s. Refused means
+  // play on muted and let the next touch ask again.
+  const confirmSound = (tries = 6) => {
+    clearTimeout(checkRef.current);
+    checkRef.current = setTimeout(() => {
+      const { intent: wanted, allowed: here } = live.current;
+      if (wanted !== 'playing' || !here) return;
+      const { state, muted } = playerRef.current;
+      if (state === 1 && !muted) return;
+      if (!muted && state !== 2 && tries > 1) { confirmSound(tries - 1); return; }
+      send('mute');
+      send('playVideo');
+      setIntent('waiting');
+    }, 1500);
   };
 
   // Sound on, at the one volume, at once.
   const start = () => {
     sessionStorage.removeItem(OFF_KEY);
-    clearInterval(fadeRef.current);
-    fadeRef.current = null;
-    levelRef.current = VOLUME;
-    send('setVolume', [VOLUME]);
+    stopFade();
+    setLevel(VOLUME);
     send('unMute');
     send('playVideo');
     setIntent('playing');
-    // Did the browser allow sound? It may leave the video paused or unstarted without saying so (seen on the
-    // live site, 28 Dec 2026: silent, the pill saying "playing"). If there is no sound, play on muted and let
-    // the next touch ask again. Buffering counts as playing.
-    clearTimeout(checkRef.current);
-    checkRef.current = setTimeout(() => {
-      const { state, muted } = playerRef.current;
-      const { intent: wanted, allowed: here } = live.current;
-      if (wanted === 'playing' && here && (muted || ![1, 3].includes(state))) { send('mute'); send('playVideo'); setIntent('waiting'); }
-    }, 2000);
+    confirmSound();
   };
 
   const pause = () => {
@@ -86,25 +95,45 @@ const BackgroundMusic = () => {
 
   useEffect(() => { if (allowed) setMounted(true); }, [allowed]);
 
-  // Page or intent changed: on a perfume's page fade out and pause; back on a shop page, fade back in.
+  // Page or intent changed.
   useEffect(() => {
     if (!mounted) return;
-    if (allowed && intent === 'playing') { send('playVideo'); if (levelRef.current < VOLUME) fadeTo(VOLUME, FADE_BACK_MS); }
-    else if (allowed && intent === 'waiting') send('playVideo'); // muted until a touch
-    else if (intent === 'playing') fadeTo(0, FADE_OUT_MS, () => send('pauseVideo'));
-    else { levelRef.current = VOLUME; send('pauseVideo'); }
+    if (allowed && intent === 'playing') {
+      send('playVideo');
+      // Back from a perfume page: come in from the floor, not from silence (0→1→2 is heard as steps).
+      if (levelRef.current < VOLUME) { if (levelRef.current < FLOOR) setLevel(FLOOR); fadeTo(VOLUME, RETURN_MS); }
+    } else if (allowed && intent === 'waiting') {
+      send('playVideo'); // muted until a touch
+    } else if (intent === 'playing') {
+      // Into a perfume page: the swell rises and the music slips out under it, gone by the swell's peak.
+      playTransitionSound();
+      fadeTo(FLOOR, SLIP_OUT_MS, () => { setLevel(0); send('pauseVideo'); });
+    } else {
+      stopFade();
+      levelRef.current = VOLUME;
+      send('pauseVideo');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allowed, intent, mounted]);
 
-  // A soft whoosh on every page change, while the music has sound (pageSound.js).
-  const pathRef = useRef(pathname);
+  // Back from another tab or app (a phone pauses the video while it is away): carry on by itself.
   useEffect(() => {
-    const from = pathRef.current;
-    if (from === pathname) return;
-    pathRef.current = pathname;
-    // Into, out of and between shop pages (a perfume page included); never inside Studio.
-    if (live.current.intent === 'playing' && (musicAllowedOn(from) || musicAllowedOn(pathname))) playPageSound();
-  }, [pathname]);
+    if (!mounted) return undefined;
+    const onReturn = (event) => {
+      if (document.visibilityState !== 'visible' || (event.type === 'pageshow' && !event.persisted)) return;
+      const { intent: wanted, allowed: here } = live.current;
+      if (!here) return;
+      if (wanted === 'playing') start();
+      else if (wanted === 'waiting') send('playVideo');
+    };
+    document.addEventListener('visibilitychange', onReturn);
+    window.addEventListener('pageshow', onReturn);
+    return () => {
+      document.removeEventListener('visibilitychange', onReturn);
+      window.removeEventListener('pageshow', onReturn);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
 
   // Until the sound is on, every real touch, click or key on a shop page asks for it again.
   useEffect(() => {
@@ -132,14 +161,15 @@ const BackgroundMusic = () => {
       if (info.videoData?.title) setTitle(info.videoData.title);
       if (typeof info.playerState === 'number') playerRef.current.state = info.playerState;
       if (typeof info.muted === 'boolean') playerRef.current.muted = info.muted;
-      if (wanted !== 'playing' || !here) return;
       // Never louder or softer than the one volume (the first play once came out at full volume).
-      if (typeof info.volume === 'number' && !fadeRef.current && Math.abs(info.volume - levelRef.current) > 2) send('setVolume', [levelRef.current]);
+      if (wanted === 'playing' && here && !fadeRef.current && typeof info.volume === 'number' && Math.abs(info.volume - levelRef.current) > 2) {
+        send('setVolume', [Math.round(levelRef.current)]);
+      }
     };
     window.addEventListener('message', onMessage);
     return () => {
       window.removeEventListener('message', onMessage);
-      clearInterval(fadeRef.current);
+      stopFade();
       clearTimeout(checkRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
