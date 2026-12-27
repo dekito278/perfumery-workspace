@@ -40,6 +40,8 @@ const BackgroundMusic = () => {
   const [mounted, setMounted] = useState(allowed);
   const [title, setTitle] = useState('');
   const [failed, setFailed] = useState(false);
+  // The player says it is playing with sound. Until then the pill does not claim it and every touch asks again.
+  const [heard, setHeard] = useState(false);
 
   const send = (func, args = []) => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
   const setLevel = (level) => { levelRef.current = level; send('setVolume', [Math.round(level)]); };
@@ -135,17 +137,19 @@ const BackgroundMusic = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
-  // Until the sound is on, every real touch, click or key on a shop page asks for it again.
+  // Until the sound is really heard, every real touch, click or key on a shop page asks for it again (a touch
+  // while a refused start was still being checked used to be lost, live 28 Dec 2026).
   useEffect(() => {
-    if (intent !== 'waiting' || !mounted || !allowed) return undefined;
+    if (intent === 'paused' || heard || !mounted || !allowed) return undefined;
     const onGesture = (event) => {
       if (event.target.closest?.('[data-background-music]')) return; // the pill's own button handles itself
+      if (fadeRef.current) return; // coming back from a perfume page: let it fade in
       start();
     };
     GESTURES.forEach((type) => window.addEventListener(type, onGesture));
     return () => GESTURES.forEach((type) => window.removeEventListener(type, onGesture));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [intent, mounted, allowed]);
+  }, [intent, heard, mounted, allowed]);
 
   // What the player reports: its title, errors (a video that refuses embedding), and its state.
   useEffect(() => {
@@ -161,6 +165,7 @@ const BackgroundMusic = () => {
       if (info.videoData?.title) setTitle(info.videoData.title);
       if (typeof info.playerState === 'number') playerRef.current.state = info.playerState;
       if (typeof info.muted === 'boolean') playerRef.current.muted = info.muted;
+      setHeard(playerRef.current.state === 1 && !playerRef.current.muted);
       // Never louder or softer than the one volume (the first play once came out at full volume).
       if (wanted === 'playing' && here && !fadeRef.current && typeof info.volume === 'number' && Math.abs(info.volume - levelRef.current) > 2) {
         send('setVolume', [Math.round(levelRef.current)]);
@@ -179,7 +184,7 @@ const BackgroundMusic = () => {
 
   const id = MUSIC_VIDEO_ID;
   const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
-  const playing = intent === 'playing';
+  const playing = intent === 'playing' && heard;
 
   return (
     <div data-background-music aria-hidden={!allowed || undefined} className={`bgm${allowed ? ' is-shown' : ''}${playing ? ' is-playing' : ''}`}>
