@@ -119,7 +119,22 @@ export const roseLines = (description) => {
   return { nectar: first[0], honey: first[1], cut: second[0], musk: third[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines };
+// Patchouli so sexy (26 Dec 2026): patchouli called old, heavy and dark; made seductive here; Java and Aceh patchouli with
+// white chocolate, then amber and balsamic; vanilla closing it warm; the last line by the bottle. The second paragraph,
+// which names the perfume it reconstructs, is never shown on the page (Dekito: name it only in the story).
+export const patchouliLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [first, , third, fourth] = paragraphs.map(sentences);
+  if (first.length !== 2 || third.length !== 2 || fourth.length !== 1) return null;
+  // "Dibuka nilam … coklat putih, lalu amber …" / "It opens with … white chocolate, then amber …"
+  const turn = third[0].match(/^(.*?,)\s+((?:lalu|then)\s.+)$/i);
+  if (!turn) return null;
+  const lines = { old: first[0], tempt: first[1], opens: turn[1], cling: turn[2], warm: third[1], bold: fourth[0] };
+  return Object.values(lines).some((line) => /chanel|coromandel/i.test(line)) ? null : lines;
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

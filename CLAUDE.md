@@ -96,6 +96,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   a cool dark, cream; no bottle photo in /brand/products yet. Music: felt piano in D minor, in three, own synthesis.
   La rose (27 Dec 2026): a garden of Javanese roses in the morning, right in among the petals to the nectar, a bee settles,
   honey runs from the petals, the wet green stem, cream and the bottle (`la-rose/1-depan`). Music: harp and flute, own synthesis.
+  Patchouli so sexy (27 Dec 2026): an old sea chart in the dark, a gold line Aceh → Java, a patchouli grows at each (Java's
+  with lilac spikes), then white chocolate, amber, benzoin running, vanilla pods, cream and the bottle. Paragraph 2 (Chanel)
+  never shows on the page. Music: slow swung ballad in D minor (e-piano, bass, brushes, clarinet), own synthesis.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
