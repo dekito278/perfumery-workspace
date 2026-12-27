@@ -19,6 +19,7 @@ import StorefrontLoadingState from '@/components/storefront/StorefrontLoadingSta
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.jsx';
 import HomePage from '@/pages/HomePage.jsx';
+import BackgroundMusic from '@/components/storefront/BackgroundMusic.jsx';
 import CatalogPage from '@/pages/CatalogPage.jsx';
 import PublicProductDetailPage from '@/pages/PublicProductDetailPage.jsx';
 import CartPage from '@/pages/CartPage.jsx';
@@ -514,6 +515,7 @@ function AppRoutes() {
       <MobileBrowserRedirect />
       <FreeVialPrompt />
       <PrefetchCheckoutOnAdd />
+      <BackgroundMusic />
       <Suspense fallback={<RouteFallback />}>
       <MobileRouteTransition>
       <Routes>
