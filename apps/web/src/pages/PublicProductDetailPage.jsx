@@ -66,6 +66,7 @@ const DESIGNED_OPENINGS = {
   wongka: lazy(() => import('@/scenes/wongka/WongkaScene.jsx')),
   'chypre-oud': lazy(() => import('@/scenes/chypre-oud/ChypreScene.jsx')),
   'la-rose': lazy(() => import('@/scenes/la-rose/RoseScene.jsx')),
+  'patchouli-so-sexy': lazy(() => import('@/scenes/patchouli-so-sexy/PatchouliScene.jsx')),
 };
 
 
