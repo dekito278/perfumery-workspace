@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ayangLines, chypreLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+import { ayangLines, chypreLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -101,7 +101,18 @@ for (const text of [CO_ID, CO_EN]) {
 assert.equal(chypreLines(WK_ID), null, 'another perfume\'s shape is not read as Chypre Oud\'s');
 assert.equal(chypreLines(SU_ID), null, 'another perfume\'s shape is not read as Chypre Oud\'s');
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)]];
+// La rose (26 Dec 2026): the nectar; sweet like honey, the bees' rose; just cut, wet and green; the musk that keeps it.
+const LR_ID = 'Seperti mencium kelopak mawar Jawa yang masih mengeluarkan nektarnya. Manis, sedikit asam seperti madu, mawar yang paling disenangi lebah.\n\nBukan mawar parfum yang rapi, tapi mawar yang baru dipetik: basah, dan masih hijau di pangkalnya.\n\nMusk di bawahnya membuat mawar ini bertahan di kulit jauh lebih lama daripada bunganya sendiri.';
+const LR_EN = "Like smelling the petals of a Javanese rose that is still giving up its nectar. Sweet, a little tart like honey, the kind of rose bees love most.\n\nNot a tidy perfumer's rose, but one just cut: wet, and still green at the stem.\n\nThe musk underneath keeps this rose on skin far longer than the flower itself would last.";
+for (const text of [LR_ID, LR_EN]) {
+  const lines = roseLines(text);
+  assert.ok(lines, 'La rose\'s description gives its four lines');
+  assert.equal(Object.values(lines).join(' ').replace(/\s+/g, ' '), text.replace(/\s+/g, ' '), 'every word of La rose\'s description, in order');
+}
+assert.equal(roseLines(CO_ID), null, 'another perfume\'s shape is not read as La rose\'s');
+assert.equal(roseLines(WK_ID), null, 'another perfume\'s shape is not read as La rose\'s');
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -111,10 +122,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);

@@ -1,0 +1,147 @@
+diff --git a/apps/web/src/pages/PublicProductDetailPage.jsx b/apps/web/src/pages/PublicProductDetailPage.jsx
+index db814d7d..1f316db6 100644
+--- a/apps/web/src/pages/PublicProductDetailPage.jsx
++++ b/apps/web/src/pages/PublicProductDetailPage.jsx
+@@ -66,6 +66,7 @@ const DESIGNED_OPENINGS = {
+   wongka: lazy(() => import('@/scenes/wongka/WongkaScene.jsx')),
+   'chypre-oud': lazy(() => import('@/scenes/chypre-oud/ChypreScene.jsx')),
+   'la-rose': lazy(() => import('@/scenes/la-rose/RoseScene.jsx')),
++  'patchouli-so-sexy': lazy(() => import('@/scenes/patchouli-so-sexy/PatchouliScene.jsx')),
+ };
+ 
+ 
+diff --git a/apps/web/src/scenes/designedPages.selfcheck.mjs b/apps/web/src/scenes/designedPages.selfcheck.mjs
+index 3fdc6ddb..41b77f24 100644
+--- a/apps/web/src/scenes/designedPages.selfcheck.mjs
++++ b/apps/web/src/scenes/designedPages.selfcheck.mjs
+@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
+ import fs from 'node:fs';
+ import path from 'node:path';
+ import { fileURLToPath } from 'node:url';
+-import { ayangLines, chypreLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
++import { ayangLines, chypreLines, patchouliLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+ 
+ const HERE = path.dirname(fileURLToPath(import.meta.url));
+ const WEB = path.resolve(HERE, '../..');
+@@ -112,7 +112,22 @@ for (const text of [LR_ID, LR_EN]) {
+ assert.equal(roseLines(CO_ID), null, 'another perfume\'s shape is not read as La rose\'s');
+ assert.equal(roseLines(WK_ID), null, 'another perfume\'s shape is not read as La rose\'s');
+ 
+-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)]];
++// Patchouli so sexy (26 Dec 2026): old and dark, made seductive; Java and Aceh with white chocolate; amber and balsamic;
++// vanilla; the last line. The paragraph naming the perfume it reconstructs never reaches the page.
++const PS_ID = 'Nilam biasanya dibilang aroma tua, berat, dan gelap. Di sini nilamnya justru dibuat menggoda.\n\nAku suka banget sama Coromandel dari Chanel. Patchouli so sexy adalah rekonstruksi versiku, dan yang ditonjolkan dua nilam Indonesia: nilam Jawa dan nilam Aceh.\n\nDibuka nilam Jawa dan nilam Aceh yang pekat dengan sentuhan coklat putih, lalu amber dan balsamic membuatnya melunak dan menempel. Vanilla di bawah menutupnya jadi hangat.\n\nPatchouli so sexy: nilam yang tidak minta izin dulu.';
++const PS_EN = 'Patchouli usually gets called old, heavy, and dark. Here it has been made seductive instead.\n\nI love Coromandel by Chanel. Patchouli so sexy is my own reconstruction of it, and what stands out here is two Indonesian patchoulis: Javanese and Acehnese.\n\nIt opens with dense Javanese and Acehnese patchouli and a touch of white chocolate, then amber and balsamic soften it and make it cling. Vanilla underneath closes it in warmth.\n\nPatchouli so sexy: patchouli that does not ask permission first.';
++for (const text of [PS_ID, PS_EN]) {
++  const lines = patchouliLines(text);
++  assert.ok(lines, 'Patchouli so sexy\'s description gives its six lines');
++  const [one, , three, four] = text.split(/\n\s*\n/);
++  assert.equal(Object.values(lines).join(' ').replace(/\s+/g, ' '), [one, three, four].join(' ').replace(/\s+/g, ' '), 'every word of Patchouli so sexy\'s first, third and last paragraphs, in order');
++  assert.doesNotMatch(Object.values(lines).join(' '), /Chanel|Coromandel|rekonstruksi|reconstruction/, 'the page never names the perfume it reconstructs');
++}
++assert.equal(patchouliLines(PS_ID.replace('Patchouli so sexy: nilam', 'Chanel: nilam')), null, 'a line that names Chanel keeps the ordinary page');
++assert.equal(patchouliLines(CO_ID), null, 'another perfume\'s shape is not read as Patchouli so sexy\'s');
++assert.equal(patchouliLines(LR_ID), null, 'another perfume\'s shape is not read as Patchouli so sexy\'s');
++
++const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)]];
+ const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
+ for (const [slug, lines] of JOURNEYS) {
+   const { beats, slug: own, frames, key } = settings[slug];
+@@ -122,10 +137,10 @@ for (const [slug, lines] of JOURNEYS) {
+   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
+ }
+ 
+-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx']];
++const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx']];
+ const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
+   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
+-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most/, 'the story is read from the product, not written in the code');
++assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission/, 'the story is read from the product, not written in the code');
+ 
+ for (const [slug] of SCENES) {
+ const media = path.join(WEB, `public/brand/scenes/${slug}`);
+diff --git a/apps/web/src/scenes/journey/journey.css b/apps/web/src/scenes/journey/journey.css
+index 1b74b536..d7b6b49d 100644
+--- a/apps/web/src/scenes/journey/journey.css
++++ b/apps/web/src/scenes/journey/journey.css
+@@ -8,6 +8,7 @@
+ .jr--chypre-oud { --jr-night: 10 14 9; --jr-shade: 6 9 6; --jr-glow: 250 226 186; --jr-ink: 252 250 245; }
+ .jr--jata-bhumi { --jr-night: 3 18 24; --jr-shade: 4 14 18; --jr-glow: 214 240 246; --jr-ink: 250 252 252; }
+ .jr--la-rose { --jr-night: 36 10 16; --jr-shade: 30 6 14; --jr-glow: 255 216 204; --jr-ink: 255 250 248; }
++.jr--patchouli-so-sexy { --jr-night: 28 14 8; --jr-shade: 22 10 6; --jr-glow: 255 214 160; --jr-ink: 255 248 236; }
+ .jr { position: relative; color: rgb(var(--jr-ink)); font-family: var(--ng-font-body); }
+ .jr-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: rgb(var(--jr-night)); contain: strict; }
+ .jr-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+diff --git a/apps/web/src/scenes/patchouli-so-sexy/PatchouliScene.jsx b/apps/web/src/scenes/patchouli-so-sexy/PatchouliScene.jsx
+new file mode 100644
+index 00000000..f8868e49
+--- /dev/null
++++ b/apps/web/src/scenes/patchouli-so-sexy/PatchouliScene.jsx
+@@ -0,0 +1,7 @@
++import React from 'react';
++import JourneyScene from '@/scenes/journey/JourneyScene.jsx';
++import scene from '@/scenes/patchouli-so-sexy/scene.js';
++
++const PatchouliScene = (props) => <JourneyScene scene={scene} {...props} />;
++
++export default PatchouliScene;
+diff --git a/apps/web/src/scenes/patchouli-so-sexy/scene.js b/apps/web/src/scenes/patchouli-so-sexy/scene.js
+new file mode 100644
+index 00000000..b97543ef
+--- /dev/null
++++ b/apps/web/src/scenes/patchouli-so-sexy/scene.js
+@@ -0,0 +1,26 @@
++// Patchouli so sexy (Dekito agreed this concept, 26 Dec 2026): an old sea chart in the dark; the light warms and a gold
++// line runs from Aceh down to Java, where the two patchouli grow out of the paper; then on the table, in order, white
++// chocolate, amber, a balsamic resin that softens and runs, black vanilla pods; up into warm light, then cream and the
++// bottle from his photo. The perfume it reconstructs is never named or shown here. Rendered in design/patchouli-so-sexy.
++const FRAMES = 226;
++
++export default {
++  slug: 'patchouli-so-sexy',
++  root: '/brand/scenes/patchouli-so-sexy',
++  frames: FRAMES,
++  key: [[0, 0], [0.4, 8], [1.2, 26], [2.0, 48], [2.8, 70], [3.5, 90], [4.2, 112], [4.9, 138], [5.5, 164], [6.0, 190], [6.4, 210], [6.9, FRAMES - 1]],
++  stillFrame: 12,
++  music: '/brand/scenes/patchouli-so-sexy/patchouli-so-sexy.mp3',
++  loop: 60,
++  specks: { small: [[226, 210, 190], [255, 220, 170]], big: [[214, 196, 176], [255, 200, 130]] },
++  warm: [1.0, 2.4],
++  nightEnds: [5.6, 6.1],
++  beats: [
++    { from: 0.3, to: 1.15, say: 'old' },
++    { from: 1.3, to: 2.2, say: 'tempt' },
++    { from: 2.4, to: 3.9, say: 'opens' },
++    { from: 4.1, to: 4.9, say: 'cling' },
++    { from: 5.1, to: 5.8, say: 'warm' },
++    { from: 6.15, to: 6.95, say: 'bold', day: true },
++  ],
++};
+diff --git a/apps/web/src/scenes/sceneLines.js b/apps/web/src/scenes/sceneLines.js
+index 40fff7fd..5010ca53 100644
+--- a/apps/web/src/scenes/sceneLines.js
++++ b/apps/web/src/scenes/sceneLines.js
+@@ -119,7 +119,22 @@ export const roseLines = (description) => {
+   return { nectar: first[0], honey: first[1], cut: second[0], musk: third[0] };
+ };
+ 
+-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines };
++// Patchouli so sexy (26 Dec 2026): patchouli called old, heavy and dark; made seductive here; Java and Aceh patchouli with
++// white chocolate, then amber and balsamic; vanilla closing it warm; the last line by the bottle. The second paragraph,
++// which names the perfume it reconstructs, is never shown on the page (Dekito: name it only in the story).
++export const patchouliLines = (description) => {
++  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
++  if (paragraphs.length !== 4) return null;
++  const [first, , third, fourth] = paragraphs.map(sentences);
++  if (first.length !== 2 || third.length !== 2 || fourth.length !== 1) return null;
++  // "Dibuka nilam … coklat putih, lalu amber …" / "It opens with … white chocolate, then amber …"
++  const turn = third[0].match(/^(.*?,)\s+((?:lalu|then)\s.+)$/i);
++  if (!turn) return null;
++  const lines = { old: first[0], tempt: first[1], opens: turn[1], cling: turn[2], warm: third[1], bold: fourth[0] };
++  return Object.values(lines).some((line) => /chanel|coromandel/i.test(line)) ? null : lines;
++};
++
++const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines };
+ 
+ /** The lines of the designed page for this perfume, or null when it has none. */
+ export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
