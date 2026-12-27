@@ -1,11 +1,13 @@
-// `node src/utils/musicPages.selfcheck.mjs`: music on the browsing pages, never on a product page or checkout.
+// `node src/utils/musicPages.selfcheck.mjs`: music on every shop page except a perfume's own page; never Studio.
 import assert from 'node:assert/strict';
 import { musicAllowedOn } from './musicPages.js';
 
-for (const path of ['/', '/home', '/catalog', '/catalog/', '/journal', '/articles/oud', '/about', '/help', '/reviews', '/bespoke']) {
+for (const path of ['/', '/home', '/catalog', '/catalog/', '/journal', '/articles/oud', '/about', '/help', '/reviews', '/bespoke',
+  '/terms', '/privacy', '/cart', '/checkout', '/payment', '/pay/abc', '/welcome', '/customer', '/customer/invoice/SV-1',
+  '/track', '/track/abc', '/track-order', '/track-order/abc']) {
   assert.ok(musicAllowedOn(path), `music plays on ${path}`);
 }
-for (const path of ['/products/hug-n-1', '/catalog/hug-n-1', '/hug', '/cart', '/checkout', '/payment', '/pay/abc', '/track-order', '/customer', '/login', '/studio', '/mobile/studio', '/privacy']) {
+for (const path of ['/products/hug-n-1', '/catalog/hug-n-1', '/hug', '/login', '/studio', '/mobile/studio', '/dashboard', '/formulas']) {
   assert.ok(!musicAllowedOn(path), `no music on ${path}`);
 }
-console.log('[musicPages] browsing pages only');
+console.log('[musicPages] every shop page but a perfume page');
