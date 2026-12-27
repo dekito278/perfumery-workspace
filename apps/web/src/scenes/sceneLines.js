@@ -134,7 +134,20 @@ export const patchouliLines = (description) => {
   return Object.values(lines).some((line) => /chanel|coromandel/i.test(line)) ? null : lines;
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines };
+// J'adore la Vetiver (26 Dec 2026): a tribute to the root; a thin line of lime, then down into the earth, dry, bitter,
+// rooted; amber holding it back; clean but never far from the ground, on cream.
+export const vetiverLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1) return null;
+  // "Dibuka lime yang tipis, lalu turun ke tanah …" / "It opens with a thin line of lime, then goes down …"
+  const turn = second[0].match(/^(.*?,)\s+((?:lalu|then)\s.+)$/i);
+  if (!turn) return null;
+  return { tribute: first[0], lime: turn[1], earth: turn[2], amber: second[1], clean: third[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

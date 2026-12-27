@@ -99,6 +99,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   Patchouli so sexy (27 Dec 2026): an old sea chart in the dark, a gold line Aceh → Java, a patchouli grows at each (Java's
   with lilac spikes), then white chocolate, amber, benzoin running, vanilla pods, cream and the bottle. Paragraph 2 (Chanel)
   never shows on the page. Music: slow swung ballad in D minor (e-piano, bass, brushes, clarinet), own synthesis.
+  J'adore la Vetiver (27 Dec 2026): tall vetiver clumps in the sun, a lime at the foot of one, down into the soil, roots like
+  golden threads, crumbs falling, amber light from below → cream; no bottle yet (only a label card; it joins once he sends a
+  photo). Music: kacapi-suling-like, salendro-ish scale, own synthesis.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
