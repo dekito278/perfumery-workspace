@@ -1,17 +1,19 @@
-// The sound that carries the visitor into a perfume's own page (Dekito, 28 Dec 2026). The background music has
-// to leave there, and a YouTube player only takes whole volume steps, so any fade it does ends in audible steps
-// ("patah-patah"). This airy swell, made in the browser, rises over that short fade and covers it, then lets
-// the perfume page begin. It runs on the audio thread, so a heavy page loading cannot stutter it.
+// The sound that carries the visitor into a perfume's own page (Dekito, 28 Dec 2026: the music's fade there sounded
+// "patah-patah"). The background music has to leave there; this airy swell, made in the browser, rises over its
+// short fade, then lets the perfume page begin. It runs on the audio thread, so a heavy page cannot stutter it.
 //
 // Browsers (iPhone above all) open audio only inside a touch, so the audio is woken on every touch and key;
 // the page change itself comes a moment later, outside the touch.
 const Ctx = typeof window === 'undefined' ? null : window.AudioContext || window.webkitAudioContext;
 let ctx = null;
 
+/** The shop's one audio context (the background music plays through it too), or null where there is none. */
+export const audioContext = () => {
+  if (Ctx) ctx ||= new Ctx();
+  return ctx;
+};
 const wake = () => {
-  if (!Ctx) return;
-  ctx ||= new Ctx();
-  if (ctx.state !== 'running') ctx.resume().catch(() => {});
+  if (audioContext()?.state !== 'running') ctx?.resume().catch(() => {});
 };
 if (Ctx) ['pointerup', 'touchend', 'keydown'].forEach((type) => window.addEventListener(type, wake, { capture: true, passive: true }));
 

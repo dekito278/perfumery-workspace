@@ -63,7 +63,6 @@ const PRIVACY = ({ isInternational, hasDoku }) => [
       'privacy.shareHost',
       'privacy.shareGoogle',
       'privacy.shareChat',
-      'privacy.shareMusic',
       ...(isInternational ? ['privacy.shareRates'] : []),
     ],
   },
