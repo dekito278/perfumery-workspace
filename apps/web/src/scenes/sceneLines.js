@@ -109,7 +109,17 @@ export const chypreLines = (description) => {
   return { classic: first[0], opening: second[0], heart: second[1], base: third[0], deep: third[1], when: third[2] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines };
+// La rose (26 Dec 2026): a Javanese rose still giving up its nectar; sweet and a little tart like honey, the rose bees love;
+// not a tidy perfumer's rose but one just cut, wet and green at the stem; the musk that keeps it on skin, by the bottle.
+export const roseLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 2 || second.length !== 1 || third.length !== 1) return null;
+  return { nectar: first[0], honey: first[1], cut: second[0], musk: third[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
