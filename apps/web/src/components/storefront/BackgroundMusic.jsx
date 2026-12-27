@@ -31,20 +31,25 @@ const BackgroundMusic = () => {
 
   const send = (func, args = []) => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
 
-  // Timed by the clock, not by tick count, so a busy page (a designed perfume page loading) cannot stretch it.
   // The ear hears loudness, not the volume number: a straight 30→0 still sounds loud at 15 and then cuts out
-  // (Dekito, 27 Dec 2026: "berhentinya delay"). Fading the cube root makes the drop sound even.
+  // (Dekito, 27 Dec 2026: "berhentinya delay"). Fading the cube root makes the drop sound even. The player
+  // takes fractions, so every tick moves a little instead of whole steps (2→1→0 was heard as steps).
+  // A tick counts at most 50 ms: when a heavy page holds the main thread, the fade waits for it and goes on
+  // smoothly instead of jumping to the end (an audible cut: "kadang terputus").
   const fadeTo = (target, ms, then) => {
     clearInterval(fadeRef.current);
     const from = Math.cbrt(volumeRef.current);
     const to = Math.cbrt(target);
-    const startedAt = performance.now();
+    let progress = 0;
+    let last = performance.now();
     fadeRef.current = setInterval(() => {
-      const progress = Math.min(1, (performance.now() - startedAt) / ms);
+      const now = performance.now();
+      progress = Math.min(1, progress + Math.min(now - last, 50) / ms);
+      last = now;
       volumeRef.current = (from + (to - from) * progress) ** 3;
-      send('setVolume', [Math.round(volumeRef.current)]);
+      send('setVolume', [Math.round(volumeRef.current * 100) / 100]);
       if (progress === 1) { clearInterval(fadeRef.current); then?.(); }
-    }, 40);
+    }, 25);
   };
 
   const start = () => {
