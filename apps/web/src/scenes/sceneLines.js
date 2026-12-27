@@ -147,7 +147,22 @@ export const vetiverLines = (description) => {
   return { tribute: first[0], lime: turn[1], earth: turn[2], amber: second[1], clean: third[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines };
+// J'adore la Vanille (26 Dec 2026): a tribute to vanilla; not a cake's sweet vanilla, but old vanilla; dark, resinous, with
+// frankincense and sandalwood, until it smells of something burning slowly in a closed room; the sweetness held back, on cream.
+export const vanilleLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1) return null;
+  // "Bukan vanila manis seperti kue, tapi vanila yang tua." / "Not the sweet vanilla of a cake, but old vanilla."
+  const turn = second[0].match(/^(.*?,)\s+((?:tapi|but)\s.+)$/i);
+  // "… nada cendana sampai terasa seperti …" / "… a sandalwood note until it smells like …"
+  const slow = second[1].match(/^(.+?)\s+((?:sampai|until)\s.+)$/i);
+  if (!turn || !slow) return null;
+  return { tribute: first[0], cake: turn[1], old: turn[2], dark: slow[1], burn: slow[2], held: third[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
