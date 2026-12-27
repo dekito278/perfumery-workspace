@@ -11,8 +11,8 @@ import { musicAllowedOn } from '@/utils/musicPages.js';
 // floating pill shows what is playing and pauses it; a pause is remembered for the visit.
 export const MUSIC_VIDEO_ID = 'fpGOOJidaXo';
 const TARGET_VOLUME = 30; // of 100
-const FADE_IN_MS = 6000;
-const FADE_OUT_MS = 2500;
+const FADE_IN_MS = 5000;
+const FADE_OUT_MS = 1200;
 const OFF_KEY = 'solivagant.music.off';
 
 const BackgroundMusic = () => {
@@ -31,14 +31,20 @@ const BackgroundMusic = () => {
 
   const send = (func, args = []) => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
 
+  // Timed by the clock, not by tick count, so a busy page (a designed perfume page loading) cannot stretch it.
+  // The ear hears loudness, not the volume number: a straight 30→0 still sounds loud at 15 and then cuts out
+  // (Dekito, 27 Dec 2026: "berhentinya delay"). Fading the cube root makes the drop sound even.
   const fadeTo = (target, ms, then) => {
     clearInterval(fadeRef.current);
-    const steps = Math.max(1, Math.abs(target - volumeRef.current));
+    const from = Math.cbrt(volumeRef.current);
+    const to = Math.cbrt(target);
+    const startedAt = performance.now();
     fadeRef.current = setInterval(() => {
-      volumeRef.current += Math.sign(target - volumeRef.current);
-      send('setVolume', [volumeRef.current]);
-      if (volumeRef.current === target) { clearInterval(fadeRef.current); then?.(); }
-    }, ms / steps);
+      const progress = Math.min(1, (performance.now() - startedAt) / ms);
+      volumeRef.current = (from + (to - from) * progress) ** 3;
+      send('setVolume', [Math.round(volumeRef.current)]);
+      if (progress === 1) { clearInterval(fadeRef.current); then?.(); }
+    }, 40);
   };
 
   const start = () => {
@@ -60,7 +66,7 @@ const BackgroundMusic = () => {
     if (!mounted) return;
     if (allowed && intent === 'playing') { send('playVideo'); fadeTo(TARGET_VOLUME, FADE_IN_MS); }
     else if (allowed && intent === 'waiting') send('playVideo'); // still muted
-    else fadeTo(0, intent === 'playing' ? FADE_OUT_MS : 1200, () => send('pauseVideo'));
+    else fadeTo(0, intent === 'playing' ? FADE_OUT_MS : 800, () => send('pauseVideo'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allowed, intent, mounted]);
 
@@ -104,7 +110,7 @@ const BackgroundMusic = () => {
   const playing = intent === 'playing';
 
   return (
-    <div data-background-music aria-hidden={!allowed || undefined} className={`${allowed ? '' : 'pointer-events-none opacity-0'} fixed bottom-4 left-4 z-40 flex max-w-[min(18rem,calc(100vw-2rem))] items-center gap-2 rounded-full border border-white/15 bg-black/70 py-1.5 pl-1.5 pr-3.5 text-[11px] text-white/85 shadow-lg backdrop-blur transition-opacity duration-700`}>
+    <div data-background-music aria-hidden={!allowed || undefined} className={`bgm${allowed ? ' is-shown' : ''}${playing ? ' is-playing' : ''}`}>
       <iframe
         ref={frameRef}
         src={src}
@@ -112,20 +118,17 @@ const BackgroundMusic = () => {
         allow="autoplay; encrypted-media"
         tabIndex={-1}
         aria-hidden="true"
-        className="pointer-events-none absolute h-px w-px opacity-0"
+        className="bgm__frame"
         onLoad={() => frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening' }), '*')}
       />
-      <button
-        type="button"
-        onClick={playing ? pause : start}
-        aria-label={playing ? t('music.pause') : t('music.play')}
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20"
-      >
-        {playing ? <Pause className="h-3.5 w-3.5" aria-hidden="true" /> : <Play className="h-3.5 w-3.5" aria-hidden="true" />}
+      <button type="button" className="bgm__btn" onClick={playing ? pause : start} aria-label={playing ? t('music.pause') : t('music.play')}>
+        <span className="bgm__bars" aria-hidden="true"><i /><i /><i /><i /></span>
+        <Play className="bgm__play" aria-hidden="true" />
+        <Pause className="bgm__pause" aria-hidden="true" />
       </button>
-      <span className="min-w-0 truncate" aria-live="polite">
-        <span className="text-white/50">{playing ? t('music.playing') : t('music.idle')}</span>
-        {title ? ` · ${title}` : ''}
+      <span className="bgm__text" aria-live="polite">
+        <span className="bgm__label">{playing ? t('music.playing') : t('music.idle')}</span>
+        {title ? <span className="bgm__title">{title}</span> : null}
       </span>
     </div>
   );
