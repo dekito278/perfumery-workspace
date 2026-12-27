@@ -391,7 +391,7 @@ export const MESSAGES = {
     // /terms and /privacy (26 Dec 2026). Returns, payment and shipping reuse help.*; see data/legalPages.js.
     'nav.terms': "Syarat & Ketentuan",
     'nav.privacy': "Kebijakan Privasi",
-    'legal.updated': "Berlaku sejak 26 Desember 2026",
+    'legal.updated': "Berlaku sejak 28 Desember 2026",
     'legal.agree': "Dengan memesan, kamu setuju dengan",
     'legal.and': "dan",
     'legal.whoTitle': "Siapa kami",
@@ -444,7 +444,6 @@ export const MESSAGES = {
     'privacy.changes': "Kalau isi halaman ini berubah, tanggal di atas ikut berubah.",
     'privacy.contact': "Mau tanya soal datamu, atau minta dihapus? Kirim pesan ke kami.",
     'privacy.shareRates': "Kurs harian dimuat dari layanan publik yang melihat alamat IP-mu, tapi tidak tahu apa pun soal pesananmu.",
-    'privacy.shareMusic': "Musik latar toko diputar dari YouTube (versi tanpa cookie iklan), jadi YouTube melihat alamat IP-mu, tapi tidak melihat isi halaman atau pesananmu.",
     'privacy.rightsAbroad': "Kalau kamu tinggal di Uni Eropa atau Inggris, kamu juga bisa keberatan atas pemakaian datamu, meminta salinannya, dan mengadu ke otoritas perlindungan data setempat.",
     'pdp.released': 'Rilis {year}',
     'journal.indonesianOnly': 'Catatan dari meja kerja kami ini ditulis dalam bahasa Indonesia.',
@@ -530,7 +529,6 @@ export const MESSAGES = {
     'music.idle': 'Putar musik',
     'music.play': 'Putar musik',
     'music.pause': 'Jeda musik',
-    'music.frameTitle': 'Musik latar',
     'home.collabMessage': 'Halo SOLIVAGANT, saya tertarik berkolaborasi.',
 
     'cart.tab': 'Keranjang - SOLIVAGANT',
@@ -1769,7 +1767,7 @@ export const MESSAGES = {
     // /terms and /privacy (26 Dec 2026). Returns, payment and shipping reuse help.*; see data/legalPages.js.
     'nav.terms': "Terms & Conditions",
     'nav.privacy': "Privacy Policy",
-    'legal.updated': "In effect since 26 December 2026",
+    'legal.updated': "In effect since 28 December 2026",
     'legal.agree': "By placing an order you agree to our",
     'legal.and': "and",
     'legal.whoTitle': "Who we are",
@@ -1813,7 +1811,6 @@ export const MESSAGES = {
     'privacy.shareGoogle': "Google handles signing in with a Google account. The fonts on this site also load from Google, so Google sees your IP address.",
     'privacy.shareChat': "We use WhatsApp to chat with you. When an order comes in, we get an alert in a messaging app with your name, contact and order total.",
     'privacy.shareRates': "The daily exchange rates load from a public service, which sees your IP address and nothing about your order.",
-    'privacy.shareMusic': "The shop's background music plays from YouTube (its version without ad cookies), so YouTube sees your IP address, but not what is on the page or in your order.",
     'privacy.cookiesTitle': "Cookies & browser storage",
     'privacy.cookies': "There are only small cookies for which shop you see, such as a two-letter country code. There are no advertising cookies.",
     'privacy.storage': "Your cart, a form you have not finished, and your sign-in are kept in your own browser. You can clear them at any time in the browser settings.",
@@ -1903,7 +1900,6 @@ export const MESSAGES = {
     'music.idle': 'Play music',
     'music.play': 'Play music',
     'music.pause': 'Pause music',
-    'music.frameTitle': 'Background music',
     'home.collabMessage': 'Hello SOLIVAGANT, I am interested in collaborating.',
 
     'cart.tab': 'Cart - SOLIVAGANT',
