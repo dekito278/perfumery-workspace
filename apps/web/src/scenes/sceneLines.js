@@ -99,7 +99,17 @@ export const wongkaLines = (description) => {
   return { strange: first[0], waterfall: second[0], moment: third[0], zen: third[1], magic: third[2] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines };
+// Chypre Oud (26 Dec 2026): the classic chypre; its bright spicy opening; the flowers that follow; the chypre base; what
+// lies down there; the rainy afternoon and cool night it suits.
+export const chypreLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 3) return null;
+  return { classic: first[0], opening: second[0], heart: second[1], base: third[0], deep: third[1], when: third[2] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
