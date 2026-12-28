@@ -10,8 +10,8 @@ import { INSTALL_PROMPT_SCROLL_PX, recordVisit, shouldSurfaceInstallPrompt } fro
 const DISMISS_KEY = 'solivagant-pwa-install-dismissed-v2';
 const IOS_PROMPT_DELAY_MS = 9000;
 
-// The gate is one pure rule (mobileFirstScreen.js): not dismissed, not already installed, and EITHER a
-// second visit OR a real scroll on this one. A prompt on first paint spends the only ask.
+// The gate is one pure rule (mobileFirstScreen.js): not dismissed, not already installed, and a
+// second visit (Dekito, 29 Dec 2026; a first-visit scroll no longer counts). A prompt on first paint spends the only ask.
 const readDismissed = () => {
   try { return window.localStorage.getItem(DISMISS_KEY) === 'true'; } catch { return false; }
 };
