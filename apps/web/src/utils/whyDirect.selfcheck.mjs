@@ -9,6 +9,7 @@
 process.env.TZ = 'Asia/Jakarta';
 
 import assert from 'node:assert/strict';
+import { MEMBER_SAVING_UP_TO_PERCENT, WELCOME_VOUCHER_PERCENT } from './memberOffer.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -36,7 +37,12 @@ for (const region of ['id', 'en']) {
     const copy = MESSAGES[region][reason.titleKey] + MESSAGES[region][reason.bodyKey];
     assert.doesNotMatch(copy, /\d{9,}/, `${region}.${reason.key}: no phone number in the copy — the number has one source`);
     assert.doesNotMatch(copy, /shopee|tokopedia|lazada|tiktok shop/i, `${region}.${reason.key}: never name a marketplace`);
-    assert.doesNotMatch(copy, /\d+\s*%|\d+ ?persen|termurah|cheapest/i, `${region}.${reason.key}: never a number, never a superlative`);
+    // Except the member card's own two figures (Dekito, 29 Dec 2026: "Member hemat sampai 20%", the 5%
+    // welcome code). They come from utils/memberOffer.js and welcomeVoucher.selfcheck ties the words to it.
+    const offered = reason.key === 'member'
+      ? copy.split(`${MEMBER_SAVING_UP_TO_PERCENT}%`).join('').split(`${WELCOME_VOUCHER_PERCENT}%`).join('')
+      : copy;
+    assert.doesNotMatch(offered, /\d+\s*%|\d+ ?persen|termurah|cheapest/i, `${region}.${reason.key}: never a number, never a superlative`);
   }
 }
 

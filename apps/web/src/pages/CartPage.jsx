@@ -13,6 +13,7 @@ import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
 import { useAppliedVoucher } from '@/hooks/useAppliedVoucher.js';
+import { WELCOME_VOUCHER_CODE } from '@/utils/memberOffer.js';
 import { useCart } from '@/hooks/useCart.js';
 import { useMemberPrices, useStorefrontProducts, useTierPrices } from '@/hooks/useStorefrontProducts.js';
 import { memberSavingForCart, shouldOfferMemberPrice } from '@/utils/memberPriceNudge.js';
@@ -252,6 +253,15 @@ const CartPage = () => {
                       <div className="flex flex-col gap-1.5 border border-ng-bone/20 p-4 text-sm">
                         <span>{t('price.memberHint')}</span>
                         <MemberAskLink labelKey="why.member.cta" withIcon className="ng-link ng-mono inline-flex min-h-[44px] items-center gap-2 underline underline-offset-4" />
+                        {/* The welcome code, one tap from the total it changes (Dekito, 29 Dec 2026). */}
+                        {voucher.appliedVoucher ? null : (
+                          <>
+                            <span className="mt-2 text-ng-sand">{t('price.welcomeHint')}</span>
+                            <button type="button" className="ng-btn ng-btn--ghost self-start" onClick={() => voucher.applyVoucher(WELCOME_VOUCHER_CODE)} disabled={voucher.loading}>
+                              {t('price.welcomeUse')}
+                            </button>
+                          </>
+                        )}
                       </div>
                     ) : null}
 

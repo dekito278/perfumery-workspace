@@ -135,7 +135,8 @@ assert.match(note, /memberPrice < price/, 'the nudge must require the member pri
 // Said, never priced (Dekito, 12 Nov 2026): the member price depends on the community code.
 assert.doesNotMatch(note, /formatRupiah\(memberPrice|price - memberPrice/, 'no member NUMBER is shown to a non-member');
 assert.match(note, /t\('price\.memberHint'\)/);
-for (const language of ['id', 'en']) assert.doesNotMatch(MESSAGES[language]['price.memberHint'], /\{|Rp|\d/, `${language} hint carries no number`);
+// A percentage may be said (Dekito, 29 Dec 2026: "Member hemat sampai 20%"), a member PRICE never.
+for (const language of ['id', 'en']) assert.doesNotMatch(MESSAGES[language]['price.memberHint'], /\{|Rp|\d{3}/, `${language} hint carries no price`);
 // The wording moved into the message file when the storefront learned English. What must still hold is
 // that the way in is offered at all, in BOTH languages — a number with no button is a tease.
 // Since 10 Nov 2026 the way in is the account page, not a sign-in button: signing in alone no longer gives

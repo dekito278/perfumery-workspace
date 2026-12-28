@@ -62,6 +62,7 @@ const PriceNote = ({ product, variant = null, className = '' }) => {
         {/* Said, not priced (Dekito, 12 Nov 2026): the member price depends on the community code. */}
         <span>{t('price.memberHint')}</span>
         <MemberAskLink className="inline-flex min-h-[44px] items-center font-bold normal-case tracking-normal underline underline-offset-2" />
+        <span className="basis-full font-normal text-ng-sand">{t('price.welcomeHint')}</span>
       </p>
     );
   }
