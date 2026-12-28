@@ -288,6 +288,10 @@ const HomePage = () => {
             </div>
           </section>
 
+          {/* ── Why buy here — right under the bottles, so the member price and the welcome code are met
+              before the long scroll (Dekito, 29 Dec 2026; it sat seventh, around the 8th phone screen) ── */}
+          <WhyBuyDirect />
+
           {/* ── Explore by mood — right under the bottles, for a buyer who does not know which yet (26 Nov 2026) ── */}
           <section className="ng-section" aria-labelledby="home-mood-title" data-reveal>
             <div className="ng-container flex flex-col gap-12">
@@ -347,9 +351,6 @@ const HomePage = () => {
               </div>
             </section>
           ) : null}
-
-          {/* ── Why buy here ── */}
-          <WhyBuyDirect />
 
           {/* ── Bespoke and collaboration ── */}
           <section className="ng-section ng-collab" aria-labelledby="home-collab-title" data-reveal>

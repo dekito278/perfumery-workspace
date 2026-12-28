@@ -26,14 +26,15 @@ const WhyBuyDirect = () => {
       data-reveal
       aria-labelledby="why-direct-title"
     >
-      <div className="ng-container flex flex-col gap-14">
+      <div className="ng-container flex flex-col gap-8 md:gap-14">
         <div className="flex max-w-[980px] flex-col gap-3.5">
           <p className="ng-mono m-0 text-ng-ash">{t('why.eyebrow')}</p>
           <h2 id="why-direct-title" className="ng-display ng-h2">{t('why.heading')}</h2>
         </div>
-        <div className="ng-why">
+        {/* A swipe row on a phone (naskah.css); the label names it for a screen reader moving through it. */}
+        <div className="ng-why" role="list" aria-label={t('why.heading')}>
           {reasons.map((reason, index) => (
-            <article key={reason.key} className="ng-why__card">
+            <article key={reason.key} className="ng-why__card" role="listitem">
               <p className="ng-mono m-0 text-ng-ember">{ROMAN[index] || index + 1}</p>
               <h3 className="m-0 font-ng-display text-[28px] font-normal leading-tight md:text-[30px]">{t(reason.titleKey)}</h3>
               <p className="m-0 text-[15px] leading-relaxed text-ng-dust">{t(reason.bodyKey)}</p>
