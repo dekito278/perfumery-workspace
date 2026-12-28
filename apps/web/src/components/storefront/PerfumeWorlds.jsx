@@ -26,6 +26,7 @@ export const WORLD_FRAMES = {
   'ambar-segara': 140,
   'aquilaria-tuberosa': 140,
   'la-tulipe': 140,
+  'l-iris': 120,
 };
 
 export const worldFrameSrc = (slug) => `/brand/scenes/${slug}/j/${String(WORLD_FRAMES[slug]).padStart(3, '0')}.webp`;
