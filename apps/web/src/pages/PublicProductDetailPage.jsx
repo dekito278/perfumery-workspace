@@ -1,6 +1,6 @@
 import { useOverseasPrice } from '@/hooks/useOverseasPrice.js';
 import { quotedInternationalPrice } from '@/utils/overseasEnquiry.js';
-import { cardLabels } from '@/utils/productBadge.js';
+import { cardLabels, isReserveProduct } from '@/utils/productBadge.js';
 import CardPrice from '@/components/storefront/CardPrice.jsx';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { isDiscoverySet, setContents, setSizeLabel } from '@/utils/discoverySet.js';
@@ -388,6 +388,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
                     <NameTag className="ng-display text-[clamp(38px,12vw,56px)] font-normal [overflow-wrap:anywhere] md:text-[clamp(56px,6.5vw,88px)]">{named.name}</NameTag>
                     {named.script ? <p className="m-0 mt-2.5 font-ng-java text-[28px] text-ng-ash">{named.script}</p> : null}
                     {taglineFor(product, region) ? <p className="m-0 mt-3 text-[17px] leading-snug text-ng-sand">{taglineFor(product, region)}</p> : null}
+                    {isReserveProduct(product) ? <p className="m-0 mt-2 text-[14px] leading-snug text-ng-ash">{t('pdp.priveNote')}</p> : null}
                   </div>
 
                   <div className="flex flex-col gap-3 border-y border-ng-bone/15 py-5">
