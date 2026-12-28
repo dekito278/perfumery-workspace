@@ -725,7 +725,7 @@ const MobileProductForm = ({ product = null, onSaved, backTo = '' }) => {
           <input type="checkbox" checked={Boolean(form.reserve)} onChange={(event) => updateField('reserve', event.target.checked)} className="mt-0.5" />
           <span>
             <span className="block">Lini PRIVE</span>
-            <span className="mt-0.5 block text-[10px] font-semibold opacity-75">Label PRIVE untuk bahan alami yang langka.</span>
+            <span className="mt-0.5 block text-[10px] font-semibold opacity-75">Label PRIVE: bahan langka, heavy on natural (bukan 100% alami).</span>
           </span>
         </label>
         <TestimonialsField value={form.testimonials} onChange={(next) => updateField('testimonials', next)} mobile />

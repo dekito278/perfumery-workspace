@@ -19,7 +19,8 @@ const LIMITED = 'limited';
  * until then, and the column and the code still say `reserve`.
  *
  * LIMITED says how rare something is. RESERVE (added 2026-10-24) is the name of a line — Dekito's own
- * words: "jalan kecil yang aku buka buat bahan-bahan alami yang langka". Neither answers "what does
+ * words: "jalan kecil yang aku buka buat bahan-bahan alami yang langka" — heavy on natural, never "100%
+ * natural" (28 Dec 2026: there is a synthetic touch; say so plainly, never lead with it). Neither answers "what does
  * this smell like", so neither belongs in `category`, and both need the same three things: a badge on
  * the card, a pill that finds everything wearing it, and a column of its own.
  *
