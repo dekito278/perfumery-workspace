@@ -55,3 +55,16 @@ const reconcile = fs.readFileSync(new URL('./cartReconcile.js', import.meta.url)
 assert.match(reconcile, /retailPriceNumber:/, 'cart lines carry the retail price');
 
 console.log('welcomeVoucher selfcheck OK');
+
+// The words say what the code does: the figures on the page are the ones validateVoucher applies.
+const { MESSAGES } = await import('../i18n/messages.js');
+const { WELCOME_VOUCHER_PERCENT, MEMBER_SAVING_UP_TO_PERCENT } = await import('./memberOffer.js');
+for (const key of ['price.welcomeHint', 'why.member.body', 'help.member']) {
+  assert.ok(MESSAGES.id[key].includes(WELCOME_VOUCHER_CODE) && MESSAGES.id[key].includes(`${WELCOME_VOUCHER_PERCENT}%`), `${key} names the code and its percent`);
+}
+for (const key of ['price.memberHint', 'why.member.body']) {
+  assert.ok(MESSAGES.id[key].includes(`${MEMBER_SAVING_UP_TO_PERCENT}%`), `${key} says member saves up to ${MEMBER_SAVING_UP_TO_PERCENT}%`);
+}
+const cart = fs.readFileSync(new URL('../pages/CartPage.jsx', import.meta.url), 'utf8');
+assert.match(cart, /voucher\.applyVoucher\(WELCOME_VOUCHER_CODE\)/, 'the cart applies the welcome code in one tap');
+console.log('welcomeVoucher copy OK');

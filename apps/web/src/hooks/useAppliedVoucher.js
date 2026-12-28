@@ -154,9 +154,11 @@ export const useAppliedVoucher = (subtotal = 0, items = []) => {
     return true;
   };
 
-  const applyVoucher = async () => {
-    const nextCode = normalizeVoucherCode(inputCode);
+  // A code may be handed in (the cart's "Pakai kode ini" for the welcome code); a click event is not one.
+  const applyVoucher = async (codeArg) => {
+    const nextCode = normalizeVoucherCode(typeof codeArg === 'string' ? codeArg : inputCode);
     setCheckedCode(nextCode);
+    setInputCode(nextCode);
     setLoading(true);
     setMemberJoined(false);
     try {

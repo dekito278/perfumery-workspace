@@ -57,7 +57,7 @@ assert.match(hook, /const codeRefused = Boolean\(unappliedCode\) && unappliedCod
 assert.match(hook, /const visibleMessage = memberJoined \|\| \(typedCode && typedCode === checkedCode\) \? message : '';/,
   'a message must leave when the field no longer holds the code it answered');
 assert.match(hook, /message: visibleMessage,/);
-assert.match(hook, /const nextCode = normalizeVoucherCode\(inputCode\);\s*setCheckedCode\(nextCode\);/);
+assert.match(hook, /const nextCode = normalizeVoucherCode\((?:typeof codeArg === 'string' \? codeArg : )?inputCode\);\s*setCheckedCode\(nextCode\);/);
 const visible = (memberJoined, typed, checked, message) => (memberJoined || (typed && typed === checked) ? message : '');
 assert.equal(visible(false, '', 'AUDITFAKE', 'bukan voucher'), '', 'cleared field, refusal gone');
 assert.equal(visible(false, 'LAIN', 'AUDITFAKE', 'bukan voucher'), '', 'another code, refusal gone');
