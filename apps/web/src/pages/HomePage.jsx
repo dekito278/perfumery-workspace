@@ -10,6 +10,7 @@ import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import WhyBuyDirect from '@/components/storefront/WhyBuyDirect.jsx';
 import PerfumeWorlds from '@/components/storefront/PerfumeWorlds.jsx';
+import HomeReviews from '@/components/storefront/HomeReviews.jsx';
 import { buildWhatsAppCheckoutUrl } from '@/services/cartService.js';
 import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
@@ -295,6 +296,9 @@ const HomePage = () => {
           {/* ── Why buy here — right under the bottles, so the member price and the welcome code are met
               before the long scroll (Dekito, 29 Dec 2026; it sat seventh, around the 8th phone screen) ── */}
           <WhyBuyDirect />
+
+          {/* ── Published buyer reviews, only once there are any ── */}
+          <HomeReviews />
 
           {/* ── Explore by mood — right under the bottles, for a buyer who does not know which yet (26 Nov 2026) ── */}
           <section className="ng-section" aria-labelledby="home-mood-title" data-reveal>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { productCopyFor } from '@/utils/productCopy.js';
 import { sceneLinesFor } from '@/scenes/sceneLines.js';
+import { splitScriptName } from '@/utils/scriptName.js';
 
 // "Masuk ke dunianya" (Dekito, 29 Dec 2026): a door from the home page into each perfume that has a page
 // of its own design. One still from that page's own rendered film, chosen by eye, at the size the film
@@ -28,13 +29,17 @@ export const WORLD_FRAMES = {
   'la-tulipe': 140,
 };
 
+// True when this perfume's page opens with its designed scene in this shop's language — the product page's
+// own test. The home doors and the catalogue mark both ask it, so neither points at an ordinary page.
+export const hasWorld = (product, region) => (
+  WORLD_FRAMES[product?.slug] !== undefined && Boolean(sceneLinesFor(product.slug, productCopyFor(product, region).description))
+);
+
 export const worldFrameSrc = (slug) => `/brand/scenes/${slug}/j/${String(WORLD_FRAMES[slug]).padStart(3, '0')}.webp`;
 
 const PerfumeWorlds = ({ products = [] }) => {
   const { t, region } = useTranslate();
-  const worlds = products.filter((product) => (
-    WORLD_FRAMES[product?.slug] !== undefined && sceneLinesFor(product.slug, productCopyFor(product, region).description)
-  ));
+  const worlds = products.filter((product) => hasWorld(product, region));
   if (!worlds.length) return null;
 
   return (
@@ -50,7 +55,8 @@ const PerfumeWorlds = ({ products = [] }) => {
             <li key={product.slug}>
               <Link to={`/catalog/${product.slug}`} className="ng-world">
                 <img src={worldFrameSrc(product.slug)} alt="" width="540" height="1172" loading="lazy" decoding="async" className="ng-world__image" />
-                <span className="ng-world__name font-ng-display">{product.name}</span>
+                {/* The Latin name only: Ayang-ayang's Javanese script line belongs to its own page. */}
+                <span className="ng-world__name font-ng-display">{splitScriptName(product.name).name}</span>
               </Link>
             </li>
           ))}
