@@ -72,6 +72,7 @@ const DESIGNED_OPENINGS = {
   'vanille-planifolia': lazy(() => import('@/scenes/vanille-planifolia/PlanifoliaScene.jsx')),
   'ambar-segara': lazy(() => import('@/scenes/ambar-segara/AmbarScene.jsx')),
   'aquilaria-tuberosa': lazy(() => import('@/scenes/aquilaria-tuberosa/AquilariaScene.jsx')),
+  'la-tulipe': lazy(() => import('@/scenes/la-tulipe/TulipeScene.jsx')),
 };
 
 

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+import { tulipeLines, aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -180,7 +180,17 @@ for (const text of [AQ_ID, AQ_EN]) {
 }
 for (const other of [LA_ID, PS_ID, PA_ID, CO_ID, JV_ID]) assert.equal(aquilariaLines(other), null, "another perfume's shape is not read as Aquilaria tuberosa's");
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)]];
+// La tulipe (26 Dec 2026): the tribute; a shadow, not a recording; muguet and the cold petal; musk; its silence.
+const TU_ID = "Sebuah penghargaan untuk bunga tulip.\n\nTulip hampir tidak punya wangi yang bisa ditangkap, jadi ini bukan rekaman, tapi bayangan. Muguet yang bening di awal, kelopak tulip yang dingin dan sedikit hijau di tengah, lalu musk yang lembut menutup.\n\nAroma tentang bunga yang cantiknya justru karena diam.";
+const TU_EN = "A tribute to the tulip.\n\nA tulip has almost no scent to capture, so this is not a recording but a shadow of one: clear muguet at the opening, the cold, faintly green flesh of the petal in the middle, then a soft musk to close.\n\nA scent about a flower whose beauty is exactly its silence.";
+for (const text of [TU_ID, TU_EN]) {
+  const lines = tulipeLines(text);
+  assert.ok(lines, "La tulipe's description gives its lines");
+  assert.equal(Object.values(lines).join(' ').replace(/\s+/g, ' '), text.replace(/\s+/g, ' '), "every word of La tulipe's description, in order");
+}
+for (const other of [CO_ID, LR_ID, WK_ID, PS_ID, JV_ID, JL_ID]) assert.equal(tulipeLines(other), null, "another perfume's shape is not read as La tulipe's");
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)], ['la-tulipe', tulipeLines(TU_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -190,10 +200,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx'], ['la-tulipe', 'TulipeScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice|justru karena diam|exactly its silence/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
