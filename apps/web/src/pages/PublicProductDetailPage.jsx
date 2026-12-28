@@ -74,6 +74,7 @@ const DESIGNED_OPENINGS = {
   'aquilaria-tuberosa': lazy(() => import('@/scenes/aquilaria-tuberosa/AquilariaScene.jsx')),
   'la-tulipe': lazy(() => import('@/scenes/la-tulipe/TulipeScene.jsx')),
   'l-iris': lazy(() => import('@/scenes/l-iris/IrisScene.jsx')),
+  'animal-farm': lazy(() => import('@/scenes/animal-farm/FarmScene.jsx')),
 };
 
 
