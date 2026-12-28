@@ -73,6 +73,7 @@ const DESIGNED_OPENINGS = {
   'ambar-segara': lazy(() => import('@/scenes/ambar-segara/AmbarScene.jsx')),
   'aquilaria-tuberosa': lazy(() => import('@/scenes/aquilaria-tuberosa/AquilariaScene.jsx')),
   'la-tulipe': lazy(() => import('@/scenes/la-tulipe/TulipeScene.jsx')),
+  'l-iris': lazy(() => import('@/scenes/l-iris/IrisScene.jsx')),
 };
 
 

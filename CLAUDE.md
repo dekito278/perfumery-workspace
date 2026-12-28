@@ -116,6 +116,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   smoke rising to wrap the glowing flowers → cream and the bottle (`1-depan`). Music: plucked lute, Hijaz-like mode, drone.
   La tulipe (27 Dec 2026): a cold silent morning, one pale tulip alone, lily-of-the-valley and dew below, the camera circling
   slowly → cream; no bottle yet (label card only; it joins once he sends a photo). Music: sparse celesta and high strings.
+  L'iris (27 Dec 2026): a pale iris in cold light, down to its rhizome and a rack of rhizomes drying, a powder box with the lid
+  lifted and powder rising, small violets, warm white suede → cream and the bottle (`1-depan`). Music: reed, plucked strings.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed

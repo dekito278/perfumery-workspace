@@ -222,7 +222,18 @@ export const tulipeLines = (description) => {
   return { tribute: first[0], shadow, petal: close[1], musk: close[2], silence: third[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines };
+// L'iris (26 Dec 2026): the scent comes from the root, not the flower; dried and kept for years; it opens like a powder box;
+// iris pallida with violet; slowly white suede; soft and warm like a worn glove; vanilla, sandalwood and musk stay; a scent
+// that does not ask to be noticed, by the bottle.
+export const irisLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 5) return null;
+  const [first, second, third, fourth, fifth] = paragraphs.map(sentences);
+  if (first.length !== 2 || second.length !== 2 || third.length !== 2 || fourth.length !== 1 || fifth.length !== 1) return null;
+  return { root: first[0], dried: first[1], powder: second[0], pallida: second[1], suede: third[0], glove: third[1], stay: fourth[0], quiet: fifth[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
