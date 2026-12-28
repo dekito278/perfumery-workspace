@@ -17,4 +17,6 @@ for (const [slug, frame] of Object.entries(frames)) {
 const home = fs.readFileSync(new URL('../../pages/HomePage.jsx', import.meta.url), 'utf8');
 assert.match(home, /<PerfumeWorlds products=\{publicCatalog\} \/>/, 'the home page shows the doors');
 assert.match(src, /sceneLinesFor\(product\.slug, productCopyFor\(product, region\)\.description\)/, 'a door only where the designed page really opens');
+const catalog = fs.readFileSync(new URL('../../pages/CatalogPage.jsx', import.meta.url), 'utf8');
+assert.match(catalog, /hasWorld\(product, region\)/, 'the catalogue marks the same perfumes (Dekito, 29 Dec 2026)');
 console.log('perfumeWorlds selfcheck OK');
