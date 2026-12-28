@@ -1,5 +1,6 @@
 /* Journey pages: from the perfume's night to cream. Everything is under .jr (and the shared .mk-day), so no other page changes.
    Each perfume gives its colours here, as RGB triplets: the night, the shade behind words, the glow and the ink. */
+.jr--aquilaria-tuberosa { --jr-night: 6 10 22; --jr-shade: 4 6 14; --jr-glow: 220 228 255; --jr-ink: 248 250 255; }
 .jr--ambar-segara { --jr-night: 6 26 40; --jr-shade: 3 14 24; --jr-glow: 255 214 140; --jr-ink: 250 252 255; }
 .jr--ayang-ayang { --jr-night: 2 8 7; --jr-shade: 7 9 8; --jr-glow: 191 243 226; --jr-ink: 238 248 243; }
 .jr--lintang-asmoro { --jr-night: 5 7 20; --jr-shade: 8 9 20; --jr-glow: 214 222 255; --jr-ink: 244 245 252; }
