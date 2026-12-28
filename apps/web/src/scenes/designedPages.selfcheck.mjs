@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { tulipeLines, aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+import { irisLines, tulipeLines, aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -190,7 +190,17 @@ for (const text of [TU_ID, TU_EN]) {
 }
 for (const other of [CO_ID, LR_ID, WK_ID, PS_ID, JV_ID, JL_ID]) assert.equal(tulipeLines(other), null, "another perfume's shape is not read as La tulipe's");
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)], ['la-tulipe', tulipeLines(TU_ID)]];
+// L'iris (26 Dec 2026): from the root; dried for years; a powder box; pallida and violet; white suede; a worn glove; what stays; quiet.
+const IR_ID = "Wangi iris tidak datang dari bunganya, tapi dari akarnya. Akar itu dikeringkan dan disimpan bertahun-tahun dulu, baru keluar wanginya.\n\nL'iris dibuka bersih, seperti bedak yang baru dibuka tutupnya. Di tengah ada iris pallida yang dingin dan halus, ditemani violet.\n\nLama-lama jadi suede putih. Lembut dan hangat, seperti bagian dalam sarung tangan yang sering dipakai.\n\nVanila, cendana, dan musk yang paling lama tinggal di kulit.\n\nWangi yang nggak minta diperhatiin.";
+const IR_EN = "The scent of iris does not come from the flower but from the root. The root is dried and kept for years before it gives anything up.\n\nL'iris opens clean, like a powder box with the lid just lifted. In the middle is iris pallida, cool and fine, with violet beside it.\n\nSlowly it turns to white suede. Soft and warm, like the inside of a glove that has been worn often.\n\nVanilla, sandalwood and musk stay longest on the skin.\n\nA scent that does not ask to be noticed.";
+for (const text of [IR_ID, IR_EN]) {
+  const lines = irisLines(text);
+  assert.ok(lines, "L'iris's description gives its lines");
+  assert.equal(Object.values(lines).join(' ').replace(/\s+/g, ' '), text.replace(/\s+/g, ' '), "every word of L'iris's description, in order");
+}
+for (const other of [SU_ID, LA_ID, PS_ID, CO_ID, JV_ID]) assert.equal(irisLines(other), null, "another perfume's shape is not read as L'iris's");
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)], ['la-tulipe', tulipeLines(TU_ID)], ['l-iris', irisLines(IR_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -200,10 +210,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx'], ['la-tulipe', 'TulipeScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx'], ['la-tulipe', 'TulipeScene.jsx'], ['l-iris', 'IrisScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice|justru karena diam|exactly its silence/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice|justru karena diam|exactly its silence|minta diperhatiin|ask to be noticed/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);
