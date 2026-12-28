@@ -27,7 +27,7 @@ assert.equal(isMobileCommercePath('/mobile/catalogue-x'), false, 'prefix match m
 // --- 2. When the install prompt may appear ---------------------------------------------------------------
 assert.equal(shouldSurfaceInstallPrompt({ visits: 1, scrolledPx: 0 }), false, 'first visit, no scroll: not yet — this is the case that used to fire');
 assert.equal(shouldSurfaceInstallPrompt({ visits: 2, scrolledPx: 0 }), true, 'second visit: they came back');
-assert.equal(shouldSurfaceInstallPrompt({ visits: 1, scrolledPx: INSTALL_PROMPT_SCROLL_PX }), true, 'first visit but a real scroll: they are reading');
+assert.equal(shouldSurfaceInstallPrompt({ visits: 1, scrolledPx: INSTALL_PROMPT_SCROLL_PX * 10 }), false, 'first visit, however far they scroll: not yet (Dekito, 29 Dec 2026)');
 assert.equal(shouldSurfaceInstallPrompt({ visits: 1, scrolledPx: INSTALL_PROMPT_SCROLL_PX - 1 }), false, 'a nudge of the thumb is not a scroll');
 assert.equal(shouldSurfaceInstallPrompt({ visits: 9, scrolledPx: 9999, dismissed: true }), false, 'dismissed stays dismissed');
 assert.equal(shouldSurfaceInstallPrompt({ visits: 9, scrolledPx: 9999, standalone: true }), false, 'already installed: never');

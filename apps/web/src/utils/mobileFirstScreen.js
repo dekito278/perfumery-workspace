@@ -21,17 +21,18 @@ export const isMobileCommercePath = (pathname = '') => {
   return MOBILE_COMMERCE_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 };
 
-// Ask to install only once the visitor has shown they want to be here: a second visit, or having
-// scrolled a real distance on this one. A prompt on first paint is furniture that gets dismissed, and
+// Ask to install only once the visitor has shown they want to be here: a second visit. A prompt on first paint is furniture that gets dismissed, and
 // the dismissal is remembered — so an early ask does not just fail, it spends the only ask.
 export const INSTALL_PROMPT_MIN_VISITS = 2;
 export const INSTALL_PROMPT_SCROLL_PX = 600;
 
-export const shouldSurfaceInstallPrompt = ({ dismissed = false, standalone = false, visits = 0, scrolledPx = 0 } = {}) => {
+// scrolledPx is still passed by the prompt but no longer opens it.
+export const shouldSurfaceInstallPrompt = ({ dismissed = false, standalone = false, visits = 0 } = {}) => {
   if (dismissed || standalone) return false;
   const visitCount = Number(visits) || 0;
-  const scrolled = Number(scrolledPx) || 0;
-  return visitCount >= INSTALL_PROMPT_MIN_VISITS || scrolled >= INSTALL_PROMPT_SCROLL_PX;
+  // Second visit only (Dekito, 29 Dec 2026). A real scroll on the FIRST visit used to open it too, and
+  // on a phone the card then covered a third of the page a new visitor was still reading.
+  return visitCount >= INSTALL_PROMPT_MIN_VISITS;
 };
 
 // One visit per browser SESSION, counted across sessions in localStorage. Both storages are passed in so
