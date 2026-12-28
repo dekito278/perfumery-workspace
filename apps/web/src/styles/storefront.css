@@ -52,7 +52,7 @@
   --duration-fast: 180ms;
   --duration-normal: 320ms;
   --duration-slow: 600ms;
-  --duration-reveal: 900ms;
+  --duration-reveal: 600ms; /* was 900ms: a fade that long reads as an empty page on a fast scroll */
 
   min-height: 100vh;
   overflow-x: hidden;

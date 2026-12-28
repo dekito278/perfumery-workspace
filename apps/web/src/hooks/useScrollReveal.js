@@ -14,7 +14,10 @@ import { useCallback, useEffect, useState } from 'react';
  *     </div>
  *   </section>
  */
-export function useScrollReveal({ threshold = 0.12, rootMargin = '0px 0px -40px 0px' } = {}) {
+// Revealed just BEFORE it enters, not once 12% of it is on screen (Dekito, 29 Dec 2026). Home sections run
+// 900–2000 px tall on a phone, so "12% visible" meant up to 240 px of scrolling over an empty black screen,
+// and a quick flick showed a whole black screen until the fade caught up.
+export function useScrollReveal({ threshold = 0, rootMargin = '0px 0px 15% 0px' } = {}) {
   // A callback ref backed by state, not useRef. With useRef the effect ran once on mount and read
   // whatever was there — and a page that renders a loading branch first (PublicProductDetailPage does,
   // twice) had nothing there, so no observer was ever created. Every [data-reveal] on that page then
