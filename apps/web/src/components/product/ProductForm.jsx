@@ -647,13 +647,14 @@ const ProductForm = ({ product = null, onSaved, backTo = '' }) => {
               </span>
             </label>
             {/* Solivagant Reserve: a LINE, not a price tier and not a scent family — Dekito's own words,
-                "jalan kecil yang aku buka buat bahan-bahan alami yang langka". It behaves exactly like
-                LIMITED: badge on the card, and a pill that appears only once something wears it. */}
+                "jalan kecil yang aku buka buat bahan-bahan alami yang langka" — heavy on natural, not all-natural
+                (Dekito, 28 Dec 2026). It behaves exactly like LIMITED: badge on the card, and a pill that appears
+                only once something wears it. */}
             <label className="flex items-start gap-3 rounded-2xl border bg-stone-100 px-4 py-3 text-sm font-bold text-stone-800">
               <input type="checkbox" checked={Boolean(form.reserve)} onChange={(event) => updateField('reserve', event.target.checked)} className="mt-1" />
               <span>
                 <span className="block">Lini PRIVE</span>
-                <span className="mt-1 block text-xs font-semibold opacity-75">Label PRIVE untuk bahan alami yang langka.</span>
+                <span className="mt-1 block text-xs font-semibold opacity-75">Label PRIVE: bahan langka, heavy on natural (bukan 100% alami).</span>
               </span>
             </label>
           </div>
