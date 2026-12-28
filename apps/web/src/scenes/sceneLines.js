@@ -162,7 +162,22 @@ export const vanilleLines = (description) => {
   return { tribute: first[0], cake: turn[1], old: turn[2], dark: slow[1], burn: slow[2], held: third[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines };
+// Vanille Planifolia (26 Dec 2026): a vanilla bean left to speak; made from a tincture in whisky, so the sweetness is never
+// even; spice and rum at the opening, cream in the middle, then musk and vanilla that stay; how long it lasts, by the bottle.
+export const planifoliaLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1) return null;
+  // "… dengan pelarut wiski, jadi manisnya …" / "… with whisky as the solvent, so the sweetness …"
+  const made = second[0].match(/^(.*?,)\s+((?:jadi|so)\s.+)$/i);
+  // "Ada spicy dan rum di awal, creamy di tengah, lalu musk …" / "There is spice and rum at the opening, cream in the middle, then musk …"
+  const notes = second[1].match(/^(.*?,)\s+(.*?,)\s+((?:lalu|then)\s.+)$/i);
+  if (!made || !notes) return null;
+  return { bean: first[0], tincture: made[1], uneven: made[2], spice: notes[1], cream: notes[2], stay: notes[3], lasts: third[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

@@ -10,6 +10,7 @@
 .jr--la-rose { --jr-night: 36 10 16; --jr-shade: 30 6 14; --jr-glow: 255 216 204; --jr-ink: 255 250 248; }
 .jr--patchouli-so-sexy { --jr-night: 28 14 8; --jr-shade: 22 10 6; --jr-glow: 255 214 160; --jr-ink: 255 248 236; }
 .jr--j-adore-la-vetiver { --jr-night: 24 18 10; --jr-shade: 18 12 6; --jr-glow: 255 220 170; --jr-ink: 255 250 240; }
+.jr--vanille-planifolia { --jr-night: 16 22 10; --jr-shade: 10 14 6; --jr-glow: 255 214 150; --jr-ink: 255 250 238; }
 .jr--j-adore-la-vanille { --jr-night: 20 12 6; --jr-shade: 14 8 4; --jr-glow: 255 200 140; --jr-ink: 255 246 232; }
 .jr { position: relative; color: rgb(var(--jr-ink)); font-family: var(--ng-font-body); }
 .jr-stage { position: fixed; inset: 0 0 auto; height: 100vh; height: 100lvh; z-index: 0; overflow: hidden; background: rgb(var(--jr-night)); contain: strict; }
