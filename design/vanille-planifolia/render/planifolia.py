@@ -85,7 +85,7 @@ def build(spp,w=RW,h=RH):
     gf_=gn.new('ShaderNodeLayerWeight'); gf_.inputs['Blend'].default_value=.12; gmx=gn.new('ShaderNodeMixShader'); gl_.new(gf_.outputs['Fresnel'],gmx.inputs[0]); gl_.new(gt.outputs[0],gmx.inputs[1]); gl_.new(gg.outputs[0],gmx.inputs[2]); gl_.new(gmx.outputs[0],go.inputs['Surface'])
     gm=shadowclear(gm)
     gv,gf=lathe([(0,0),(GR,0),(GR+.0005,.002),(GR+.0005,GH),(GR-.0010,GH),(GR-.0012,GH-.001),(GR-.0012,.004),(0,.004)],64); fixn(mesh(s,'glass',gv,gf,gm,True))
-    wm,wn,wl=mat('whisky'); wo=wn['Material Output']; wp=wn['Principled BSDF']; wp.inputs['Transmission Weight'].default_value=1; wp.inputs['IOR'].default_value=1.33; wp.inputs['Roughness'].default_value=0
+    wm,wn,wl=mat('whisky'); wo=wn['Material Output']; wp=wn['Principled BSDF']; wp.inputs['Transmission Weight'].default_value=1; wp.inputs['IOR'].default_value=1.0; wp.inputs['Roughness'].default_value=0
     va=wn.new('ShaderNodeVolumeAbsorption'); va.inputs['Color'].default_value=(1,.50,.12,1); va.inputs['Density'].default_value=26
     wp.inputs['Base Color'].default_value=(1,.62,.25,1); wp.inputs['Subsurface Radius'].default_value=(1,.8,.6); wp.inputs['Subsurface Scale'].default_value=.01
     vs=wn.new('ShaderNodeVolumeScatter'); vs.inputs['Color'].default_value=(1,.88,.68,1); vs.inputs['Anisotropy'].default_value=.2; vs.inputs['Density'].default_value=0
@@ -104,7 +104,7 @@ def build(spp,w=RW,h=RH):
     fo_=area(s,(.3,-.6,.3),(0,0,.2),.8,8,(1,.85,.65)); fill=fo_.data; fo_.visible_glossy=False; fo_.visible_transmission=False
     bko=area(s,(.05,.35,.12),(0,0,.05),.25,0,(1,.75,.45)); bk=bko.data; bko.visible_glossy=False; bko.visible_camera=False; bk.size=.12
     gl=area(s,(.25,.15,.35),(0,0,.06),.05,6,(1,.95,.85)).data
-    glow=card(s,(0,.09,.05),.11,(1,.45,.10),(1,.70,.32),3)
+    glow=card(s,(0,.12,.05),.32,(1,.50,.14),(1,.68,.30),2.2)
     GS=glow.active_material.node_tree.nodes['Emission'].inputs[1]
     cm=cam(s,(0,-.3,.47),tuple(F0),40 if WIDE else 32,4,1); c=cm.data; c.clip_start=.002
     WP=[(0,(-.06,-.30,.48),(0,0,.44)),(.10,(-.01,-.105,.452),(0,0,.442)),(.20,(.015,-.15,.405),(0,0,.395)),(.29,(.02,-.16,.39),(0,0,.385)),
