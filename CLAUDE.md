@@ -112,6 +112,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   seeds and bubbles swirl, the whisky turns creamy → cream and the bottle (`1-depan`). Music: F major, nylon guitar, vibraphone.
   Ambar Sagara (27 Dec 2026, Prive): from the glittering sea surface down into deepening blue with a lump of ambergris while days
   and seasons pass above, it settles and glows gold on the sand, saffron threads → cream and the bottle (`1-depan`). Music: harp, choir.
+  Aquilaria tuberosa (27 Dec 2026): night, a tuberose spike under the moon, down to an agarwood trunk veined with black resin,
+  smoke rising to wrap the glowing flowers → cream and the bottle (`1-depan`). Music: plucked lute, Hijaz-like mode, drone.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed

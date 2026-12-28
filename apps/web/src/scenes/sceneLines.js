@@ -191,7 +191,20 @@ export const ambarLines = (description) => {
   };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines };
+// Aquilaria tuberosa (26 Dec 2026): two things that rarely sit together; the tuberose speaking first; sandalwood and orris
+// cooling it, until the oud rises and takes over; that meeting; dark but warmed; beautiful and mysterious, by the bottle.
+export const aquilariaLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [first, second, third, fourth] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1 || fourth.length !== 2) return null;
+  // "Lalu nada cendana dan orris menurunkan suhunya, sampai oud naik …" / "Then a sandalwood note … down, until the oud rises …"
+  const rise = second[1].match(/^(.*?,)\s+((?:sampai|until)\s.+)$/i);
+  if (!rise) return null;
+  return { two: first[0], tuberose: second[0], cool: rise[1], oud: rise[2], meeting: third[0], dark: fourth[0], mystery: fourth[1] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
