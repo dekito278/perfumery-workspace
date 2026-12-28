@@ -989,10 +989,32 @@ body:has(.ng-header-wrap) > .back-to-top {
     display: none;
   }
 
+  /* A row to swipe on a phone (Dekito, 29 Dec 2026): four stacked cards took ~1,300 px. The next card
+     peeks in at the edge so the row reads as one to swipe. */
+  .ng-why {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--ng-gutter) * -1);
+    padding-inline: var(--ng-gutter);
+    scroll-padding-inline: var(--ng-gutter);
+    border-top: 0;
+    scrollbar-width: none;
+  }
+
+  .ng-why::-webkit-scrollbar {
+    display: none;
+  }
+
   .ng-why__card,
   .ng-why__card + .ng-why__card {
-    padding: 28px 0;
-    border-left: 0;
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    gap: 12px;
+    padding: 24px 20px;
+    border: 1px solid var(--ng-line);
   }
 }
 

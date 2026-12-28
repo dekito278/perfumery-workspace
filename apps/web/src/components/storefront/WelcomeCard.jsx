@@ -20,7 +20,7 @@ const write = (store, key, value) => { try { if (value) store.setItem(key, value
  * and where the Instagram is, and never comes back once closed.
  */
 const WelcomeCard = () => {
-  const { t } = useTranslate();
+  const { t, region } = useTranslate();
   const { pathname } = useLocation();
   const onBrowsePage = isWelcomePage(pathname);
   const [open, setOpen] = useState(() => typeof window !== 'undefined' && read(window.sessionStorage, WELCOME_OPEN_KEY) === '1');
@@ -61,6 +61,8 @@ const WelcomeCard = () => {
       </button>
       <p id="ng-welcome-title" className="ng-welcome__title">{t('firstVisit.title')}</p>
       <p className="ng-welcome__body">{t('firstVisit.body')}</p>
+      {/* The welcome code, Indonesian shop only: abroad there is no member price and no voucher (29 Dec 2026). */}
+      {region === 'en' ? null : <p className="ng-welcome__body">{t('price.welcomeHint')}</p>}
       <div className="ng-welcome__actions">
         <Link to="/catalog" className="ng-btn" onClick={close}>{t('firstVisit.cta')}</Link>
         {instagram ? (
