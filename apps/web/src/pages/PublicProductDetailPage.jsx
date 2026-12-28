@@ -68,6 +68,7 @@ const DESIGNED_OPENINGS = {
   'la-rose': lazy(() => import('@/scenes/la-rose/RoseScene.jsx')),
   'patchouli-so-sexy': lazy(() => import('@/scenes/patchouli-so-sexy/PatchouliScene.jsx')),
   'j-adore-la-vetiver': lazy(() => import('@/scenes/j-adore-la-vetiver/VetiverScene.jsx')),
+  'j-adore-la-vanille': lazy(() => import('@/scenes/j-adore-la-vanille/VanilleScene.jsx')),
 };
 
 

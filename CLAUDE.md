@@ -102,6 +102,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   J'adore la Vetiver (27 Dec 2026): tall vetiver clumps in the sun, a lime at the foot of one, down into the soil, roots like
   golden threads, crumbs falling, amber light from below → cream; no bottle yet (only a label card; it joins once he sends a
   photo). Music: kacapi-suling-like, salendro-ish scale, own synthesis.
+  J'adore la Vanille (27 Dec 2026): a dark closed wooden room, one benzoin ember in a brass censer, smoke curling round an old
+  black glistening vanilla pod, a thin light through a crack, the smoke thicker and warmer → cream and the bottle (`1-depan`).
+  Music: slow waltz in C minor (cellos, felt piano, ember crackle), own synthesis.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
 - Home (26 Nov 2026): featured bottle + grid of 8 chosen by `pickHomeShelf` (only bottle photos from
   `/brand/products/`, Studio-flagged first, featured needs stock ≥ 3); catalogue is a photo grid, photographed
