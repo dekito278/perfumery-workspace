@@ -28,6 +28,8 @@
 .jr-hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 58%; pointer-events: none; background: linear-gradient(transparent, rgb(var(--jr-night) / 0.40) 26%, rgb(var(--jr-night) / 0.72) 52%, rgb(var(--jr-night) / 0.79)); }
 .jr-name { position: absolute; inset: -73px 0 50%; display: grid; place-content: center; }
 .jr h1 { margin: 0; font: 400 clamp(46px, 13.6vw, 128px)/1 var(--ng-font-display); white-space: nowrap; outline: none; text-shadow: 0 0 22px rgb(var(--jr-glow) / .6); }
+/* A long name: a little smaller, so it fits a phone without being cut. */
+.jr--aquilaria-tuberosa h1 { font-size: clamp(40px, 11.6vw, 128px); }
 /* The name is breathed onto a cold window: it clears out of the mist, then never quite stops being a daydream. */
 .jr h1 span { display: inline-block; will-change: filter, opacity; }
 .jr--mist h1 span { opacity: 0; filter: blur(16px); }
