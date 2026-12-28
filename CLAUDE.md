@@ -42,6 +42,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   Terima kasih telah mengikuti perjalanan saya. — Dekito" (the one place he signs). "Small batch", never "edisi kecil".
 - Prive (`reserve`) is "heavy on natural", never "full/100% natural" (Dekito, 28 Dec 2026): mostly natural materials,
   rounded out by a few modern molecules. Say it plainly and confidently; never lead with "sintetis" or apologise for it.
+  Every Prive product page shows one quiet line under the name (`pdp.priveNote`); not in each story, not louder.
 - "kode pelanggan" is the one name for the old SOLI code (no longer handed out; member pricing = member
   code + Google sign-in). "Bespoke ritual" stays as the menu name.
 - The visitor's COUNTRY picks the shop (18 Nov 2026, `apps/web/middleware.js` + `src/utils/shopByCountry.js`):

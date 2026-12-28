@@ -57,6 +57,8 @@ export const MESSAGES = {
     'pdp.loadFailed': 'Koneksi ke server gagal, jadi parfum ini belum bisa dimuat.',
     'pdp.loadFailedTitle': 'Parfum ini belum bisa dimuat',
     'pdp.home': 'Beranda',
+    // Every Prive bottle (Dekito, 28 Dec 2026): heavy on natural, never "full natural"; plain, not a pitch.
+    'pdp.priveNote': 'Heavy on natural: sebagian besar bahannya alami.',
     'pdp.collection': 'Koleksi',
     'pdp.size': 'UKURAN',
     'pdp.wearFor': 'COCOK DIPAKAI',
@@ -1446,6 +1448,7 @@ export const MESSAGES = {
     'pdp.loadFailed': 'We could not reach the server, so this perfume could not be loaded.',
     'pdp.loadFailedTitle': 'This perfume could not be loaded',
     'pdp.home': 'Home',
+    'pdp.priveNote': 'Heavy on natural: mostly natural materials.',
     'pdp.collection': 'Collection',
     'pdp.size': 'SIZE',
     'pdp.wearFor': 'WEAR IT FOR',
