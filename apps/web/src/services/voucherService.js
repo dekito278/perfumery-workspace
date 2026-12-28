@@ -1,4 +1,5 @@
 import supabase from '@/lib/supabaseClient.js';
+import { isWelcomeVoucher } from '@/utils/memberOffer.js';
 import {
   VOUCHER_DISCOUNT_TYPES,
   VOUCHER_VALIDATION_REASONS,
@@ -290,7 +291,8 @@ export const applyVoucherToSubtotalAsync = async ({ code, voucher, subtotal = 0,
   let accountId = null;
   let accountRedemptions = 0;
   try {
-    accountId = perAccount ? await getSignedInAccountId() : null;
+    // The welcome code needs an account whatever its per-account limit says (memberOffer.js).
+    accountId = (perAccount || isWelcomeVoucher(normalizedCode)) ? await getSignedInAccountId() : null;
     accountRedemptions = perAccount && accountId ? await getMyVoucherRedemptions(normalizedCode) : 0;
   } catch (error) {
     // Neither "you are not signed in" nor "you have never used this" — we could not find out. Saying

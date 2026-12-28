@@ -17,6 +17,7 @@ import { Buffer } from 'node:buffer';
 import { buildBespokeCheckoutDraft, buildBespokeItem, buildBespokeNotes } from '../../src/utils/bespokeOrder.js';
 import { DEFAULT_SITE_FACTS, normalizeSiteFacts } from '../../src/data/siteFacts.js';
 import { validateVoucher } from '../../src/utils/voucherValidation.js';
+import { isWelcomeVoucher } from '../../src/utils/memberOffer.js';
 import { applyShippingPromotionToRates } from '../../src/utils/shippingPromotion.js';
 import {
   destinationSearchTerms, javaClaimIsContradicted, javaClaimNeedsProof, provinceForDestinationId,
@@ -188,6 +189,27 @@ const countAccountRedemptions = async (code, authUserId) => {
   return (rows || []).reduce((sum, row) => sum + (Number(row?.amount) || 0), 0);
 };
 
+// Paid, not-cancelled orders of this account: through its linked customer record (the rule member status
+// uses) or the account written on the order itself. Only the welcome code asks. null = could not count,
+// which refuses the code rather than waving it through.
+const countPaidOrders = async (authUserId) => {
+  if (!authUserId) return 0;
+  try {
+    const id = encodeURIComponent(authUserId);
+    const customers = await sbSelect(`storefront_customers?auth_user_id=eq.${id}&select=id`);
+    const ids = (customers || []).map((row) => row?.id).filter(Boolean);
+    const owners = [`client_context->>buyer_account.eq.${authUserId}`];
+    if (ids.length) owners.push(`customer_id.in.(${ids.join(',')})`);
+    const rows = await sbSelect(
+      `storefront_orders?payment_status=eq.paid&status=neq.cancelled&or=(${encodeURIComponent(owners.join(','))})&select=id&limit=1`,
+    );
+    return (rows || []).length;
+  } catch (error) {
+    console.warn('countPaidOrders failed:', error?.message || error);
+    return null;
+  }
+};
+
 // Why a voucher was refused, in words the buyer can act on.
 //
 // storefront_record_voucher_usage raises THREE different things, and this endpoint used to answer all of
@@ -276,6 +298,9 @@ const priceCatalogItems = async (items = [], buyerTier = 'retail', memberPercent
     // except a Reserve bottle, whose member price is its price (Dekito, 14 Nov 2026, for Ambar Segara).
     // The catalogue the buyer sees applies the same exception (utils/tierPricedCatalog.js).
     const lineMemberPercent = product.reserve ? null : memberPercent;
+    // The line's retail price, kept beside what the buyer pays: the welcome code never stacks on a
+    // member price, and needs the retail figure to tell how much the member price already saved.
+    let retailUnitPrice = unitPrice;
     if (tierRows.length || scheduledRows.length || (buyerTier === 'member' && lineMemberPercent)) {
       // The SERVER's clock decides when a price changes, never the buyer's device. indexTierPrices drops
       // rows whose effective_at has not arrived and, among those in force, keeps the latest — without
@@ -284,9 +309,11 @@ const priceCatalogItems = async (items = [], buyerTier = 'retail', memberPercent
         [...tierRows, ...scheduledRows].map((row) => ({ ...row, slug })),
         { asOf: Date.now() },
       );
+      const linePrices = tierPricesForLine(index, slug, variant?.id || '');
+      retailUnitPrice = resolveTierPrice({ retailPrice: unitPrice, tierPrices: linePrices, tier: 'retail', overseas: false });
       unitPrice = resolveTierPrice({
         retailPrice: unitPrice,
-        tierPrices: tierPricesForLine(index, slug, variant?.id || ''),
+        tierPrices: linePrices,
         tier: buyerTier,
         overseas: false,
         memberPercent: lineMemberPercent,
@@ -317,7 +344,7 @@ const priceCatalogItems = async (items = [], buyerTier = 'retail', memberPercent
     // its cart bookkeeping (previousPriceNumber, priceChanged, maxStock), which used to be stored on every
     // order verbatim (ninth visitor audit, 13 Nov 2026). The vial keeps its "<vial> — <aroma>" name.
     const { previousPriceNumber: _previous, priceChanged: _changed, maxStock: _max, ...display } = line;
-    resolved.push({ ...display, slug, name: isVial ? (line.name || product.name) : (product.name || line.name), category: product.category || line.category, quantity: lineQuantity, priceNumber: unitPrice, price: isVial ? FREE_VIAL_PRICE_LABEL : rupiah(unitPrice), size,
+    resolved.push({ ...display, slug, name: isVial ? (line.name || product.name) : (product.name || line.name), category: product.category || line.category, quantity: lineQuantity, priceNumber: unitPrice, retailPriceNumber: isVial ? 0 : retailUnitPrice, price: isVial ? FREE_VIAL_PRICE_LABEL : rupiah(unitPrice), size,
       // ONLY the gift tag, never the product's own. This endpoint reads storefront_products, the base
       // table, whose tags carry the internal ones the public view strips — batch ids, stock corrections,
       // and the per-bottle COGS. Copying them onto an order item would publish Dekito's costs to the
@@ -551,6 +578,7 @@ export default async function handler(req, res) {
         items: catalog.resolved,
         accountId: buyer.authUserId,
         accountRedemptions: await countAccountRedemptions(voucherCode, buyer.authUserId),
+        paidOrders: isWelcomeVoucher(voucherCode) ? await countPaidOrders(buyer.authUserId) : 0,
       });
       // Dropping an invalid voucher server-side charged the buyer more than the total they confirmed.
       // Refuse instead, so checkout can re-price and show them the real number (audit round 7).

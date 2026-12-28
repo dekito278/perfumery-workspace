@@ -4,6 +4,7 @@
 
 import { shopEndOfDay } from './localDay.js';
 import { isFreeVialLine } from './freeVial.js';
+import { isWelcomeVoucher } from './memberOffer.js';
 
 export const VOUCHER_DISCOUNT_TYPES = {
   PERCENT: 'percent',
@@ -25,6 +26,8 @@ export const VOUCHER_VALIDATION_REASONS = {
   // of the two above, which each accuse the buyer of something.
   ACCOUNT_CHECK_FAILED: 'account_check_failed',
   NOT_APPLICABLE: 'not_applicable',
+  FIRST_ORDER_ONLY: 'first_order_only',
+  MEMBER_PRICE_BETTER: 'member_price_better',
   INVALID_DISCOUNT: 'invalid_discount',
 };
 
@@ -204,6 +207,11 @@ export const validateVoucher = ({
   // a direct count. Defaults are the anonymous case: no account, nothing redeemed.
   accountId = null,
   accountRedemptions = 0,
+  // Paid orders the account already has. Only the welcome code reads it. The order endpoint counts them;
+  // the browser cannot and passes nothing (0), so a returning buyer is told at the last step — by then
+  // they are a member, whose price the no-stacking rule below already prefers in almost every cart.
+  // null = could not be counted.
+  paidOrders = 0,
 } = {}) => {
   const normalizedCode = normalizeVoucherCode(code || voucher?.code);
   if (!normalizedCode) {
@@ -349,7 +357,36 @@ export const validateVoucher = ({
     }
   }
 
-  const discountAmount = calculateVoucherDiscount(matchedVoucher, eligibleSubtotal);
+  let discountAmount = calculateVoucherDiscount(matchedVoucher, eligibleSubtotal);
+
+  // The welcome code (Dekito, 29 Dec 2026): first paid order of an account only, and never on top of a
+  // member price — the buyer gets the larger saving. So the code is worked out on the RETAIL total of
+  // the lines it covers, and only what it adds beyond the member saving already in the cart is given.
+  if (isWelcomeVoucher(matchedVoucher.code)) {
+    const refuse = (reason, message) => ({ valid: false, reason, message, voucher: matchedVoucher, discountAmount: 0 });
+    if (!accountId) {
+      return refuse(VOUCHER_VALIDATION_REASONS.ACCOUNT_REQUIRED,
+        `Kode ${matchedVoucher.code} untuk belanja pertama dengan akun. Masuk dengan Google dulu.`);
+    }
+    if (paidOrders === null) {
+      return refuse(VOUCHER_VALIDATION_REASONS.ACCOUNT_CHECK_FAILED,
+        `Kode ${matchedVoucher.code} belum bisa dicek. Coba lagi sebentar.`);
+    }
+    if (toAmount(paidOrders) > 0) {
+      return refuse(VOUCHER_VALIDATION_REASONS.FIRST_ORDER_ONLY,
+        `Kode ${matchedVoucher.code} khusus belanja pertama. Akunmu sudah pernah belanja di sini, jadi harga member yang berlaku.`);
+    }
+    const retailSubtotal = eligibleItems.reduce((sum, item) => (
+      sum + Math.max(toAmount(item.retailPriceNumber), toAmount(item.priceNumber)) * toAmount(item.quantity)
+    ), 0);
+    const memberSaving = Math.max(retailSubtotal - eligibleSubtotal, 0);
+    discountAmount = Math.min(calculateVoucherDiscount(matchedVoucher, retailSubtotal) - memberSaving, eligibleSubtotal);
+    if (discountAmount <= 0) {
+      return refuse(VOUCHER_VALIDATION_REASONS.MEMBER_PRICE_BETTER,
+        `Harga member di keranjangmu sudah lebih hemat dari kode ${matchedVoucher.code}, jadi kodenya tidak perlu dipakai.`);
+    }
+  }
+
   if (discountAmount <= 0) {
     return {
       valid: false,

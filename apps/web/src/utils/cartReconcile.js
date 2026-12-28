@@ -58,6 +58,9 @@ export const reconcileCartLines = (items = [], catalog = []) => {
       visual: product.visual,
       ...(livePrice > 0 ? {
         priceNumber: livePrice,
+        // What the line costs at retail; differs from priceNumber only for a member. The welcome code
+        // reads it so it never stacks on a member price (api/orders/create.js sets the same field).
+        retailPriceNumber: Number((variant ? variant.retailPriceNumber : product.retailPriceNumber) ?? livePrice) || livePrice,
         price: formatRupiah(livePrice),
         priceChanged: storedPrice > 0 && livePrice !== storedPrice,
         previousPriceNumber: storedPrice,
