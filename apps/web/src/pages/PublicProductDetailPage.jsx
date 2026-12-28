@@ -70,6 +70,7 @@ const DESIGNED_OPENINGS = {
   'j-adore-la-vetiver': lazy(() => import('@/scenes/j-adore-la-vetiver/VetiverScene.jsx')),
   'j-adore-la-vanille': lazy(() => import('@/scenes/j-adore-la-vanille/VanilleScene.jsx')),
   'vanille-planifolia': lazy(() => import('@/scenes/vanille-planifolia/PlanifoliaScene.jsx')),
+  'ambar-segara': lazy(() => import('@/scenes/ambar-segara/AmbarScene.jsx')),
 };
 
 
