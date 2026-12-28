@@ -1,5 +1,6 @@
 /* Journey pages: from the perfume's night to cream. Everything is under .jr (and the shared .mk-day), so no other page changes.
    Each perfume gives its colours here, as RGB triplets: the night, the shade behind words, the glow and the ink. */
+.jr--la-tulipe { --jr-night: 70 78 88; --jr-shade: 40 46 54; --jr-glow: 236 242 250; --jr-ink: 255 255 255; }
 .jr--aquilaria-tuberosa { --jr-night: 6 10 22; --jr-shade: 4 6 14; --jr-glow: 220 228 255; --jr-ink: 248 250 255; }
 .jr--ambar-segara { --jr-night: 6 26 40; --jr-shade: 3 14 24; --jr-glow: 255 214 140; --jr-ink: 250 252 255; }
 .jr--ayang-ayang { --jr-night: 2 8 7; --jr-shade: 7 9 8; --jr-glow: 191 243 226; --jr-ink: 238 248 243; }
@@ -30,6 +31,8 @@
 .jr h1 { margin: 0; font: 400 clamp(46px, 13.6vw, 128px)/1 var(--ng-font-display); white-space: nowrap; outline: none; text-shadow: 0 0 22px rgb(var(--jr-glow) / .6); }
 /* A long name: a little smaller, so it fits a phone without being cut. */
 .jr--aquilaria-tuberosa h1 { font-size: clamp(40px, 11.6vw, 128px); }
+/* White name on a pale morning: a soft dark shadow instead of the glow. */
+.jr--la-tulipe h1 { text-shadow: 0 1px 3px rgb(var(--jr-shade) / .75), 0 0 26px rgb(var(--jr-shade) / .55); }
 /* The name is breathed onto a cold window: it clears out of the mist, then never quite stops being a daydream. */
 .jr h1 span { display: inline-block; will-change: filter, opacity; }
 .jr--mist h1 span { opacity: 0; filter: blur(16px); }

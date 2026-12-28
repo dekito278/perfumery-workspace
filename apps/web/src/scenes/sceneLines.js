@@ -204,7 +204,25 @@ export const aquilariaLines = (description) => {
   return { two: first[0], tuberose: second[0], cool: rise[1], oud: rise[2], meeting: third[0], dark: fourth[0], mystery: fourth[1] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines };
+// La tulipe (26 Dec 2026): a tribute to the tulip; it has almost no scent, so this is a shadow, not a recording; clear muguet,
+// the cold green petal; then a soft musk; a flower whose beauty is its silence, on cream. The Indonesian says the shadow and
+// the notes in two sentences, the English in one (joined by a colon); both give the same five lines.
+export const tulipeLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 1 || third.length !== 1) return null;
+  let shadow; let notes;
+  if (second.length === 2) [shadow, notes] = second;
+  else if (second.length === 1) [, shadow, notes] = second[0].match(/^(.*?:)\s+(.+)$/) || [];
+  if (!shadow || !notes) return null;
+  // "Muguet … di tengah, lalu musk …" / "clear muguet … in the middle, then a soft musk …"
+  const close = notes.match(/^(.*,)\s+((?:lalu|then)\s.+)$/i);
+  if (!close) return null;
+  return { tribute: first[0], shadow, petal: close[1], musk: close[2], silence: third[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
