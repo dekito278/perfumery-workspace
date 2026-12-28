@@ -9,6 +9,7 @@ import ProductVisual from '@/components/storefront/ProductVisual.jsx';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import WhyBuyDirect from '@/components/storefront/WhyBuyDirect.jsx';
+import PerfumeWorlds from '@/components/storefront/PerfumeWorlds.jsx';
 import { buildWhatsAppCheckoutUrl } from '@/services/cartService.js';
 import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
@@ -243,6 +244,9 @@ const HomePage = () => {
           {/* ── The shelf: bottles, photographed (Dekito, 26 Nov 2026) ──
               It was five names in a table with no picture, and a buyer had to go looking for the catalogue
               to see a single bottle. Now: the bottles themselves, then the way to all of them. */}
+          {/* ── Doors into the perfumes with a page of their own design (Dekito, 29 Dec 2026) ── */}
+          <PerfumeWorlds products={publicCatalog} />
+
           <section className="ng-section" aria-labelledby="home-table-title" data-reveal>
             <div className="ng-container flex flex-col gap-12">
               <div className="flex flex-wrap items-end justify-between gap-6">

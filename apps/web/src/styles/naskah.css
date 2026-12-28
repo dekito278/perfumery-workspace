@@ -2101,3 +2101,57 @@ body:has(.ng-buybar.is-visible) .ng-welcome {
   .bgm.is-shown,
   .bgm.is-playing .bgm__bars i { animation: none; }
 }
+
+/* "Masuk ke dunianya" (29 Dec 2026): one still per designed perfume page, a row to swipe. */
+.ng-worlds {
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(var(--ng-gutter) * -1);
+  padding: 0 var(--ng-gutter);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--ng-gutter);
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.ng-worlds::-webkit-scrollbar {
+  display: none;
+}
+
+.ng-worlds > li {
+  flex: 0 0 clamp(150px, 42vw, 240px);
+  scroll-snap-align: start;
+}
+
+.ng-world {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 5;
+  overflow: hidden;
+  border: 1px solid var(--ng-line);
+  color: var(--ng-bone);
+  text-decoration: none;
+}
+
+.ng-world__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out-expo, ease-out);
+}
+
+.ng-world:hover .ng-world__image,
+.ng-world:focus-visible .ng-world__image {
+  transform: scale(1.04);
+}
+
+.ng-world__name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 40px 14px 14px;
+  font-size: 22px;
+  line-height: 1.05;
+  background: linear-gradient(to top, rgba(10, 9, 8, 0.85), rgba(10, 9, 8, 0));
+}

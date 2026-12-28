@@ -489,6 +489,10 @@ export const MESSAGES = {
     'loading.title': 'Menyiapkan Solivagant',
     'loading.body': 'Sebentar, halaman sedang disiapkan.',
 
+    // A door into each perfume with a page of its own design (Dekito, 29 Dec 2026).
+    'home.worldsEyebrow': 'MASUK KE DUNIANYA',
+    'home.worldsTitle': 'Tiap botol punya dunianya.',
+    'home.worldsLead': 'Ketuk satu, lalu scroll pelan-pelan. Sebelum kenal wanginya, kenalan dulu sama ceritanya.',
     'why.eyebrow': 'PESAN LANGSUNG',
     'why.heading': 'Yang kamu dapat kalau pesan di sini.',
     'why.whatsappMessage': 'Halo Solivagant, saya mau tanya soal parfum.',
@@ -1865,6 +1869,9 @@ export const MESSAGES = {
     // A buyer abroad has no marketplace listing to compare with, so the English shop says what the atelier
     // does and measures itself against no one (Dekito, 2026-11-07). The Indonesian copy keeps its comparison:
     // the brand's marketplace listings there really are priced higher.
+    'home.worldsEyebrow': 'STEP INSIDE',
+    'home.worldsTitle': 'Every bottle has a world of its own.',
+    'home.worldsLead': 'Tap one, then scroll slowly. Meet the story before the scent.',
     'why.eyebrow': 'ORDERING HERE',
     'why.heading': 'What comes with every order.',
     'why.whatsappMessage': "Hello SOLIVAGANT, I would like to ask about a perfume.",

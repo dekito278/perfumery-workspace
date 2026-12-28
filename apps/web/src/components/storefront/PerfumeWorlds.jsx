@@ -1,0 +1,63 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslate } from '@/hooks/useTranslate.js';
+import { productCopyFor } from '@/utils/productCopy.js';
+import { sceneLinesFor } from '@/scenes/sceneLines.js';
+
+// "Masuk ke dunianya" (Dekito, 29 Dec 2026): a door from the home page into each perfume that has a page
+// of its own design. One still from that page's own rendered film, chosen by eye, at the size the film
+// already ships (540 px wide portrait webp, loaded lazily) — nothing new to download until it scrolls in.
+// A perfume is listed only when its page really opens with the designed scene in this shop's language,
+// the same test the product page uses, so a door never leads to the ordinary page.
+export const WORLD_FRAMES = {
+  maskumambang: 100,
+  'ayang-ayang': 60,
+  'lintang-asmoro': 60,
+  sudra: 180,
+  'jata-bhumi': 20,
+  pantura: 100,
+  wongka: 60,
+  'chypre-oud': 100,
+  'la-rose': 60,
+  'patchouli-so-sexy': 60,
+  'j-adore-la-vetiver': 20,
+  'j-adore-la-vanille': 60,
+  'vanille-planifolia': 20,
+  'ambar-segara': 140,
+  'aquilaria-tuberosa': 140,
+  'la-tulipe': 140,
+};
+
+export const worldFrameSrc = (slug) => `/brand/scenes/${slug}/j/${String(WORLD_FRAMES[slug]).padStart(3, '0')}.webp`;
+
+const PerfumeWorlds = ({ products = [] }) => {
+  const { t, region } = useTranslate();
+  const worlds = products.filter((product) => (
+    WORLD_FRAMES[product?.slug] !== undefined && sceneLinesFor(product.slug, productCopyFor(product, region).description)
+  ));
+  if (!worlds.length) return null;
+
+  return (
+    <section className="ng-section" aria-labelledby="home-worlds-title" data-reveal>
+      <div className="ng-container flex flex-col gap-8 md:gap-12">
+        <div className="flex flex-col gap-3.5">
+          <p className="ng-mono m-0 text-ng-ash">{t('home.worldsEyebrow')}</p>
+          <h2 id="home-worlds-title" className="ng-display ng-h2">{t('home.worldsTitle')}</h2>
+          <p className="ng-lead m-0 max-w-[620px]">{t('home.worldsLead')}</p>
+        </div>
+        <ul className="ng-worlds" aria-label={t('home.worldsTitle')}>
+          {worlds.map((product) => (
+            <li key={product.slug}>
+              <Link to={`/catalog/${product.slug}`} className="ng-world">
+                <img src={worldFrameSrc(product.slug)} alt="" width="540" height="1172" loading="lazy" decoding="async" className="ng-world__image" />
+                <span className="ng-world__name font-ng-display">{product.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
+
+export default PerfumeWorlds;
