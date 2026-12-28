@@ -31,6 +31,8 @@
 .jr h1 { margin: 0; font: 400 clamp(46px, 13.6vw, 128px)/1 var(--ng-font-display); white-space: nowrap; outline: none; text-shadow: 0 0 22px rgb(var(--jr-glow) / .6); }
 /* A long name: a little smaller, so it fits a phone without being cut. */
 .jr--aquilaria-tuberosa h1 { font-size: clamp(40px, 11.6vw, 128px); }
+/* White name on a pale morning: a soft dark shadow instead of the glow. */
+.jr--la-tulipe h1 { text-shadow: 0 1px 3px rgb(var(--jr-shade) / .75), 0 0 26px rgb(var(--jr-shade) / .55); }
 /* The name is breathed onto a cold window: it clears out of the mist, then never quite stops being a daydream. */
 .jr h1 span { display: inline-block; will-change: filter, opacity; }
 .jr--mist h1 span { opacity: 0; filter: blur(16px); }
