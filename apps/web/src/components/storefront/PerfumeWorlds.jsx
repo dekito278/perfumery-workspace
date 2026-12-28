@@ -27,6 +27,7 @@ export const WORLD_FRAMES = {
   'ambar-segara': 140,
   'aquilaria-tuberosa': 140,
   'la-tulipe': 140,
+  'l-iris': 120,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
