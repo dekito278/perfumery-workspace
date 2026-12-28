@@ -177,7 +177,21 @@ export const planifoliaLines = (description) => {
   return { bean: first[0], tincture: made[1], uneven: made[2], spice: notes[1], cream: notes[2], stay: notes[3], lasts: third[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines };
+// Ambar Sagara (26 Dec 2026, the Prive line; slug still ambar-segara): long curious about ambergris; not the price; nobody
+// works it into a scent; it is left in the sea for years; nothing can hurry it; gold at the bottom of the sea; attar and
+// tincture; the rest built around it; the notes, on cream with the bottle. One line per sentence.
+export const ambarLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 6) return null;
+  const s = paragraphs.map(sentences);
+  if (s[0].length !== 1 || s[1].length !== 1 || s[2].length !== 1 || s[3].length !== 2 || s[4].length !== 2 || s[5].length !== 2) return null;
+  return {
+    curious: s[0][0], price: s[1][0], worked: s[2][0], sea: s[3][0], hurry: s[3][1],
+    gold: s[4][0], forms: s[4][1], built: s[5][0], notes: s[5][1],
+  };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
