@@ -861,7 +861,8 @@ const BespokePage = () => {
         <main id="main-content">
 
           <header className="ng-section relative overflow-hidden !pb-16 !pt-20 md:!pt-28">
-            <span className="ng-script-mark absolute bottom-[-40px] right-6 hidden text-[220px] lg:block" aria-hidden="true">ꦲꦪꦤ꧀ꦒ꧀​ꦲꦪꦤ꧀ꦒ꧀</span>
+            {/* No aksara watermark here (29 Dec 2026): it spelled one perfume's name, Ayang-ayang, on the page for
+                a perfume of your own, and broke onto two lines across the whole heading on desktop. */}
             <div className="ng-container relative flex flex-col gap-7">
               <p className="ng-eyebrow ng-mono m-0">{t('bsp.eyebrow')}</p>
               <h1 className="ng-display ng-h1 max-w-[980px]">{t('bsp.title')}</h1>

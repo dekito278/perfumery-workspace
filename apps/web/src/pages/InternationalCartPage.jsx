@@ -24,6 +24,7 @@ import { getProductStockTotal, isProductVisibleInStorefront } from '@/services/p
 import { productCopyFor } from '@/utils/productCopy.js';
 import CartQuantityStepper from '@/components/storefront/CartQuantityStepper.jsx';
 import { useCartLineRemoval } from '@/hooks/useCartLineRemoval.js';
+import { pickCartSuggestions } from '@/utils/curatedProducts.js';
 
 /**
  * The English shop's cart: the same basket as the Indonesian one, priced in dollars, with the parcel's
@@ -72,9 +73,8 @@ const InternationalCartPage = () => {
   // does (the English one only offered them while empty, 2026-11-07). The Studio catalogue has no
   // publicStatus, so stock is counted.
   const inCart = new Set(items.map((item) => item.productSlug || item.slug));
-  const recommended = catalog
-    .filter((entry) => isProductVisibleInStorefront(entry) && !inCart.has(entry.slug) && getProductStockTotal(entry.variants || []) > 0)
-    .slice(0, 4);
+  const recommended = pickCartSuggestions(catalog
+    .filter((entry) => isProductVisibleInStorefront(entry) && !inCart.has(entry.slug) && getProductStockTotal(entry.variants || []) > 0));
 
   return (
     <>
