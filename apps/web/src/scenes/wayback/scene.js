@@ -20,10 +20,10 @@ export default {
   beats: [
     { from: 0.3, to: 1.0, say: 'memory' },
     { from: 1.15, to: 1.9, say: 'road' },
-    { from: 2.1, to: 2.8, say: 'cherry' },
-    { from: 3.0, to: 3.6, say: 'almond' },
-    { from: 3.8, to: 4.4, say: 'dark' },
-    { from: 4.6, to: 5.3, say: 'wild' },
+    { from: 2.45, to: 3.05, say: 'cherry' },
+    { from: 3.2, to: 3.75, say: 'almond' },
+    { from: 3.95, to: 4.55, say: 'dark' },
+    { from: 4.75, to: 5.35, say: 'wild' },
     { from: 6.1, to: 6.95, say: 'lost', day: true },
   ],
 };
