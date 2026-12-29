@@ -51,6 +51,7 @@ export const snapshotProductForm = (product = {}) => JSON.stringify({
   testimonials: normalizeTestimonials(product.testimonials),
   featured: Boolean(product.featured),
   bottlePhoto: Boolean(product.bottlePhoto),
+  soldIn: product.soldIn || 'both',
   limited: Boolean(product.limited),
   reserve: Boolean(product.reserve),
   catalogVisible: Boolean(product.catalogVisible),

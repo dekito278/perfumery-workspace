@@ -73,6 +73,7 @@ export const emptyProduct = {
   images: [],
   featured: false,
   bottlePhoto: false,
+  soldIn: 'both',
   limited: false,
   reserve: false,
   testimonials: [],
@@ -607,6 +608,16 @@ const MobileProductForm = ({ product = null, onSaved, backTo = '' }) => {
               <span className="block">Foto utama = foto botol</span>
               <span className="mt-0.5 block text-[10px] font-semibold text-[#6b7280]">Centang kalau cover adalah foto botol asli, bukan kartu label. Beranda hanya memajang parfum dengan foto botol.</span>
             </span>
+          </label>
+          {/* See ProductForm: a perfume can be sold in one shop only, with no note to buyers. */}
+          <label className="mt-3 grid gap-1.5 rounded-2xl border border-[#e5e7eb] bg-white px-3 py-3 text-xs font-bold">
+            <span className="block">Dijual di</span>
+            <select value={form.soldIn || 'both'} onChange={(event) => updateField('soldIn', event.target.value)} className="w-full rounded-xl border border-[#e5e7eb] px-3 py-2 text-sm font-bold">
+              <option value="both">Indonesia &amp; luar negeri</option>
+              <option value="id">Indonesia saja</option>
+              <option value="en">Luar negeri saja</option>
+            </select>
+            <span className="block text-[10px] font-semibold text-[#6b7280]">Toko yang tidak dipilih tidak menampilkan parfum ini, tanpa keterangan ke pembeli.</span>
           </label>
           <label className="mt-3 grid gap-1.5">
             <ProductInputLabel>Alamat foto (satu per baris)</ProductInputLabel>

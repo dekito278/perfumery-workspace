@@ -37,6 +37,7 @@ import { countryNameFor } from '../../src/utils/shippingDestination.js';
 import { composeInternationalAddress, missingInternationalField } from '../../src/utils/internationalAddress.js';
 import { createPaymentToken } from '../../src/utils/paymentLinkToken.js';
 import { buildServerOrderText, buyerNoteFrom } from '../../src/utils/orderText.js';
+import { isSoldInShop } from '../../src/utils/soldIn.js';
 
 const jsonResponse = (res, status, body) => {
   res.statusCode = status;
@@ -262,6 +263,8 @@ const priceCatalogItems = async (items = [], buyerTier = 'retail', memberPercent
     const rows = await sbSelect(`storefront_products?slug=eq.${encodeURIComponent(slug)}&select=id,slug,name,category,price_number,variants,tags,reserve`);
     const product = rows?.[0];
     if (!product) throw new Error(`Unknown product: ${slug}`);
+    // Studio → "Dijual di": a perfume sold abroad only is not on sale here (utils/soldIn.js).
+    if (!isSoldInShop(product, false)) throw new Error(`Unknown product: ${slug}`);
     let unitPrice = Number(product.price_number || 0);
     let size = line.size || null;
     const variants = Array.isArray(product.variants) ? product.variants : [];
@@ -844,6 +847,8 @@ const priceInternationalLines = async (items = []) => {
     const rows = await sbSelect(`storefront_products?slug=eq.${encodeURIComponent(slug)}&select=id,slug,name,category,price_number,variants,tags`);
     const product = rows?.[0];
     if (!product) throw new Error(`Unknown product: ${slug}`);
+    // Studio → "Dijual di": a perfume sold in Indonesia only is not on sale abroad (utils/soldIn.js).
+    if (!isSoldInShop(product, true)) throw new Error(`Unknown product: ${slug}`);
     const variants = Array.isArray(product.variants) ? product.variants : [];
     const variantRef = String(line?.variantId || line?.variant_id || '');
     const variant = variants.find((v) => (variantRef ? v.id === variantRef : v.size === line?.size));

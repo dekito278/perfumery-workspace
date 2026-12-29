@@ -1,3 +1,4 @@
+import { soldInOf } from '@/utils/soldIn.js';
 import { normalizeTestimonials } from '@/utils/productTestimonials.js';
 import {
   formatRupiah,
@@ -202,6 +203,8 @@ export const toPublicFragrance = (product = {}) => {
     processImages: Array.isArray(product.processImages) ? product.processImages : [],
     // Studio's "Foto utama = foto botol" (26 Nov 2026): the home and the catalogue read it via hasBottlePhoto.
     bottlePhoto: product.bottlePhoto === true || productMainPhotoIsBottle(product),
+    // Which shop sells it (Studio → "Dijual di"); useStorefrontProducts leaves it out of the other one.
+    soldIn: soldInOf(product),
     wear: normalizeWear(product.wear),
     materialHighlights: product.materialHighlights || inferMaterialHighlights(product),
     relatedFragrances: product.relatedFragrances || [],

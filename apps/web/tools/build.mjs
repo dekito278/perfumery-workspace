@@ -6,6 +6,7 @@ import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH, buildOrganizationJsonLd, build
 import { MESSAGES, translate } from '../src/i18n/messages.js';
 import { DEFAULT_SITE_FACTS } from '../src/data/siteFacts.js';
 import { snippetImbalanceLimit } from '../src/utils/snippetBalance.js';
+import { isSoldInShop } from '../src/utils/soldIn.js';
 import { EN_PREFIX, alternateLinks, setDocumentLanguage, upsertAlternates } from './seo-artifacts.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -267,10 +268,13 @@ const writeStaticPublicPages = (siteUrl, products = [], journal = [], facts = DE
   // until the next deploy. The price belongs where it is read live — the rendered page and its JSON-LD.
   //
   // Dekito's decision, 2026-10-21, asked as option (a) against edge rendering per geo.
+  // Each shop's snapshot names only what that shop sells (Studio → "Dijual di", utils/soldIn.js).
   const catalogSections = products
+    .filter((product) => isSoldInShop(product, false))
     .slice(0, 12)
     .map((product) => [product.name, [product.description, product.concentration].filter(Boolean).join('. ')]);
   const catalogSectionsEn = products
+    .filter((product) => isSoldInShop(product, true))
     .slice(0, 12)
     .map((product) => [product.name, [product.descriptionEn || product.description, product.concentration].filter(Boolean).join('. ')]);
 

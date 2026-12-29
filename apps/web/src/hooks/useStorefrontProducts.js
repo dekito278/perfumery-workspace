@@ -8,6 +8,7 @@ import supabase from '@/lib/supabaseClient.js';
 import { useStorefrontRegion } from '@/hooks/useStorefrontRegion.js';
 import { withShopNames } from '@/utils/discoverySet.js';
 import { carryCatalogFlags } from '@/utils/catalogArrayFlags.js';
+import { isSoldInShop } from '@/utils/soldIn.js';
 
 // The tier the visitor is on and the prices they are entitled to. Both are resolved by the server from
 // the session — nothing here asks the browser who it is.
@@ -111,7 +112,11 @@ export const useStorefrontProducts = (options) => {
     // The nudge is for retail visitors only. A code member can pay MORE than the product member price
     // (a 5% community), so "finds nothing lower" no longer keeps a member from being nudged — the tier does.
     () => {
-      const priced = applyTierPrices(products, tier, index, formatRupiah, memberPercent, keepsMemberPrice);
+      // A perfume Dekito sells in the other shop only is simply not in this one (Studio → "Dijual di"):
+      // not listed, no page, not in the cart. Every buyer surface reads this hook, so this is the one cut.
+      const here = products.filter((product) => isSoldInShop(product, isInternational));
+      const shop = here.length === products.length ? products : carryCatalogFlags(here, products);
+      const priced = applyTierPrices(shop, tier, index, formatRupiah, memberPercent, keepsMemberPrice);
       // The English shop reads the discovery sets by their English names (utils/discoverySet.js).
       // `loading` and `stale` hang off the array (useCatalogProducts), so they are carried across the rename.
       const base = tier === 'retail' ? attachMemberPrices(priced, memberIndex) : priced;

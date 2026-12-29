@@ -12,6 +12,7 @@
 // One builder now, holding the union of what either layout needs. stockAdjustmentNote is only rendered
 // by the desktop form; carrying the empty string on the phone costs nothing and removes the reason to
 // keep two versions of this function.
+import { soldInOf } from '@/utils/soldIn.js';
 import { normalizeTestimonials } from './productTestimonials.js';
 import {
   getProductRestockThreshold,
@@ -44,6 +45,8 @@ export const toProductFormState = (product) => {
     // "Foto utama = foto botol": a checkbox on the form, a tag in the row. The tag also sits in internalTags
     // above; normalizeProduct takes the boolean over it, so unticking really removes it.
     bottlePhoto: product.bottlePhoto === true || productMainPhotoIsBottle(product),
+    // "Dijual di": both shops, Indonesia only or abroad only (utils/soldIn.js).
+    soldIn: soldInOf(product),
     restockThreshold: getProductRestockThreshold(product),
     stockAdjustmentNote: '',
     stockCorrections: getProductStockCorrections(product),

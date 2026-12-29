@@ -70,6 +70,7 @@ export const emptyProduct = {
   wear: {},
   featured: false,
   bottlePhoto: false,
+  soldIn: 'both',
   limited: false,
   reserve: false,
   testimonials: [],
@@ -535,6 +536,19 @@ const ProductForm = ({ product = null, onSaved, backTo = '' }) => {
                   <span className="block">Foto utama = foto botol</span>
                   <span className="mt-1 block text-xs font-semibold text-muted-foreground">Centang kalau cover adalah foto botol asli, bukan kartu label. Beranda hanya memajang parfum dengan foto botol, dan katalog mendahulukannya.</span>
                 </span>
+              </label>
+              {/* Dekito, 30 Dec 2026: a perfume can be sold in one shop only. The other shop just does not list it —
+                  no note to buyers (utils/soldIn.js). */}
+              <label className="flex items-start gap-3 rounded-2xl border bg-white px-4 py-3 text-sm font-bold">
+                <span className="flex-1">
+                  <span className="block">Dijual di</span>
+                  <span className="mt-1 block text-xs font-semibold text-muted-foreground">Toko yang tidak dipilih tidak menampilkan parfum ini sama sekali, tanpa keterangan apa pun ke pembeli.</span>
+                </span>
+                <select value={form.soldIn || 'both'} onChange={(event) => updateField('soldIn', event.target.value)} className="rounded-xl border px-3 py-2 text-sm font-bold" aria-label="Dijual di">
+                  <option value="both">Indonesia &amp; luar negeri</option>
+                  <option value="id">Indonesia saja</option>
+                  <option value="en">Luar negeri saja</option>
+                </select>
               </label>
               <label>
                 <span className={caption}>Alamat foto (satu per baris)</span>
