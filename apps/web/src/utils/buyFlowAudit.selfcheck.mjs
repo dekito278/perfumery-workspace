@@ -40,4 +40,15 @@ for (const key of ['cart.giftRandom', 'checkout.shippingPending', 'checkout.tota
 }
 assert.match(MESSAGES.id['cart.giftRandom'], /\{names\}/);
 
-console.log('buyFlowAudit selfcheck OK (welcome code signs in, unpicked vial picked at random, shipping row, quieter abroad card)');
+// The account page (30 Dec 2026): one call to action per unpaid order, tracking once it left, nothing that
+// reads as signed-out to a signed-in buyer, and the gift reads "Gratis".
+const portalPage = read('pages', 'CustomerPortalPage.jsx');
+assert.match(portalPage, /isPayableOrder\(order\) \? null : <PaymentExperiencePanel/, 'the summary box steps aside while the task panel asks for payment');
+assert.match(portalPage, /canUploadPaymentProof\(order\) && !isPayableOrder\(order\)/, 'the action row does not repeat the upload button');
+assert.match(portalPage, /courierSearchUrl && \(order\.shippedAt \|\| \['shipped', 'delivered'\]\.includes\(order\.shipmentStatus\)\)/, 'the courier site only once the parcel left');
+assert.match(portalPage, /currentUser && !searched \? \(\s*<StateBlock[^>]*t\('cust\.noOrders'\)/, 'signed in with nothing yet: no sign-in pitch');
+assert.match(portalPage, /!isInternational && !currentUser \? \(\s*<details/, 'the old-code lookup is for a buyer who is not signed in');
+assert.match(portalPage, /\{currentUser \? null : \(\s*<section[^>]*>\s*<button type="button" onClick=\{\(\) => setSecurityFormOpen/, 'no security question for a Google account');
+assert.match(portalPage, /isFreeVialLine\(item\) \? FREE_VIAL_PRICE_LABEL/, 'the gift vial reads Gratis, not Rp 0');
+
+console.log('buyFlowAudit selfcheck OK (welcome code signs in, unpicked vial picked at random, one pay button on the account page, shipping row, quieter abroad card)');

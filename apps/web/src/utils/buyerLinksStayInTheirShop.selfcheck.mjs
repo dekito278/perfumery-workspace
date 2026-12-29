@@ -132,7 +132,8 @@ for (const file of BUYER_SCREENS) {
     `${file} is a buyer's screen and must not read the shop off the address`,
   );
 }
-assert.ok(rawLinks >= 3, `only ${rawLinks} raw buyer links found — the scan is broken, not the pages`);
+// 2 since 30 Dec 2026: the account page's action row stopped repeating the tracking link of its delivery panel.
+assert.ok(rawLinks >= 2, `only ${rawLinks} raw buyer links found — the scan is broken, not the pages`);
 
 // The region-derived prefix, run.
 assert.equal(shopPrefixForRegion(REGION_EN), EN_PATH_PREFIX, 'the English shop keeps its prefix');

@@ -457,7 +457,7 @@ const portalSource = read('pages', 'CustomerPortalPage.jsx')
 // What must stay true is that whatever list the reorder reads, it reads it THROUGH the split.
 assert.match(portalSource, /const productItems = splitFreeVialLines\(\w+\(order\)\)\.lines;/,
   '"Pesan lagi" must take the bought lines out of the past order, not every line in it');
-assert.match(portalSource, /import \{ splitFreeVialLines \} from '@\/utils\/freeVial\.js';/,
+assert.match(portalSource, /import \{[^}]*\bsplitFreeVialLines\b[^}]*\} from '@\/utils\/freeVial\.js';/,
   'and it must be the real helper, so the rule stays in one place');
 
 // --- The gift is never a sample of what is being bought (visitor audit, 13 Nov 2026) -------------------------
