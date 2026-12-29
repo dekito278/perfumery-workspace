@@ -170,6 +170,27 @@ export const buildBreadcrumbJsonLd = (crumbs = [], origin = getSiteOrigin(), pre
  *   Same leak as the rupiah in the crawler snapshot, one layer in.
  */
 // `description`: the page's own, in its language — the English page used to state the Indonesian one.
+// Change of mind in the Indonesian shop, as the Help page says it (help.returnsChangeMind): a sealed bottle
+// within 7 days, return shipping on the buyer. Stated to Google on every rupiah offer (30 Dec 2026); the
+// English shop states none: its returns are per case and its buyers live in every country.
+export const CHANGE_OF_MIND_RETURN_DAYS = 7;
+export const DOMESTIC_RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'ID',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: CHANGE_OF_MIND_RETURN_DAYS,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+};
+
+// The tab and search-result title of a perfume page: "La rose · Parfum Floral - SOLIVAGANT", so a search for
+// "parfum floral" finds it (30 Dec 2026). A discovery set, or a product with no category, keeps its name alone.
+export const productPageTitle = (name, category = '', english = false) => {
+  const family = String(category || '').trim();
+  if (!family || /discovery/i.test(family)) return `${name} - ${SITE_NAME}`;
+  return `${name} · ${english ? `${family} perfume` : `Parfum ${family}`} - ${SITE_NAME}`;
+};
+
 export const buildProductJsonLd = (product, { origin = getSiteOrigin(), canonicalUrl, offer = null, description = '' } = {}) => {
   if (!product) return null;
   const image = toAbsoluteUrl(product.imageUrl || product.images?.[0] || DEFAULT_SHARE_IMAGE, origin);
@@ -203,6 +224,7 @@ export const buildProductJsonLd = (product, { origin = getSiteOrigin(), canonica
       availability: availabilityUrl(product),
       url,
       seller: { '@type': 'Organization', name: SITE_NAME },
+      ...(offerCurrency === 'IDR' ? { hasMerchantReturnPolicy: DOMESTIC_RETURN_POLICY } : {}),
     };
   }
 

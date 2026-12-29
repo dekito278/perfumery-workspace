@@ -9,7 +9,7 @@ import { shopNameFor } from '../src/utils/discoverySet.js';
 import { plainName } from '../src/utils/scriptName.js';
 import { getOptimizedStorageImageUrl } from '../src/utils/storageImage.js';
 import { PRODUCT_HERO_SIZES, PRODUCT_HERO_WIDTH, getOptimizedProductImageUrl, getProductImageSrcSet } from '../src/utils/productImageSrcSet.js';
-import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH, brandedTitle, metaSnippet as snippet, productMetaDescription, stripTrailingBrand } from '../src/utils/seo.js';
+import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH, DOMESTIC_RETURN_POLICY, productPageTitle, brandedTitle, metaSnippet as snippet, productMetaDescription, stripTrailingBrand } from '../src/utils/seo.js';
 import { schemaAvailability } from '../src/utils/schemaAvailability.js';
 import { stripMarkdown } from '../src/utils/articleExcerpt.js';
 import { indexTierPrices, tierPricesForLine } from '../src/utils/tierPrice.js';
@@ -232,7 +232,7 @@ export const fetchSiteFacts = async (env) => {
 export const fetchPublishedJournal = async (env) => {
   const rows = await restGet(
     env,
-    'journal_posts?select=slug,title,seo_title,seo_description,excerpt,content,cover_image_url,cover_alt,category,published_at,updated_at&status=eq.published&order=published_at.desc',
+    'journal_posts?select=slug,title,seo_title,seo_description,excerpt,content,cover_image_url,cover_alt,related_product_slug,category,published_at,updated_at&status=eq.published&order=published_at.desc',
   );
   if (!Array.isArray(rows)) return [];
   return rows
@@ -246,6 +246,7 @@ export const fetchPublishedJournal = async (env) => {
       excerpt: String(row.excerpt || ''),
       content: String(row.content || ''),
       image: String(row.cover_image_url || ''),
+      relatedProductSlug: String(row.related_product_slug || ''),
       category: String(row.category || ''),
       publishedAt: row.published_at || '',
       updatedAt: row.updated_at || row.published_at || '',
@@ -359,6 +360,7 @@ const productJsonLd = (product, siteUrl, canonical, { english = false, descripti
       availability: schemaAvailability({ stock: product.stock, variants: product.variants }),
       url: canonical,
       seller: { '@type': 'Organization', name: BRAND },
+      ...(offer.currency === 'IDR' ? { hasMerchantReturnPolicy: DOMESTIC_RETURN_POLICY } : {}),
     };
   }
   return jsonLd;
@@ -394,7 +396,7 @@ export const writeProductPages = (distRoot, baseHtml, products, siteUrl) => {
       const description = productMetaDescription(shown.name, english ? (product.descriptionEn || product.description) : product.description);
 
       let html = setDocumentLanguage(baseHtml, lang);
-      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(productPageTitle(shown.name, product.category, english))}</title>`);
       html = upsertMeta(html, 'name', 'description', description);
       html = upsertCanonical(html, canonical);
       html = upsertAlternates(html, alternates);

@@ -44,7 +44,7 @@ import ProductReviews from '@/components/storefront/ProductReviews.jsx';
 import InternationalShippingQuote from '@/components/storefront/InternationalShippingQuote.jsx';
 import { formatRupiah, getPrimaryVariant, isProductVisibleInStorefront } from '@/services/productCatalogService.js';
 import { shopPrefixForRegion } from '@/utils/storefrontRegion.js';
-import { DEFAULT_SHARE_IMAGE, buildBreadcrumbJsonLd, buildProductJsonLd, getSiteOrigin, productMetaDescription, shopCanonicalUrl, toAbsoluteUrl } from '@/utils/seo.js';
+import { DEFAULT_SHARE_IMAGE, buildBreadcrumbJsonLd, buildProductJsonLd, getSiteOrigin, productMetaDescription, productPageTitle, shopCanonicalUrl, toAbsoluteUrl } from '@/utils/seo.js';
 import { usdPriceFor } from '@/utils/usdPrice.js';
 import { getScarcityLabel } from '@/utils/stockScarcity.js';
 import { isPlaceholderMood } from '@/utils/productMood.js';
@@ -332,7 +332,7 @@ const PublicProductDetailPage = ({ slug: slugProp = '' } = {}) => {
   return (
     <>
       <Helmet>
-        <title>{pageName} - SOLIVAGANT</title>
+        <title>{productPageTitle(pageName, product.category, region === 'en')}</title>
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="product" />
