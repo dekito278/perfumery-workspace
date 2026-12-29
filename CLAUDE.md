@@ -131,6 +131,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   .Wayback (29 Dec 2026, from his own post's photos): a wet road under an overpass at night, red flare smoke, a sign whose arrow
   points back; a flare on the asphalt, crushed cherries, almond petals in red smoke; a crowd as black silhouettes under an old beam
   and a blank banner; flares die, embers, an animal's eyes; the road empty → cream; no bottle yet. Music: lo-fi e-piano, sub bass.
+  HUG N°1 (29 Dec 2026): a delivery room at night, cold blue, the clock stopped; a steel tray; soap, foam, powder in a beam; the
+  warmer's lamp turns the room warm over a folded swaddle; a drop of milk; morning, the clock moving → cream; no baby, no person,
+  no blood drawn; no bottle yet. Music: music-box lullaby, soft strings, a heartbeat.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
   Every designed page also gets a door on Home ("Masuk ke dunianya", 29 Dec 2026): one still from its film in
   `WORLD_FRAMES` (`components/storefront/PerfumeWorlds.jsx`); guard `perfumeWorlds` fails the build without it.

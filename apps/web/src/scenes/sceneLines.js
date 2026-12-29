@@ -319,7 +319,21 @@ export const waybackLines = (description) => {
   return { memory: memory[0], road: cut[1], cherry: cut[2], almond: cut[3], dark: cut[4], wild: cut[5], lost: lost[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines, 'samhain': samhainLines, 'wayback': waybackLines };
+// HUG N°1 (29 Dec 2026): the moment of birth, when time stops; HUG holds the wonder of a first embrace: the clean delivery room,
+// warm skin; mild soap and the first milk; it opens metallic, then turns sweet, warm and milky; clean, yet something living
+// stays inside it (the rest of the last paragraph, on cream). No baby, no person, no blood is drawn.
+export const hugLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const born = sentences(paragraphs[0]);
+  const last = sentences(paragraphs[2]);
+  if (born.length !== 1 || last.length < 2) return null;
+  const cut = paragraphs[1].replace(/\s+/g, ' ').match(/^(HUG\b[^:]*:)\s+([^,]+,\s+[^,]+,)\s+(.+)$/);
+  if (!cut) return null;
+  return { born: born[0], hug: cut[1], clean: cut[2], milk: cut[3], opens: last[0], alive: last.slice(1).join(' ') };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines, 'samhain': samhainLines, 'wayback': waybackLines, 'hug-n-1': hugLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

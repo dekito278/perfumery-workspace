@@ -80,6 +80,7 @@ const DESIGNED_OPENINGS = {
   'everyone-like-dark-fragrance': lazy(() => import('@/scenes/everyone-like-dark-fragrance/EldfScene.jsx')),
   'samhain': lazy(() => import('@/scenes/samhain/SamhainScene.jsx')),
   'wayback': lazy(() => import('@/scenes/wayback/WaybackScene.jsx')),
+  'hug-n-1': lazy(() => import('@/scenes/hug-n-1/HugScene.jsx')),
 };
 
 
