@@ -1,5 +1,6 @@
 /* Journey pages: from the perfume's night to cream. Everything is under .jr (and the shared .mk-day), so no other page changes.
    Each perfume gives its colours here, as RGB triplets: the night, the shade behind words, the glow and the ink. */
+.jr--hug-n-1 { --jr-night: 14 18 26; --jr-shade: 8 10 16; --jr-glow: 255 200 150; --jr-ink: 255 250 244; }
 .jr--wayback { --jr-night: 12 4 5; --jr-shade: 8 2 3; --jr-glow: 255 110 90; --jr-ink: 255 246 240; }
 .jr--samhain { --jr-night: 6 8 18; --jr-shade: 3 4 10; --jr-glow: 255 170 100; --jr-ink: 255 248 240; }
 .jr--everyone-like-dark-fragrance { --jr-night: 14 10 8; --jr-shade: 8 6 4; --jr-glow: 255 196 140; --jr-ink: 255 248 238; }
@@ -71,8 +72,8 @@
 .jr-line--day { padding-bottom: max(11vh, 76px); padding-bottom: max(11svh, 76px); }
 .jr-line--day::before { display: none; }
 /* Bright whisky and cream (Vanille Planifolia), the pale sea surface (Ambar Sagara), the pale iris morning (L'iris): a darker veil and shadow keep them readable. */
-.jr--vanille-planifolia .jr-line:not(.jr-line--day)::before, .jr--ambar-segara .jr-line:not(.jr-line--day)::before, .jr--l-iris .jr-line:not(.jr-line--day)::before { background: linear-gradient(transparent, rgb(var(--jr-shade) / 0.5) 22%, rgb(var(--jr-shade) / 0.85) 44%, rgb(var(--jr-shade) / 0.94) 70%, rgb(var(--jr-shade) / 0.94)); }
-.jr--vanille-planifolia .jr-line:not(.jr-line--day) .jr-say, .jr--ambar-segara .jr-line:not(.jr-line--day) .jr-say, .jr--l-iris .jr-line:not(.jr-line--day) .jr-say { text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 18px rgb(var(--jr-shade)); }
+.jr--vanille-planifolia .jr-line:not(.jr-line--day)::before, .jr--ambar-segara .jr-line:not(.jr-line--day)::before, .jr--l-iris .jr-line:not(.jr-line--day)::before, .jr--hug-n-1 .jr-line:not(.jr-line--day)::before { background: linear-gradient(transparent, rgb(var(--jr-shade) / 0.5) 22%, rgb(var(--jr-shade) / 0.85) 44%, rgb(var(--jr-shade) / 0.94) 70%, rgb(var(--jr-shade) / 0.94)); }
+.jr--vanille-planifolia .jr-line:not(.jr-line--day) .jr-say, .jr--ambar-segara .jr-line:not(.jr-line--day) .jr-say, .jr--l-iris .jr-line:not(.jr-line--day) .jr-say, .jr--hug-n-1 .jr-line:not(.jr-line--day) .jr-say { text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 0 18px rgb(var(--jr-shade)); }
 .jr-line--day .jr-say { color: #22110a; text-shadow: 0 0 14px #fbf3e4, 0 0 5px #fbf3e4; font-size: clamp(26px, 7vw, 46px); }
 
 /* Under the header, clear of the buy button, the buy bar, the welcome card and back-to-top, which all live at the bottom. */

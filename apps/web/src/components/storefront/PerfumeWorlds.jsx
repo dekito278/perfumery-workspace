@@ -34,6 +34,7 @@ export const WORLD_FRAMES = {
   'everyone-like-dark-fragrance': 40,
   'samhain': 40,
   'wayback': 116,
+  'hug-n-1': 100,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
