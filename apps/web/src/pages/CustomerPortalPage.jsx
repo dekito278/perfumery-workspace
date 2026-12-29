@@ -32,7 +32,7 @@ import {
 import { buildCourierTrackingSearchUrl, buildPublicTrackingUrl } from '@/services/publicTrackingService.js';
 import { createDokuCheckout, refreshDokuPaymentStatus } from '@/services/dokuCheckoutService.js';
 import { addCartItem, isManualTransferPayment, MANUAL_TRANSFER_PAYMENT } from '@/services/cartService.js';
-import { splitFreeVialLines } from '@/utils/freeVial.js';
+import { FREE_VIAL_PRICE_LABEL, isFreeVialLine, splitFreeVialLines } from '@/utils/freeVial.js';
 import { setAppliedVoucherCode } from '@/services/voucherService.js';
 import { seedCheckoutDraft } from '@/hooks/useCheckoutFlow.js';
 import {
@@ -592,7 +592,7 @@ const OrderItems = ({ order }) => {
                     <span className="block text-[11px] text-ng-dust line-through">{formatTotal(line.originalTotal)}</span>
                     <span className="block">{formatTotal(line.discountedTotal)}</span>
                   </>
-                ) : item.price || formatTotal(line.originalTotal)}
+                ) : isFreeVialLine(item) ? FREE_VIAL_PRICE_LABEL : item.price || formatTotal(line.originalTotal)}
               </span>
             </div>
             {hasDiscount ? (
@@ -718,7 +718,9 @@ const ShipmentPanel = ({ order }) => {
           {t('cust.trackWaybill')}
         </a>
       ) : null}
-      {!order.trackingUrl && courierSearchUrl ? (
+      {/* Only once the parcel has left: before that the courier's site has nothing to find, and the shop
+          keeps no waybill to search with (30 Dec 2026). */}
+      {!order.trackingUrl && courierSearchUrl && (order.shippedAt || ['shipped', 'delivered'].includes(order.shipmentStatus)) ? (
         <a href={courierSearchUrl} target="_blank" rel="noreferrer" className="ng-btn mt-3">
           <ExternalLink className="h-4 w-4" />
           {t('cust.searchWaybill')}
@@ -762,13 +764,13 @@ const SelfServiceActions = ({
 
   return (
     <div className="mt-4 flex flex-wrap gap-2">
-      {canUploadPaymentProof(order) ? (
+      {canUploadPaymentProof(order) && !isPayableOrder(order) ? (
         <Link to={paymentPath} className={primaryClass}>
           <Upload className="h-4 w-4" />
           {t('cust.uploadProofShort')}
         </Link>
       ) : null}
-      {showOpenPayment ? (
+      {showOpenPayment && !isPayableOrder(order) ? (
         <Link to={paymentPath} className={primaryClass}>
           <CreditCard className="h-4 w-4" />
           {t('cust.continuePay')}
@@ -778,22 +780,7 @@ const SelfServiceActions = ({
         <FileText className="h-4 w-4" />
         {t('cust.downloadInvoice')}
       </Link>
-      {canTrackShipment(order) ? (
-        <a href={order.trackingUrl} target="_blank" rel="noreferrer" className={primaryClass}>
-          <ExternalLink className="h-4 w-4" />
-          {t('cust.trackParcel')}
-        </a>
-      ) : null}
-      {!canTrackShipment(order) && courierSearchUrl ? (
-        <a href={courierSearchUrl} target="_blank" rel="noreferrer" className={primaryClass}>
-          <ExternalLink className="h-4 w-4" />
-          {t('cust.searchWaybill')}
-        </a>
-      ) : null}
-      <a href={buildPublicTrackingUrl(order.orderNumber, { basename: shopPrefixForRegion(region) })} target="_blank" rel="noreferrer" className={outlineClass}>
-        <ExternalLink className="h-4 w-4" />
-        {t('cust.publicTracking')}
-      </a>
+      {/* Tracking lives in the delivery panel above; it was here a second time (30 Dec 2026). */}
       <button type="button" onClick={() => onReorder(order)} disabled={!canReorder} className={`${outlineClass} disabled:opacity-50`}>
         <ShoppingBag className="h-4 w-4" />
         {t('cust.orderAgain')}
@@ -1360,7 +1347,9 @@ const CustomerPortalPage = () => {
             </div>
             {/* Not abroad (Dekito, 18 Nov 2026): the customer code and member pricing are Indonesian-shop
                 things, so the English shop does not mention them at all. */}
-            {!isInternational ? (
+            {/* Signed in, the old code is LINKED in the account settings and old orders are claimed below them: this
+                lookup was a second door to the same place (30 Dec 2026). */}
+            {!isInternational && !currentUser ? (
             <details className="rounded-none border bg-transparent p-4" open={Boolean(customerCode || lastCustomerCode) || undefined}>
               <summary className="ng-mono flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-ng-dust">
                 {t('cust.haveOldCode')}
@@ -1511,6 +1500,9 @@ const CustomerPortalPage = () => {
                   </div>
                 </section>
 
+                {/* A security question guards a customer CODE. A Google sign-in is its own guard, so the signed-in
+                    buyer is not asked about "dashboard protection" (30 Dec 2026). */}
+                {currentUser ? null : (
                 <section className="rounded-none border bg-transparent p-4">
                   <button type="button" onClick={() => setSecurityFormOpen((open) => !open)} className="flex w-full items-center justify-between gap-4 text-left">
                     <span className="flex min-w-0 items-center gap-3">
@@ -1565,6 +1557,7 @@ const CustomerPortalPage = () => {
                     </form>
                   ) : null}
                 </section>
+                )}
 
                 <section className="rounded-none border bg-transparent p-5">
                   <h2 className="ng-display text-[1.75rem]">{t('cust.orderProgress')}</h2>
@@ -1581,7 +1574,7 @@ const CustomerPortalPage = () => {
                                 <h3 className="text-lg font-bold">{order.orderNumber}</h3>
                                 <StatusBadge status={order.status} />
                                 <PaymentBadge status={order.paymentStatus} />
-                                {isManualTransferPayment(order.paymentProvider) ? <PaymentProofBadge status={order.paymentProofStatus || 'missing'} /> : null}
+                                {isManualTransferPayment(order.paymentProvider) && !(order.paymentStatus === 'paid' && [undefined, '', 'missing'].includes(order.paymentProofStatus)) ? <PaymentProofBadge status={order.paymentProofStatus || 'missing'} /> : null}
                                 {order.shipmentStatus && order.shipmentStatus !== 'not_ready' ? <ShipmentBadge status={order.shipmentStatus} /> : null}
                               </div>
                               <p className="mt-1 text-sm font-semibold text-ng-dust">{formatDate(order.createdAt, t)}</p>
@@ -1597,13 +1590,17 @@ const CustomerPortalPage = () => {
                             <OrderItems order={order} />
                             {bespoke ? <BespokeDetailPanel item={bespokeItem} /> : null}
                             <BespokeProductionPanel order={order} />
-                            <PaymentExperiencePanel order={order} />
+                            {/* While the order can be paid, the task panel below is the one call to action: the
+                                summary, the proof box and the action row said the same thing again (30 Dec 2026). */}
+                            {isPayableOrder(order) ? null : <PaymentExperiencePanel order={order} />}
                             <PaymentTaskPanel
                               onRenewDokuPayment={renewDokuPayment}
                               order={order}
                               renewing={refreshingPaymentOrder === order.orderNumber}
                             />
-                            <PaymentProofPanel order={order} />
+                            {/* Only a proof there is something to say about: a missing one is asked for by the task panel while
+                                the order can be paid, and means nothing once Dekito has marked it paid. */}
+                            {['submitted', 'approved', 'rejected'].includes(order.paymentProofStatus) ? <PaymentProofPanel order={order} /> : null}
                             <ShipmentPanel order={order} />
                             <div className="mt-4 rounded-none border border-ng-bone/10 bg-ng-card p-4">
                               <div className="flex items-start justify-between gap-3">
@@ -1638,6 +1635,10 @@ const CustomerPortalPage = () => {
                   </div>
                 </section>
               </>
+            ) : currentUser && !searched ? (
+              // Signed in, nothing on the account yet: the sign-in pitch and its "1 · Masuk dengan Google" step
+              // read as if the buyer were signed out ("Not signed in yet" in English). 30 Dec 2026.
+              <StateBlock className="bg-ng-deep" icon={PackageCheck} title={t('cust.noOrders')} description={t('cust.noOrdersBody')} />
             ) : (
               <section className="overflow-hidden rounded-none border border-ng-bone/10 bg-transparent">
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
