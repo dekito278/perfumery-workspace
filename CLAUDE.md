@@ -128,6 +128,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   wilted roses on hay, honeycomb and melting beeswax, wool and suede, moss, tar smoke → cream; no bottle yet. Music: lounge e-piano, cello rub.
   Samhain (27 Dec 2026): a misty night field, a ring of faceless cloaked silhouettes round a fire, apples, pumpkins, spilled rum;
   circling, one figure too many; the fire sinks, sugar burns, coffin wood → cream and the bottle (`1-terang`). Music: drone, frame drum, flute.
+  .Wayback (29 Dec 2026, from his own post's photos): a wet road under an overpass at night, red flare smoke, a sign whose arrow
+  points back; a flare on the asphalt, crushed cherries, almond petals in red smoke; a crowd as black silhouettes under an old beam
+  and a blank banner; flares die, embers, an animal's eyes; the road empty → cream; no bottle yet. Music: lo-fi e-piano, sub bass.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
   Every designed page also gets a door on Home ("Masuk ke dunianya", 29 Dec 2026): one still from its film in
   `WORLD_FRAMES` (`components/storefront/PerfumeWorlds.jsx`); guard `perfumeWorlds` fails the build without it.
