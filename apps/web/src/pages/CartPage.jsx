@@ -13,7 +13,8 @@ import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
 import { useAppliedVoucher } from '@/hooks/useAppliedVoucher.js';
-import { WELCOME_VOUCHER_CODE } from '@/utils/memberOffer.js';
+import { WELCOME_VOUCHER_CODE, rememberWelcomeAfterSignIn, takeWelcomeAfterSignIn } from '@/utils/memberOffer.js';
+import { useAuth } from '@/contexts/AuthContext.jsx';
 import { useCart } from '@/hooks/useCart.js';
 import { useMemberPrices, useStorefrontProducts, useTierPrices } from '@/hooks/useStorefrontProducts.js';
 import { memberSavingForCart, shouldOfferMemberPrice } from '@/utils/memberPriceNudge.js';
@@ -44,6 +45,19 @@ const CartPage = () => {
   const offerMemberSignIn = shouldOfferMemberPrice({ saving: memberSaving, isMember: tier === 'member' || tier === 'reseller' });
   const { t } = useTranslate();
   const voucher = useAppliedVoucher(summary.subtotal, items);
+  const { currentUser, loginWithGoogle } = useAuth();
+  // The welcome code needs an account. Signed in, the tap applies it; not signed in, the tap signs in with
+  // Google and the code goes on when the buyer lands back here.
+  const useWelcomeCode = () => {
+    if (currentUser) return voucher.applyVoucher(WELCOME_VOUCHER_CODE);
+    rememberWelcomeAfterSignIn();
+    return loginWithGoogle(`${window.location.origin}${window.location.pathname}`).catch(() => takeWelcomeAfterSignIn());
+  };
+  useEffect(() => {
+    if (currentUser && takeWelcomeAfterSignIn()) voucher.applyVoucher(WELCOME_VOUCHER_CODE);
+    // voucher is a fresh object every render; this runs when the account arrives, once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser]);
   // On a phone the answer to a code landed under the sticky "Lanjut ke checkout" bar (visitor audit,
   // 13 Nov 2026): brought to the middle of the screen when it appears.
   const codeMessageRef = useRef(null);
@@ -258,8 +272,8 @@ const CartPage = () => {
                         {voucher.appliedVoucher ? null : (
                           <>
                             <span className="mt-2 text-ng-sand">{t('price.welcomeHint')}</span>
-                            <button type="button" className="ng-btn ng-btn--ghost self-start" onClick={() => voucher.applyVoucher(WELCOME_VOUCHER_CODE)} disabled={voucher.loading}>
-                              {t('price.welcomeUse')}
+                            <button type="button" className="ng-btn ng-btn--ghost self-start" onClick={useWelcomeCode} disabled={voucher.loading}>
+                              {t(currentUser ? 'price.welcomeUse' : 'price.welcomeSignInUse')}
                             </button>
                           </>
                         )}

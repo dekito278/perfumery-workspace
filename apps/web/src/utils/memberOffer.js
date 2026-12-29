@@ -15,3 +15,18 @@ export const MEMBER_SAVING_UP_TO_PERCENT = 20;
 export const isWelcomeVoucher = (code) => (
   String(code || '').trim().toUpperCase().replace(/\s+/g, '') === WELCOME_VOUCHER_CODE
 );
+
+// A visitor who is not signed in taps "Pakai kode ini": they are sent to Google first, and the code goes on
+// when they land back on the cart (29 Dec 2026: the tap only answered in red "Masuk dengan Google dulu", with
+// no way to sign in beside it, to the very visitors the code is for). Per tab, read once.
+const WELCOME_AFTER_SIGN_IN_KEY = 'solivagant.welcomeAfterSignIn.v1';
+export const rememberWelcomeAfterSignIn = () => {
+  try { window.sessionStorage.setItem(WELCOME_AFTER_SIGN_IN_KEY, '1'); } catch { /* not remembered */ }
+};
+export const takeWelcomeAfterSignIn = () => {
+  try {
+    const pending = window.sessionStorage.getItem(WELCOME_AFTER_SIGN_IN_KEY) === '1';
+    window.sessionStorage.removeItem(WELCOME_AFTER_SIGN_IN_KEY);
+    return pending;
+  } catch { return false; }
+};

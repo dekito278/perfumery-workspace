@@ -67,4 +67,9 @@ for (const key of ['price.memberHint', 'why.member.body']) {
 }
 const cart = fs.readFileSync(new URL('../pages/CartPage.jsx', import.meta.url), 'utf8');
 assert.match(cart, /voucher\.applyVoucher\(WELCOME_VOUCHER_CODE\)/, 'the cart applies the welcome code in one tap');
+// Not signed in, the same tap signs in with Google and the code goes on back in the cart: never a bare
+// red "Masuk dengan Google dulu" with no way to sign in beside it (29 Dec 2026).
+assert.match(cart, /rememberWelcomeAfterSignIn\(\);\s*return loginWithGoogle\(/, 'a guest tap signs in first');
+assert.match(cart, /currentUser && takeWelcomeAfterSignIn\(\)\) voucher\.applyVoucher\(WELCOME_VOUCHER_CODE\)/, 'and the code goes on after sign-in');
+assert.match(cart, /t\(currentUser \? 'price\.welcomeUse' : 'price\.welcomeSignInUse'\)/, 'the button says it will sign in');
 console.log('welcomeVoucher copy OK');

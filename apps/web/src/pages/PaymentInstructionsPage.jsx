@@ -119,7 +119,9 @@ const PaymentInstructionsPage = () => {
       </Helmet>
       <div className="solivagant-editorial-home">
         <PublicHeader />
-        <main>
+        {/* Room held while the order loads: the footer sat under one line of "loading" and jumped down when the
+            page arrived (CLS 0.22 on a slow phone, 29 Dec 2026). */}
+        <main className="min-h-[70vh]">
         <section className="ng-section">
           <div className="ng-container pay-link flex max-w-[760px] flex-col gap-6">
           <p className="ng-eyebrow ng-mono m-0">{t('pay.link.eyebrow')}</p>

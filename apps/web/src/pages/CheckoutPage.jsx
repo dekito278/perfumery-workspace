@@ -35,6 +35,18 @@ const courierLabels = checkoutCourierOptions.reduce((labels, courier) => ({
   [courier.courierCode]: courier.label,
 }), {});
 
+// "Masuk dengan Google — alamat & data terisi otomatis" as the action on one line and the why under it,
+// smaller: as one sentence it broke into three ragged lines on a phone (buy-flow audit, 29 Dec 2026).
+const ActionThenWhy = ({ text }) => {
+  const [action, ...why] = String(text || '').split(' — ');
+  return (
+    <span className="min-w-0 text-left leading-snug">
+      <span className="block">{action}</span>
+      {why.length ? <span className="block text-[13px] text-ng-dust">{why.join(' — ')}</span> : null}
+    </span>
+  );
+};
+
 const CheckoutPage = () => {
   const { t } = useTranslate();
   const { items, summary, clear, setGifts } = useCart();
@@ -45,6 +57,7 @@ const CheckoutPage = () => {
   const catalogProducts = useStorefrontProducts();
   // One per bottle since 18 Nov 2026: the picker stays while a vial the bottles earned is still unchosen.
   const { gifts: chosenGifts, bottles: boughtBottles } = splitFreeVialLines(items);
+  const vialsUnpicked = Math.max(0, freeVialAllowance(boughtBottles) - chosenGifts.length);
   const giftsSettled = chosenGifts.length >= freeVialAllowance(boughtBottles)
     && !chosenGifts.some((gift) => giftScentIsBought(gift, boughtNames(items)));
   const { currentUser, loginWithGoogle } = useAuth();
@@ -247,11 +260,9 @@ const CheckoutPage = () => {
                       <button type="button" onClick={handleGoogleLogin} className="ng-btn ng-btn--ghost ng-btn--block !min-h-[56px] !justify-start !normal-case !tracking-normal !font-ng-body !text-[15px]">
                         <UserRound className="h-4 w-4 shrink-0" aria-hidden="true" />
                         {/* Left-aligned: centred, the sentence broke into three ragged lines on a phone (buyer walk, 26 Nov 2026). */}
-                        <span className="min-w-0 text-left leading-snug">
-                          {memberSaving > 0
-                            ? t('checkout.signInSaving')
-                            : t('checkout.signInPlain')}
-                        </span>
+                        <ActionThenWhy text={memberSaving > 0
+                          ? t('checkout.signInSaving')
+                          : t('checkout.signInPlain')} />
                       </button>
                     )}
                     {/* No code fields here (Dekito, 13 Nov 2026: too many codes). A member code goes in the one
@@ -459,6 +470,14 @@ const CheckoutPage = () => {
                   {/* A to-do list until the buyer tries to order, an error after: in red on arrival it read as a failure
                       before anything had been typed (2026-11-02). */}
                   {!canSubmitCheckout && items.length ? <p id="checkout-missing" role="status" className={`ng-notice${triedSubmit ? ' ng-notice--error' : ''}`}>{t('checkout.missingFields', { fields: missingFields || t('checkout.missingFieldsFallback') })}</p> : null}
+                  {/* A vial left unpicked ships as no vial, and nothing said so (buy-flow audit, 29 Dec 2026). A reminder,
+                      never a block: the buyer may simply not want one. */}
+                  {vialsUnpicked ? (
+                    <p className="ng-notice" role="status">
+                      {t('checkout.vialUnpicked', { count: vialsUnpicked })}{' '}
+                      <button type="button" className="ng-link underline underline-offset-4" onClick={() => document.getElementById('checkout-free-vial')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>{t('checkout.vialUnpickedGo')}</button>
+                    </p>
+                  ) : null}
                   <button type="submit" className="ng-btn ng-btn--lg ng-btn--block" disabled={!items.length || saving}>
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
                     {saving ? t('checkout.processing') : t('checkout.placeOrder')}
@@ -488,6 +507,7 @@ const CheckoutPage = () => {
                     ))}
                   </div>
                   {/* Also while the chosen vial's bottle is in the cart: the picker releases it and says so. */}
+                  <span id="checkout-free-vial" aria-hidden="true" />
                   {giftsSettled ? null : <FreeVialPicker items={items} products={catalogProducts} onPick={setGifts} />}
 
                   <dl className="m-0 flex flex-col gap-3 text-[15px]">
@@ -495,12 +515,12 @@ const CheckoutPage = () => {
                       <dt className="text-ng-dust">{t('checkout.subtotal')}</dt>
                       <dd className="m-0">{formatTotal(summary.subtotal)}</dd>
                     </div>
-                    {shippingFee ? (
-                      <div className="flex justify-between gap-4">
-                        <dt className="text-ng-dust">{t('checkout.shipping')}</dt>
-                        <dd className="m-0">{formatTotal(shippingFee)}</dd>
-                      </div>
-                    ) : null}
+                    {/* Always a shipping row: with none, "Total" read as the final price before any courier was
+                        chosen (buy-flow audit, 29 Dec 2026). */}
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-ng-dust">{t('checkout.shipping')}</dt>
+                      <dd className={`m-0${selectedShipping ? '' : ' text-ng-ash'}`}>{selectedShipping ? formatTotal(shippingFee) : t('checkout.shippingPending')}</dd>
+                    </div>
                     {voucher.discountAmount ? (
                       <div className="flex justify-between gap-4">
                         <dt className="text-ng-dust">Voucher {voucher.appliedVoucher?.code}</dt>
@@ -508,7 +528,7 @@ const CheckoutPage = () => {
                       </div>
                     ) : null}
                     <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-ng-bone/30 pt-4">
-                      <dt className="ng-mono text-ng-dust">{t('checkout.total')}</dt>
+                      <dt className="ng-mono text-ng-dust">{t(selectedShipping ? 'checkout.total' : 'checkout.totalBeforeShipping')}</dt>
                       <dd className="m-0 font-ng-display text-[34px] leading-none">{formatTotal(totalDue)}</dd>
                     </div>
                   </dl>

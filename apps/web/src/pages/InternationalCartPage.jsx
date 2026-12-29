@@ -14,6 +14,7 @@ import { buildWhatsAppCheckoutUrl, getStorefrontWhatsAppNumber } from '@/service
 import InternationalShippingQuote from '@/components/storefront/InternationalShippingQuote.jsx';
 import InternationalOrderForm from '@/components/storefront/InternationalOrderForm.jsx';
 import FreeVialPicker from '@/components/storefront/FreeVialPicker.jsx';
+import { freeVialAllowance, splitFreeVialLines } from '@/utils/freeVial.js';
 import StaleCatalogNotice from '@/components/storefront/StaleCatalogNotice.jsx';
 import ProductVisual from '@/components/storefront/ProductVisual.jsx';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
@@ -48,6 +49,9 @@ import { pickCartSuggestions } from '@/utils/curatedProducts.js';
 const InternationalCartPage = () => {
   const { t } = useTranslate();
   const { items, updateQuantity, removeItem, setGifts } = useCart();
+  // An unpicked vial ships as no vial; said beside the order button, never a block (29 Dec 2026).
+  const vialSplit = splitFreeVialLines(items);
+  const vialsUnpicked = Math.max(0, freeVialAllowance(vialSplit.bottles) - vialSplit.gifts.length);
   const catalog = useStorefrontProducts();
   const quote = useCartInternationalQuote(items);
   const phone = getStorefrontWhatsAppNumber();
@@ -158,7 +162,7 @@ const InternationalCartPage = () => {
                   {/* The gift, in both shops since 2026-10-06. Every word of it comes from the message file, so
                       it reads in English here; the line it writes into the cart carries Dekito's own Indonesian
                       'Gratis' for the packing slip, which the buyer never sees. */}
-                  <FreeVialPicker items={items} products={catalog} onPick={setGifts} />
+                  <div id="cart-free-vial"><FreeVialPicker items={items} products={catalog} onPick={setGifts} /></div>
                 </div>
 
                 {/* An empty cart has nothing to sum: the box said Subtotal Rp 0, listed a free vial, and offered the
@@ -168,6 +172,12 @@ const InternationalCartPage = () => {
                     <p className="ng-mono m-0 text-ng-ash">{t('cart.summaryEyebrow')}</p>
                     <h2 id="intl-cart-summary" className="sr-only">{t('cart.summary')}</h2>
                     {lines.length ? <InternationalShippingQuote quote={quote} /> : null}
+                    {lines.length && vialsUnpicked ? (
+                      <p className="ng-notice m-0" role="status">
+                        {t('checkout.vialUnpicked', { count: vialsUnpicked })}{' '}
+                        <button type="button" className="ng-link underline underline-offset-4" onClick={() => document.getElementById('cart-free-vial')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>{t('checkout.vialUnpickedGo')}</button>
+                      </p>
+                    ) : null}
                     {canPlaceHere ? <InternationalOrderForm quote={quote} /> : null}
                     {/* WhatsApp is an equal way to order (Dekito, 11 Dec 2026), not a question box: the draft carries
                         the basket, the country and the total, and the address and payment are settled in the chat.
