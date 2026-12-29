@@ -30,7 +30,7 @@ export const WORLD_FRAMES = {
   'l-iris': 120,
   'animal-farm': 150,
   'jason-voorhees': 150,
-  'bloody-luwak': 120,
+  'bloody-luwak': 150,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
