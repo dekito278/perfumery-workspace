@@ -215,6 +215,11 @@ const NOT_A_SCREEN = {
     why: 'one card inside an article, not a page that can warn',
     stillTrue: (source) => !/<main\b/.test(source),
   },
+  'pages/PublicJournalArticlePage.jsx': {
+    why: 'reads the catalogue only for the related bottle photo in the share tags (30 Dec 2026); its one '
+      + 'price is inside JournalRelatedProduct, excused above',
+    stillTrue: (source) => !showsAPrice(source),
+  },
   'components/storefront/FreeVialPrompt.jsx': {
     why: 'offers aroma NAMES for a gift and quotes no number at all; a stale list can only offer an '
       + 'aroma that is gone, which reconcileCartLines drops and the order endpoint refuses',

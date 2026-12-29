@@ -17,6 +17,7 @@ import {
   getPublishedJournalPosts,
 } from '@/services/journalPostsSupabaseService.js';
 import { useScrollReveal } from '@/hooks/useScrollReveal.js';
+import { useStorefrontProducts } from '@/hooks/useStorefrontProducts.js';
 import { formatDate } from '@/utils/formatting.js';
 // The shared helpers fall back to the production site URL; this page had its own copies that fell back to
 // window.location.origin, so an article viewed on a Vercel preview or a bare domain published a canonical,
@@ -101,7 +102,11 @@ const PublicJournalArticlePage = () => {
   // The address a reader SHARES is the one of the shop they are in: an English reader copied the Indonesian
   // address and, through "Open", was taken out of /en (visitor audit, 13 Nov 2026). The canonical stays.
   const shareUrl = shopCanonicalUrl(canonicalPath, isInternational ? 'en' : 'id', siteOrigin);
-  const shareImageUrl = toAbsoluteUrl(post?.cover_image_url || DEFAULT_SHARE_IMAGE, siteOrigin);
+  // No cover? The photo of the perfume the article is about, so the article has a picture in search results
+  // and link previews (30 Dec 2026). A real bottle photo from the catalogue, never a made-up one.
+  const storefrontProducts = useStorefrontProducts();
+  const relatedImage = storefrontProducts.find((item) => item.slug === String(post?.related_product_slug || '').trim())?.imageUrl;
+  const shareImageUrl = toAbsoluteUrl(post?.cover_image_url || relatedImage || DEFAULT_SHARE_IMAGE, siteOrigin);
   const publishedDate = post?.published_at || post?.created;
   const modifiedDate = post?.updated || post?.published_at || post?.created;
   const jsonLd = post ? {

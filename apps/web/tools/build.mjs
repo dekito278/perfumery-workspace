@@ -2,7 +2,7 @@
 
 import { undefinedExportsIn } from '../src/utils/chunkExportsAreDefined.js';
 import { spawnSync } from 'node:child_process';
-import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH } from '../src/utils/seo.js';
+import { DEFAULT_SHARE_IMAGE as SHARE_IMAGE_PATH, buildOrganizationJsonLd, buildWebSiteJsonLd } from '../src/utils/seo.js';
 import { MESSAGES, translate } from '../src/i18n/messages.js';
 import { DEFAULT_SITE_FACTS } from '../src/data/siteFacts.js';
 import { snippetImbalanceLimit } from '../src/utils/snippetBalance.js';
@@ -240,6 +240,13 @@ const renderStaticFallback = (page, lang, facts = DEFAULT_SITE_FACTS) => {
 // `products` are the live rows the sitemap is built from. The catalogue snapshot lists them instead of a
 // hand-written array: that array had gone stale and was advertising four discontinued perfumes with
 // prices to every crawler and every visitor without JavaScript.
+// The shop's name, logo and contact, for a crawler that reads the home page without running it: the live
+// page adds the same two blocks once it runs (HomePage.jsx). 30 Dec 2026.
+const withHomeJsonLd = (html, route, siteUrl, region) => (route !== '/home' || !siteUrl ? html : html.replace('</head>', [
+  buildOrganizationJsonLd(siteUrl, process.env.VITE_STOREFRONT_WHATSAPP_NUMBER, region),
+  buildWebSiteJsonLd(siteUrl, region),
+].map((block) => `\t\t<script type="application/ld+json">${JSON.stringify(block)}</script>\n`).join('') + '\t</head>'));
+
 const writeStaticPublicPages = (siteUrl, products = [], journal = [], facts = DEFAULT_SITE_FACTS) => {
   const distRoot = path.join(webRoot, 'dist');
   const indexPath = path.join(distRoot, 'index.html');
@@ -322,7 +329,8 @@ const writeStaticPublicPages = (siteUrl, products = [], journal = [], facts = DE
     }
 
     fs.mkdirSync(routeDir, { recursive: true });
-    fs.writeFileSync(routePath, html);
+    // Into the file only: the English twin below is made from `html` and adds its own.
+    fs.writeFileSync(routePath, withHomeJsonLd(html, page.route, siteUrl, 'id'));
 
     // And the English twin of the same page. The copy above is already written in English — these four
     // descriptions were written for search results, not for the Indonesian shop — so the twin differs
@@ -350,6 +358,7 @@ const writeStaticPublicPages = (siteUrl, products = [], journal = [], facts = DE
       enHtml = replaceMetaContent(enHtml, 'property="og:locale"', 'en_US');
       enHtml = upsertCanonical(enHtml, enCanonical);
       enHtml = upsertAlternates(enHtml, alternateLinks(siteUrl, page.route));
+      enHtml = withHomeJsonLd(enHtml, page.route, siteUrl, 'en');
       const enDir = path.join(distRoot, EN_PREFIX.slice(1), routeName);
       fs.mkdirSync(enDir, { recursive: true });
       fs.writeFileSync(path.join(enDir, 'index.html'), enHtml);
@@ -572,7 +581,12 @@ const generateSeoArtifacts = async () => {
       console.log(`[seo] Prerendered ${writeProductPages(distRoot, baseHtml, products, env.siteUrl)} product page(s).`);
     }
     if (journal.length) {
-      console.log(`[seo] Prerendered ${writeJournalPages(distRoot, baseHtml, journal, env.siteUrl)} journal article(s).`);
+      // No cover: the photo of the perfume the article is about (30 Dec 2026), as the live page does.
+      const withImages = journal.map((post) => ({
+        ...post,
+        image: post.image || products.find((product) => product.slug === post.relatedProductSlug)?.image || '',
+      }));
+      console.log(`[seo] Prerendered ${writeJournalPages(distRoot, baseHtml, withImages, env.siteUrl)} journal article(s).`);
     }
   }
 

@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MESSAGES } from '../i18n/messages.js';
+import { CHANGE_OF_MIND_RETURN_DAYS, buildProductJsonLd, productPageTitle } from './seo.js';
 
 const web = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (...parts) => readFileSync(join(web, ...parts), 'utf8');
@@ -42,5 +43,27 @@ for (const shop of ['id', 'en']) {
     if (key !== 'home.ngLead') assert.doesNotMatch(text, /\bSolivagant\b/, `${shop}.${key} writes "Solivagant"`);
   }
 }
+
+// Google (30 Dec 2026). A perfume page's title names it a perfume; a set keeps its name alone.
+assert.equal(productPageTitle('La rose', 'Floral'), 'La rose · Parfum Floral - SOLIVAGANT');
+assert.equal(productPageTitle('La rose', 'Floral', true), 'La rose · Floral perfume - SOLIVAGANT');
+assert.equal(productPageTitle('Set I · Floral', 'Discovery Set'), 'Set I · Floral - SOLIVAGANT');
+for (const file of [['src', 'pages', 'PublicProductDetailPage.jsx'], ['tools', 'seo-artifacts.mjs']]) {
+  assert.match(read(...file), /<title>\$?\{(escapeHtml\()?productPageTitle\(/, `${file.at(-1)} titles the page with productPageTitle`);
+}
+// The return policy told to Google is the Help page's own: a sealed bottle within N days, rupiah offers only.
+assert.match(MESSAGES.id['help.returnsChangeMind'], new RegExp(`dalam ${CHANGE_OF_MIND_RETURN_DAYS} hari`));
+const offerOf = (offer) => buildProductJsonLd({ slug: 'x', name: 'X', priceNumber: 569000, stock: 3 }, { origin: 'https://s.test', offer }).offers;
+assert.equal(offerOf(null).hasMerchantReturnPolicy?.merchantReturnDays, CHANGE_OF_MIND_RETURN_DAYS);
+assert.equal(offerOf({ currency: 'USD', price: 99 }).hasMerchantReturnPolicy, undefined, 'the English shop states no return policy');
+assert.match(read('tools', 'seo-artifacts.mjs'), /offer\.currency === 'IDR' \? \{ hasMerchantReturnPolicy: DOMESTIC_RETURN_POLICY \}/);
+// The home page names the shop to a crawler that does not run it, in each shop's language.
+const build = read('tools', 'build.mjs');
+assert.match(build, /withHomeJsonLd\(html, page\.route, siteUrl, 'id'\)/);
+assert.match(build, /withHomeJsonLd\(enHtml, page\.route, siteUrl, 'en'\)/);
+// An article with no cover is pictured by the bottle it is about, live and prerendered.
+assert.match(read('tools', 'seo-artifacts.mjs'), /related_product_slug/);
+assert.match(build, /post\.image \|\| products\.find\(\(product\) => product\.slug === post\.relatedProductSlug\)/);
+assert.match(read('src', 'pages', 'PublicJournalArticlePage.jsx'), /post\?\.cover_image_url \|\| relatedImage \|\| DEFAULT_SHARE_IMAGE/);
 
 console.log('shareAndInstall selfcheck OK (buyer shortcuts, cream icons, / canonical, one greeting)');
