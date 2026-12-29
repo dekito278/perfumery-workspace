@@ -9,6 +9,7 @@ import {
   giftScentIsBought,
   giftVariantIds,
   isFreeVialProduct,
+  randomVialPicks,
   splitFreeVialLines,
 } from '@/utils/freeVial.js';
 
@@ -45,18 +46,35 @@ const FreeVialPicker = ({ items = [], products = [], onPick }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [staleNames, onPick]);
 
+  // An open slot is filled at random, shown, and can be changed (Dekito, 30 Dec 2026: before, an unpicked
+  // vial shipped as no vial). A released scent is refilled the same way once it has gone.
+  const [randomNames, setRandomNames] = useState('');
+  const openSlots = vialProduct && lines.length && !staleNames ? allowance - kept.length : 0;
+  useEffect(() => {
+    if (openSlots <= 0) return;
+    const picks = randomVialPicks(vialProduct, bought, kept, openSlots);
+    if (!picks.length) return;
+    setReleased('');
+    setRandomNames(picks.map((gift) => gift.size).join(', '));
+    onPick([...kept, ...picks]);
+    // `kept`, `bought` and `vialProduct` follow `items`; openSlots changes whenever they matter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openSlots, onPick]);
+
   if (!vialProduct || !lines.length || !allowance) return null;
   if (!kept.length && !freeVialChoices(vialProduct, bought).length) return null;
 
   const slots = Array.from({ length: allowance }, (_, index) => kept[index] || null);
   const setSlot = (index, item) => {
     setReleased('');
+    setRandomNames('');
     onPick(slots.map((gift, slot) => (slot === index ? item : gift)).filter(Boolean));
   };
   const open = allowance - kept.length;
 
   let status = t('cart.giftBody');
   if (released) status = t('cart.giftReleased', { name: released });
+  else if (randomNames && kept.length) status = t('cart.giftRandom', { names: kept.map((gift) => gift.size).join(', ') });
   else if (kept.length) {
     status = t('cart.giftChosenList', { names: kept.map((gift) => gift.size).join(', ') });
     if (open > 0) status = `${status} ${t('cart.giftMore', { count: open })}`;
@@ -81,11 +99,6 @@ const FreeVialPicker = ({ items = [], products = [], onPick }) => {
           onPick={(item) => setSlot(index, item)}
         />
       ))}
-      {kept.length ? (
-        <button type="button" className="ng-link ng-mono inline-flex min-h-[44px] items-center self-start border-0 bg-transparent p-0 underline underline-offset-4" onClick={() => onPick([])}>
-          {t('cart.giftRemove')}
-        </button>
-      ) : null}
     </section>
   );
 };

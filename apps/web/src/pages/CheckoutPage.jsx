@@ -57,7 +57,6 @@ const CheckoutPage = () => {
   const catalogProducts = useStorefrontProducts();
   // One per bottle since 18 Nov 2026: the picker stays while a vial the bottles earned is still unchosen.
   const { gifts: chosenGifts, bottles: boughtBottles } = splitFreeVialLines(items);
-  const vialsUnpicked = Math.max(0, freeVialAllowance(boughtBottles) - chosenGifts.length);
   const giftsSettled = chosenGifts.length >= freeVialAllowance(boughtBottles)
     && !chosenGifts.some((gift) => giftScentIsBought(gift, boughtNames(items)));
   const { currentUser, loginWithGoogle } = useAuth();
@@ -470,14 +469,6 @@ const CheckoutPage = () => {
                   {/* A to-do list until the buyer tries to order, an error after: in red on arrival it read as a failure
                       before anything had been typed (2026-11-02). */}
                   {!canSubmitCheckout && items.length ? <p id="checkout-missing" role="status" className={`ng-notice${triedSubmit ? ' ng-notice--error' : ''}`}>{t('checkout.missingFields', { fields: missingFields || t('checkout.missingFieldsFallback') })}</p> : null}
-                  {/* A vial left unpicked ships as no vial, and nothing said so (buy-flow audit, 29 Dec 2026). A reminder,
-                      never a block: the buyer may simply not want one. */}
-                  {vialsUnpicked ? (
-                    <p className="ng-notice" role="status">
-                      {t('checkout.vialUnpicked', { count: vialsUnpicked })}{' '}
-                      <button type="button" className="ng-link underline underline-offset-4" onClick={() => document.getElementById('checkout-free-vial')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>{t('checkout.vialUnpickedGo')}</button>
-                    </p>
-                  ) : null}
                   <button type="submit" className="ng-btn ng-btn--lg ng-btn--block" disabled={!items.length || saving}>
                     <CreditCard className="h-4 w-4" aria-hidden="true" />
                     {saving ? t('checkout.processing') : t('checkout.placeOrder')}

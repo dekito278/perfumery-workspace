@@ -18,7 +18,7 @@ import {
   FREE_VIAL_SIZE, FREE_VIAL_TAG, FREE_VIAL_WEIGHT_GRAM, FREE_VIALS_MAX_PER_ORDER, FREE_VIAL_LINE_QUANTITY,
   FREE_VIAL_PRICE_LABEL, dropOrphanedGift, freeVialAllowance, freeVialProblem,
   buildFreeVialCartItem, dropUnfulfillableGift, freeVialChoices, isFreeVialLine, isFreeVialProduct,
-  boughtNames, shouldOfferFreeVial, splitFreeVialLines, weighFreeVialLines,
+  boughtNames, randomVialPicks, shouldOfferFreeVial, splitFreeVialLines, weighFreeVialLines,
 } from './freeVial.js';
 import { DEFAULT_ITEM_WEIGHT_GRAM, isWeighedSize, itemWeightGram, totalItemWeightGram } from './itemWeight.js';
 import { planAutoTierPrices } from './autoTierPrices.js';
@@ -257,7 +257,7 @@ assert.match(picker, /if \(!vialProduct \|\| !lines\.length \|\| !allowance\) re
 assert.match(picker, /Array\.from\(\{ length: allowance \}/, 'one dropdown per vial the bottles earned');
 assert.match(picker, /taken=\{giftVariantIds\(slots\.filter\(\(other, slot\) => other && slot !== index\)\)\}/, 'each dropdown leaves out the scents chosen in the others');
 // Its strings are in the message file in both languages, like every other storefront string.
-for (const key of ['cart.giftTitle', 'cart.giftBody', 'cart.giftChosenList', 'cart.giftMore', 'cart.giftSlot', 'cart.giftRemove']) {
+for (const key of ['cart.giftTitle', 'cart.giftBody', 'cart.giftChosenList', 'cart.giftMore', 'cart.giftSlot', 'cart.giftRandom']) {
   assert.match(picker, new RegExp(`'${key.replace('.', '\\.')}'`), `the picker uses ${key}`);
 }
 
@@ -497,3 +497,21 @@ assert.equal((promptSource.match(/onClick=\{dismiss\}/g) || []).length, 3, 'the 
 assert.match(readFileSync(new URL('../pages/CheckoutPage.jsx', import.meta.url), 'utf8'),
   /\{isFreeVialLine\(item\) \? null : <span className="text-xs text-ng-ash">\{t\('checkout\.sizeQty'/, 'checkout: no "La Rose / La Rose"');
 console.log(`freeVial selfcheck OK (one ${FREE_VIAL_SIZE} vial per bottle, at most ${FREE_VIALS_MAX_PER_ORDER}, at ${FREE_VIAL_WEIGHT_GRAM} g, kept out of ${listings} listings, out of the automatic pricing, and out of the sitemap)`);
+
+// Unpicked vials are picked at random (Dekito, 30 Dec 2026): different scents, never one bought or chosen,
+// fewer when the stock runs out, and ordinary gift lines the order endpoint already accepts.
+{
+  const vial = { id: 'v', slug: 'vial', name: 'Vial hadiah', tags: [FREE_VIAL_TAG], variants: [
+    { id: 'a', size: 'La rose', stock: 3 }, { id: 'b', size: 'Sudra', stock: 1 }, { id: 'c', size: 'Wongka!', stock: 2 }, { id: 'd', size: 'Pantura', stock: 0 },
+  ] };
+  const chosen = [buildFreeVialCartItem({ vialProduct: vial, choice: { variantId: 'a', label: 'La rose', stock: 3 } })];
+  for (const roll of [0, 0.5, 0.999]) {
+    const picks = randomVialPicks(vial, ['Sudra'], chosen, 2, () => roll);
+    assert.deepEqual(picks.map((pick) => pick.variantId), ['c'], 'only the one scent neither bought, chosen nor out of stock');
+    assert.ok(picks.every(isFreeVialLine));
+  }
+  const three = randomVialPicks(vial, [], [], 3, () => 0.99);
+  assert.equal(new Set(three.map((pick) => pick.variantId)).size, 3, 'three different scents');
+  assert.equal(freeVialProblem({ bottles: 3, variantIds: three.map((pick) => pick.variantId) }), '', 'the server accepts them');
+  assert.deepEqual(randomVialPicks(vial, [], [], 0), [], 'no open slot, no pick');
+}

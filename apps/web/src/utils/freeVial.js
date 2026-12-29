@@ -154,6 +154,22 @@ export const freeVialChoices = (vialProduct = {}, bought = [], taken = []) => {
 };
 
 /**
+ * The vials the buyer left unpicked, picked at random (Dekito, 30 Dec 2026: "random kasih gratis boleh").
+ * Until then an unpicked vial shipped as no vial. Returns the cart lines for the open slots only; each a
+ * different scent, never one being bought, never one already chosen. Fewer when the stock runs short.
+ */
+export const randomVialPicks = (vialProduct = {}, bought = [], chosen = [], open = 0, random = Math.random) => {
+  const picks = [];
+  for (let slot = 0; slot < open; slot += 1) {
+    const choices = freeVialChoices(vialProduct, bought, giftVariantIds([...chosen, ...picks]));
+    if (!choices.length) break;
+    const choice = choices[Math.floor(random() * choices.length) % choices.length];
+    picks.push(buildFreeVialCartItem({ vialProduct, choice }));
+  }
+  return picks;
+};
+
+/**
  * The aroma already chosen, whose BOTTLE went into the cart afterwards (eleventh visitor audit, 15 Nov 2026).
  *
  * freeVialChoices leaves a bought scent out, so the dropdown had no option for the gift it was holding and
