@@ -60,7 +60,15 @@ const JourneyScene = ({ scene, name, tagline, facts, lines, children }) => {
       <div className="jr-story">
         <section className="jr-hero">
           <div className="jr-name">
-            <h1 aria-label={name}>{[...name].map((letter, i) => (letter === ' ' ? ' ' : <span key={i} aria-hidden="true" style={{ '--i': i }}>{letter}</span>))}</h1>
+            <h1 aria-label={name}>{name.split(' ').map((word, w, words) => {
+              const start = words.slice(0, w).join(' ').length + (w ? 1 : 0);
+              return (
+                <React.Fragment key={w}>
+                  {w ? ' ' : null}
+                  <span className="jr-word" aria-hidden="true">{[...word].map((letter, i) => <span key={i} style={{ '--i': start + i }}>{letter}</span>)}</span>
+                </React.Fragment>
+              );
+            })}</h1>
           </div>
           <div className="jr-hero__words">
             {tagline ? <p className="jr-tag">{tagline}</p> : null}

@@ -36,12 +36,14 @@
 .jr h1 { margin: 0; font: 400 clamp(46px, 13.6vw, 128px)/1 var(--ng-font-display); white-space: nowrap; outline: none; text-shadow: 0 0 22px rgb(var(--jr-glow) / .6); }
 /* A long name: a little smaller, so it fits a phone without being cut. */
 .jr--aquilaria-tuberosa h1 { font-size: clamp(40px, 11.6vw, 128px); }
+.jr--everyone-like-dark-fragrance h1 { white-space: normal; text-wrap: balance; max-width: 11ch; margin-inline: auto; font-size: clamp(42px, 12vw, 112px); line-height: 1.04; }
 /* White name on a pale morning: a soft dark shadow instead of the glow. */
 .jr--la-tulipe h1, .jr--l-iris h1 { text-shadow: 0 1px 3px rgb(var(--jr-shade) / .75), 0 0 26px rgb(var(--jr-shade) / .55); }
 /* The name is breathed onto a cold window: it clears out of the mist, then never quite stops being a daydream. */
-.jr h1 span { display: inline-block; will-change: filter, opacity; }
-.jr--mist h1 span { opacity: 0; filter: blur(16px); }
-.jr--clear h1 span { animation: jr-clear 2.6s cubic-bezier(.2, .7, .2, 1) both, jr-haze 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 80ms + .2s), calc(2.8s + var(--i) * -.9s); }
+.jr h1 .jr-word { display: inline-block; white-space: nowrap; }
+.jr h1 span:not(.jr-word) { display: inline-block; will-change: filter, opacity; }
+.jr--mist h1 span:not(.jr-word) { opacity: 0; filter: blur(16px); }
+.jr--clear h1 span:not(.jr-word) { animation: jr-clear 2.6s cubic-bezier(.2, .7, .2, 1) both, jr-haze 7s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 80ms + .2s), calc(2.8s + var(--i) * -.9s); }
 @keyframes jr-clear { 0% { opacity: 0; filter: blur(16px); transform: translateY(10px) scale(1.06); } 60% { opacity: .95; filter: blur(1.5px); } 100% { opacity: 1; filter: blur(0); transform: none; } }
 @keyframes jr-haze { 0%, 35% { filter: blur(0); opacity: 1; } 100% { filter: blur(1.4px); opacity: .86; } }
 .jr--mist .jr-hero__words { opacity: 0; translate: 0 12px; }
@@ -96,4 +98,4 @@ body:has(.jr) .ng-header-wrap:not(.is-scrolled) .ng-header { background: linear-
 .jr--still .jr-line, .jr--still.jr--wide .jr-line { position: relative; inset: auto; translate: none; width: auto; visibility: visible; padding: 90px var(--ng-edge); --o: 1; }
 .jr--still .jr-line--day { background: #f1e6d2; padding-block: 110px; }
 .jr--still .jr-w, .jr--still .jr-small { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .jr h1 span { animation: none !important; opacity: 1 !important; filter: none !important; } }
+@media (prefers-reduced-motion: reduce) { .jr h1 span:not(.jr-word) { animation: none !important; opacity: 1 !important; filter: none !important; } }
