@@ -498,7 +498,7 @@ export const MESSAGES = {
     'home.worldsLead': 'Ketuk satu, lalu scroll pelan-pelan. Sebelum kenal wanginya, kenalan dulu sama ceritanya.',
     'why.eyebrow': 'PESAN LANGSUNG',
     'why.heading': 'Yang kamu dapat kalau pesan di sini.',
-    'why.whatsappMessage': 'Halo Solivagant, saya mau tanya soal parfum.',
+    'why.whatsappMessage': 'Halo SOLIVAGANT, saya mau tanya soal parfum.',
     'why.member.title': 'Harga member',
     'why.member.body': 'Harga di sini sudah di bawah marketplace. Member hemat sampai 20%, dan belanja pertama dengan akun hemat 5% pakai kode WANCIKAHURIPAN.',
     'why.member.cta': 'Cara jadi member',

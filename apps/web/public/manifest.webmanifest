@@ -1,12 +1,16 @@
 {
   "name": "Solivagant",
   "short_name": "Solivagant",
-  "description": "Solivagant storefront and studio workspace for products, orders, briefs, raw materials, formulas, and validation.",
+  "description": "SOLIVAGANT — parfum artisan, diracik tangan dalam small batch. Buat yang jalan sendiri.",
   "id": "/",
   "start_url": "/home?source=pwa",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#0e0c0a",
   "theme_color": "#0e0c0a",
@@ -14,7 +18,10 @@
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
-  "categories": ["business", "productivity", "utilities"],
+  "categories": [
+    "shopping",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",
@@ -43,16 +50,37 @@
   ],
   "shortcuts": [
     {
-      "name": "Formulas",
-      "short_name": "Formulas",
-      "url": "/mobile/formulas?source=pwa",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "name": "Koleksi parfum",
+      "short_name": "Koleksi",
+      "url": "/catalog?source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
-      "name": "Materials",
-      "short_name": "Materials",
-      "url": "/mobile/raw-materials?source=pwa",
-      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+      "name": "Keranjang",
+      "short_name": "Keranjang",
+      "url": "/cart?source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Lacak pesanan",
+      "short_name": "Lacak",
+      "url": "/track-order?source=pwa",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
