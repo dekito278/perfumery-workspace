@@ -80,4 +80,10 @@ assert.match(
 assert.match(desktop, /<div className="flex flex-col gap-4">\s*(?:\{ ?\}\s*)*<div className="[^"]*" role="list"/, 'catalogue chips and search sit on rows of their own');
 assert.match(desktop, /<div className="flex min-w-\[240px\] flex-1 basis-0 flex-col gap-5">/, 'the catalogue title block sizes from zero, so a longer eyebrow never pushes the lead down');
 assert.match(desktop, /xl:flex-wrap xl:overflow-visible xl:px-0" role="list"/, 'the chip row wraps only from 1280px, where the chips fit on one line');
+// The English catalogue jumped 0.11 on a slow phone (29 Dec 2026): the wear row arrived with the data and is two
+// rows tall in English, and the count above the title wraps to two lines on a phone. Both hold their room.
+assert.match(desktop, /<WearFilter products=\{products\} pending=\{isLoading\}/, 'the wear row is drawn, inert, while the catalogue loads');
+assert.match(strip(readFileSync(join(src, 'components', 'storefront', 'WearFilter.jsx'), 'utf8')), /const facets = pending \? WEAR_KEYS :/, 'a pending wear row shows every facet');
+assert.match(desktop, /className="ng-eyebrow ng-mono m-0 min-h-\[2lh\] md:min-h-0"/, 'the count above the title holds two lines on a phone');
+
 console.log('catalogCategory selfcheck OK (owner category wins, pills and cards share one vocabulary)');

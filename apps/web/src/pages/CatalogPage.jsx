@@ -232,7 +232,7 @@ const CatalogPage = () => {
                   the room left beside the lead instead of pushing the lead onto a new row (1024px jumped 80px,
                   29 Dec 2026). */}
               <div className="flex min-w-[240px] flex-1 basis-0 flex-col gap-5">
-                <p className="ng-eyebrow ng-mono m-0">{/* "19 KARYA" over a single search result read as a count of what is shown (fifth visitor
+                <p className="ng-eyebrow ng-mono m-0 min-h-[2lh] md:min-h-0">{/* Two lines held on a phone: the loaded count wraps there, the loading word did not (16px jump, 29 Dec 2026). */}{/* "19 KARYA" over a single search result read as a count of what is shown (fifth visitor
                     audit, 13 Nov 2026): a narrowed list says how many of how many. */}
                   {/* Perfumes are counted as perfumes (audit, 19 Nov 2026: "27 parfum" counted the five discovery
                       sets); a list narrowed to sets alone says so. */}
@@ -284,7 +284,7 @@ const CatalogPage = () => {
                   aria-label={t('catalog.searchLabel')}
                 />
               </div>
-              {isLoading ? <span aria-hidden="true" className="editorial-skel block h-11 w-full max-w-[460px]" /> : <WearFilter products={products} selection={wearSelection} onChange={setWearSelection} />}
+              <WearFilter products={products} pending={isLoading} selection={wearSelection} onChange={setWearSelection} />
             </div>
           </section>
 
