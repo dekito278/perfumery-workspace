@@ -233,7 +233,24 @@ export const irisLines = (description) => {
   return { root: first[0], dried: first[1], powder: second[0], pallida: second[1], suede: third[0], glove: third[1], stay: fourth[0], quiet: fifth[0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines };
+// Animal Farm (26 Dec 2026): a farmyard early in the morning; wet earth, straw, pens; wild, messy, honest; where the idea
+// came from and its name (one line); not sweet, not beautiful, but real; it opens green and wet among the hens; leather and
+// musk rise; until only the most honest part is left, on cream with the bottle.
+export const farmLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [first, second, third] = paragraphs.map(sentences);
+  if (first.length !== 3 || second.length !== 3 || third.length !== 2) return null;
+  // "Lalu leather dan musk naik, sampai akhirnya …" / "Then leather and musk rise, until all that remains …"
+  const end = third[1].match(/^(.*?,)\s+((?:sampai|until)\s.+)$/i);
+  if (!end) return null;
+  return {
+    walk: first[0], earth: first[1], wild: first[2], idea: `${second[0]} ${second[1]}`, real: second[2],
+    green: third[0], leather: end[1], honest: end[2],
+  };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

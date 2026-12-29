@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { irisLines, tulipeLines, aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
+import { farmLines, irisLines, tulipeLines, aquilariaLines, ambarLines, ayangLines, chypreLines, patchouliLines, vetiverLines, vanilleLines, planifoliaLines, roseLines, jataLines, lintangLines, maskumambangLines, panturaLines, sceneLinesFor, sudraLines, wongkaLines } from './sceneLines.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HERE, '../..');
@@ -200,7 +200,17 @@ for (const text of [IR_ID, IR_EN]) {
 }
 for (const other of [SU_ID, LA_ID, PS_ID, CO_ID, JV_ID]) assert.equal(irisLines(other), null, "another perfume's shape is not read as L'iris's");
 
-const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)], ['la-tulipe', tulipeLines(TU_ID)], ['l-iris', irisLines(IR_ID)]];
+// Animal Farm (26 Dec 2026): the farmyard morning; earth, straw, pens; wild and honest; the idea and the name; real; green and wet; leather and musk; the most honest part.
+const AF_ID = "Bayangin lo lagi jalan di peternakan pagi-pagi. Tanah basah, jerami, kandang, suara ternak dari kejauhan. Semua campur jadi satu suasana yang liar, kacau, tapi jujur.\n\nDari sanalah aku dapet ide bikin parfum ini. Namanya Animal Farm. Sebuah eksperimen aroma yang gak manis, gak indah, tapi nyata, kayak hidup yang apa adanya.\n\nDibuka hijau dan basah: rumput di tengah kandang, bercampur lumpur, dengan ayam dan ternak lain di sekitarnya. Lalu leather dan musk naik, sampai akhirnya tinggal yang paling jujur: animalic dan tanah.";
+const AF_EN = "Picture yourself walking through a farmyard early in the morning. Wet earth, straw, pens, livestock somewhere in the distance. It all runs together into one atmosphere: wild, chaotic, and honest.\n\nThat is where I got the idea for this perfume. Animal Farm. A scent experiment that is not sweet and not beautiful, but real — the way life is.\n\nIt opens green and wet: grass in the middle of the pens, mixed with mud, with chickens and other livestock all around. Then leather and musk rise, until all that remains is the most honest part: animalic notes and earth.";
+for (const text of [AF_ID, AF_EN]) {
+  const lines = farmLines(text);
+  assert.ok(lines, "Animal Farm's description gives its lines");
+  assert.equal(Object.values(lines).join(' ').replace(/\s+/g, ' '), text.replace(/\s+/g, ' '), "every word of Animal Farm's description, in order");
+}
+for (const other of [CO_ID, LR_ID, WK_ID, PS_ID, JV_ID]) assert.equal(farmLines(other), null, "another perfume's shape is not read as Animal Farm's");
+
+const JOURNEYS = [['ayang-ayang', ayangLines(AY_ID)], ['lintang-asmoro', lintangLines(LA_ID)], ['sudra', sudraLines(SU_ID)], ['jata-bhumi', jataLines(JB_ID)], ['pantura', panturaLines(PA_ID)], ['wongka', wongkaLines(WK_ID)], ['chypre-oud', chypreLines(CO_ID)], ['la-rose', roseLines(LR_ID)], ['patchouli-so-sexy', patchouliLines(PS_ID)], ['j-adore-la-vetiver', vetiverLines(JV_ID)], ['j-adore-la-vanille', vanilleLines(JL_ID)], ['vanille-planifolia', planifoliaLines(PL_ID)], ['ambar-segara', ambarLines(AS_ID)], ['aquilaria-tuberosa', aquilariaLines(AQ_ID)], ['la-tulipe', tulipeLines(TU_ID)], ['l-iris', irisLines(IR_ID)], ['animal-farm', farmLines(AF_ID)]];
 const settings = Object.fromEntries(await Promise.all(JOURNEYS.map(async ([slug]) => [slug, (await import(`./${slug}/scene.js`)).default])));
 for (const [slug, lines] of JOURNEYS) {
   const { beats, slug: own, frames, key } = settings[slug];
@@ -210,10 +220,10 @@ for (const [slug, lines] of JOURNEYS) {
   for (let i = 1; i < key.length; i += 1) assert.ok(key[i][0] > key[i - 1][0] && key[i][1] >= key[i - 1][1], `${slug}: the pictures never run backwards down the page`);
 }
 
-const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx'], ['la-tulipe', 'TulipeScene.jsx'], ['l-iris', 'IrisScene.jsx']];
+const SCENES = [['maskumambang', 'MaskumambangScene.jsx'], ['ayang-ayang', 'AyangScene.jsx'], ['lintang-asmoro', 'LintangScene.jsx'], ['sudra', 'SudraScene.jsx'], ['jata-bhumi', 'JataScene.jsx'], ['pantura', 'PanturaScene.jsx'], ['wongka', 'WongkaScene.jsx'], ['chypre-oud', 'ChypreScene.jsx'], ['la-rose', 'RoseScene.jsx'], ['patchouli-so-sexy', 'PatchouliScene.jsx'], ['j-adore-la-vetiver', 'VetiverScene.jsx'], ['j-adore-la-vanille', 'VanilleScene.jsx'], ['vanille-planifolia', 'PlanifoliaScene.jsx'], ['ambar-segara', 'AmbarScene.jsx'], ['aquilaria-tuberosa', 'AquilariaScene.jsx'], ['la-tulipe', 'TulipeScene.jsx'], ['l-iris', 'IrisScene.jsx'], ['animal-farm', 'FarmScene.jsx']];
 const scene = [read('src/scenes/maskumambang/MaskumambangScene.jsx'), read('src/scenes/maskumambang/engine.js'), read('src/scenes/journey/JourneyScene.jsx'), read('src/scenes/journey/engine.js'),
   ...JOURNEYS.map(([slug]) => read(`src/scenes/${slug}/scene.js`))].join('\n');
-assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice|justru karena diam|exactly its silence|minta diperhatiin|ask to be noticed/, 'the story is read from the product, not written in the code');
+assert.doesNotMatch(scene, /Belum punya|Olibanum memberi|No name yet|angan-angan|Sedih, tapi|can never reach|kumantil|bintang cinta|star of love|gerobak penuh padi|quiet work|menjaga air|keeps the water|akhirnya pulang|Gallery by Flo|seolah bernafas|zen yang tak kaku|keeps some magic|bikin dia chypre|dry and dark|disenangi lebah|bees love most|minta izin|ask permission|jauh dari tanah|far from the ground|selalu ditahan|always held back|Ketahanannya|It lasts well|Tidak ada yang bisa mempercepatnya|Nothing can hurry that|tidak perlu bicara keras|raise its voice|justru karena diam|exactly its silence|minta diperhatiin|ask to be noticed|liar, kacau, tapi jujur|wild, chaotic, and honest/, 'the story is read from the product, not written in the code');
 
 for (const [slug] of SCENES) {
 const media = path.join(WEB, `public/brand/scenes/${slug}`);

@@ -28,6 +28,7 @@ export const WORLD_FRAMES = {
   'aquilaria-tuberosa': 140,
   'la-tulipe': 140,
   'l-iris': 120,
+  'animal-farm': 150,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
