@@ -45,11 +45,13 @@ const PHONE_COLLAB_WIDTHS = [480, 600, 750];
 // are the same words on an Indonesian shelf. `filter` is the real catalog category used in the link (the
 // catalog has no "Fresh" category — those scents live under "Aquatic"). Only the mood name and the
 // description are copy.
+// Each mood shows a Studio photo once Dekito sets one (Studio → Foto situs); until then a still from one of
+// our own perfume films, so the four tiles are never empty colour blocks (29 Dec 2026).
 const moodCategories = [
-  { nameKey: 'mood.fresh.name', family: 'Fresh', filter: 'fresh', shortKey: 'mood.fresh.short', siteImageKey: 'mood-fresh' },
-  { nameKey: 'mood.gourmand.name', family: 'Gourmand', filter: 'gourmand', shortKey: 'mood.gourmand.short', siteImageKey: 'mood-gourmand' },
-  { nameKey: 'mood.woody.name', family: 'Woody', filter: 'woody', shortKey: 'mood.woody.short', siteImageKey: 'mood-woody' },
-  { nameKey: 'mood.floral.name', family: 'Floral', filter: 'floral', shortKey: 'mood.floral.short', siteImageKey: 'mood-floral' },
+  { nameKey: 'mood.fresh.name', family: 'Fresh', filter: 'fresh', shortKey: 'mood.fresh.short', siteImageKey: 'mood-fresh', still: 'jata-bhumi/j/060' },
+  { nameKey: 'mood.gourmand.name', family: 'Gourmand', filter: 'gourmand', shortKey: 'mood.gourmand.short', siteImageKey: 'mood-gourmand', still: 'vanille-planifolia/j/100' },
+  { nameKey: 'mood.woody.name', family: 'Woody', filter: 'woody', shortKey: 'mood.woody.short', siteImageKey: 'mood-woody', still: 'aquilaria-tuberosa/j/080' },
+  { nameKey: 'mood.floral.name', family: 'Floral', filter: 'floral', shortKey: 'mood.floral.short', siteImageKey: 'mood-floral', still: 'la-rose/j/100' },
 ];
 
 const getArticleExcerpt = (article) => articleExcerpt(article, 160);
@@ -313,7 +315,9 @@ const HomePage = () => {
                     <span className="ng-mood__swatch" data-family={mood.family.toLowerCase()}>
                       {siteImages[mood.siteImageKey] ? (
                         <img src={img(siteImages[mood.siteImageKey], 720)} srcSet={srcSet(siteImages[mood.siteImageKey])} sizes="(max-width: 767px) 50vw, 320px" alt="" loading="lazy" decoding="async" />
-                      ) : null}
+                      ) : siteImagesLoading ? null : (
+                        <img src={`/brand/scenes/${mood.still}.webp`} alt="" loading="lazy" decoding="async" />
+                      )}
                     </span>
                     <span className="font-ng-display text-[24px] leading-none md:text-[28px]">{t(mood.nameKey)}</span>
                     <span className="ng-mono text-ng-ash">{t(mood.shortKey)}</span>

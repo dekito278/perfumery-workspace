@@ -45,4 +45,7 @@ assert.match(card, /isWelcomePage\(pathname\)/, 'the card asks isWelcomePage whi
 assert.match(card, /createPortal\(/, 'rendered into <body>: the header it is mounted in hides with a transform');
 assert.match(card, /instagram \?/, 'the Instagram link is conditional on a stated handle');
 
+// It never follows the visitor down the whole page (29 Dec 2026): scrolling on closes it.
+assert.match(card, /WELCOME_SCROLL_AWAY_SCREENS\) close\(\)/, 'the card closes itself once the visitor scrolls on');
+
 console.log('welcomeCard selfcheck: ok');

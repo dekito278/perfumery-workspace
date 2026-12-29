@@ -19,4 +19,10 @@ assert.match(home, /<PerfumeWorlds products=\{publicCatalog\} \/>/, 'the home pa
 assert.match(src, /sceneLinesFor\(product\.slug, productCopyFor\(product, region\)\.description\)/, 'a door only where the designed page really opens');
 const catalog = fs.readFileSync(new URL('../../pages/CatalogPage.jsx', import.meta.url), 'utf8');
 assert.match(catalog, /hasWorld\(product, region\)/, 'the catalogue marks the same perfumes (Dekito, 29 Dec 2026)');
+// The four mood tiles fall back to film stills (29 Dec 2026): each file is there.
+const stills = [...home.matchAll(/still: '([a-z0-9-]+\/j\/\d{3})'/g)].map((m) => m[1]);
+assert.equal(stills.length, 4, 'every mood tile names a still');
+for (const still of stills) {
+  assert.ok(fs.existsSync(new URL(`../../../public/brand/scenes/${still}.webp`, import.meta.url)), `mood still ${still} exists`);
+}
 console.log('perfumeWorlds selfcheck OK');

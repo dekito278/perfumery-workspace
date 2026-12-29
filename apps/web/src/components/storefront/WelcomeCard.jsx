@@ -10,6 +10,7 @@ import { isWelcomePage, WELCOME_SHOWN_EVENT, WELCOME_THIS_VISIT_KEY } from '@/ut
 const WELCOME_SEEN_KEY = 'solivagant.welcomeSeen.v1';
 // While it is on screen it follows the visitor from page to page in this tab, until they close it.
 const WELCOME_OPEN_KEY = 'solivagant.welcomeOpen.v1';
+const WELCOME_SCROLL_AWAY_SCREENS = 1.5;
 
 const read = (store, key) => { try { return store.getItem(key); } catch { return null; } };
 const write = (store, key, value) => { try { if (value) store.setItem(key, value); else store.removeItem(key); } catch { /* private mode */ } };
@@ -47,6 +48,18 @@ const WelcomeCard = () => {
     write(window.sessionStorage, WELCOME_OPEN_KEY, '');
     setOpen(false);
   };
+
+  // Read and passed (29 Dec 2026): it covered the doors and bottles on every screen of Home until closed.
+  // Once the visitor has scrolled on another screen and a half, it has been seen — it goes by itself.
+  useEffect(() => {
+    if (!open || !onBrowsePage) return undefined;
+    const from = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - from) > window.innerHeight * WELCOME_SCROLL_AWAY_SCREENS) close();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [open, onBrowsePage]);
 
   if (!open || !onBrowsePage) return null;
   const instagram = instagramUrl();
