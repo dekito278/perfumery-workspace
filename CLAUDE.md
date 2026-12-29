@@ -62,6 +62,7 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   charge stays US$. Guard: `localCurrency`.
 - "Cara jadi member" opens WhatsApp ("saya mau jadi member"); Dekito replies with a code (Indonesian shop only).
 - Free vial: one per bottle, at most 3 per order, each a different scent (18 Nov 2026); server enforces it.
+  A vial the buyer leaves unpicked is picked at random and shown, changeable (Dekito, 30 Dec 2026).
 - Discovery sets (category "Discovery Set", `src/utils/discoverySet.js`): Set I–III Rp199.000 / US$35, Set IV
   Rp269.000 / US$45, Set Lengkap Rp699.000 / US$115 (Dekito's numbers). Not a bottle → no free vial; no
   automatic member/export price. Abroad a set rides with a bottle (one set per bottle adds no DHL weight).
