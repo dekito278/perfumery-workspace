@@ -120,6 +120,15 @@
   ],
   "headers": [
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.solivagantscent.com/home>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
       "source": "/sw.js",
       "headers": [
         {

@@ -85,7 +85,7 @@ assert.match(read('pages', 'HomePage.jsx'), /<WhyBuyDirect \/>/, 'desktop home r
 // --- 3. The footer reaches the atelier, from the same source -------------------------------------------
 const footer = read('components', 'storefront', 'StorefrontFooter.jsx');
 assert.match(footer, /const whatsapp = getStorefrontWhatsAppNumber\(\);/, 'footer reads the one source');
-assert.match(footer, /whatsapp \? \(\s*<a href=\{`https:\/\/wa\.me\/\$\{whatsapp\}`\}/, 'and renders the link only when configured');
+assert.match(footer, /whatsapp \? \(\s*<a href=\{`https:\/\/wa\.me\/\$\{whatsapp\}(?:\?text=[^`]+)?`\}/, 'and renders the link only when configured');
 assert.match(footer, /\{ labelKey: 'nav\.account', to: '\/customer' \}/, 'the account is reachable from the footer too');
 assert.doesNotMatch(footer, /\d{9,}/, 'no hardcoded number in the footer');
 

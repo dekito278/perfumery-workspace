@@ -60,7 +60,7 @@ const StorefrontFooter = () => {
                 <Link key={link.to} to={link.to} className="ng-link">{t(link.labelKey)}</Link>
               ))}
               {col.key === 'info' && whatsapp ? (
-                <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer" className="ng-link">{t('nav.whatsapp')}</a>
+                <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(t('why.whatsappMessage'))}`} target="_blank" rel="noopener noreferrer" className="ng-link">{t('nav.whatsapp')}</a>
               ) : null}
               {col.key === 'info' && instagram ? (
                 <a href={instagram} target="_blank" rel="noopener noreferrer" className="ng-link">{t('nav.instagram')}</a>
