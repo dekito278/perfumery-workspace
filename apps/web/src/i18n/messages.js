@@ -33,10 +33,10 @@ export const MESSAGES = {
     "crash.reopen": "Kalau masih berulang di HP, tutup lalu buka lagi aplikasinya supaya versi terbarunya terambil.",
     "crash.retry": "Coba tampilkan ulang",
     "crash.details": "Detail teknis",
-    'welcome.title': 'Selamat datang - Solivagant',
-    'welcome.meta': 'Terima kasih sudah memilih Solivagant. Punya kode member? Masuk dengan Google dan pakai kodenya untuk harga member di seluruh katalog.',
+    'welcome.title': 'Selamat datang - SOLIVAGANT',
+    'welcome.meta': 'Terima kasih sudah memilih SOLIVAGANT. Punya kode member? Masuk dengan Google dan pakai kodenya untuk harga member di seluruh katalog.',
     'welcome.eyebrow': 'DARI KARTU DI PAKETMU',
-    'welcome.heading': 'Terima kasih sudah memilih Solivagant.',
+    'welcome.heading': 'Terima kasih sudah memilih SOLIVAGANT.',
     'welcome.lead': "Parfum yang barusan sampai diracik dan dikemas sendiri, satu per satu. Harga di sini sudah di bawah marketplace — dan dengan kode member, atau setelah belanja pertamamu di sini, harganya turun lagi ke harga member. Ditambah riwayat pesanan dan pesan-lagi dalam sekali ketuk.",
     'welcome.alreadyMember': 'Kamu sudah masuk — lihat koleksi',
     'welcome.signIn': 'Masuk dengan Google',
@@ -488,7 +488,7 @@ export const MESSAGES = {
     'nav.subscribeHow': "Rilis baru dan ukuran khusus kami kabarkan lewat WhatsApp.",
 
     'loading.eyebrow': 'Memuat…',
-    'loading.title': 'Menyiapkan Solivagant',
+    'loading.title': 'Menyiapkan SOLIVAGANT',
     'loading.body': 'Sebentar, halaman sedang disiapkan.',
 
     // A door into each perfume with a page of its own design (Dekito, 29 Dec 2026).
@@ -706,7 +706,7 @@ export const MESSAGES = {
     "catalog.showMore": "Tampilkan lagi",
     "catalog.shownOf": "Tampil {shown} dari {total}",
     "bsp.shippingLegend": "ONGKIR",
-    "inv.tab": "Invoice {order} - Solivagant",
+    "inv.tab": "Invoice {order} - SOLIVAGANT",
     "inv.invoice": "Invoice",
     "inv.customer": "Pembeli",
     "inv.maskedNote": "Nama dan kontak disembunyikan karena invoice ini dibuka dengan kode pelanggan. Masuk dengan akun Google yang kamu pakai saat memesan untuk melihat detail lengkapnya.",
@@ -823,7 +823,7 @@ export const MESSAGES = {
     "cust.ps.expired": "Kedaluwarsa",
     "cust.ps.refunded": "Refund",
     "cust.cap": "Tutup botol",
-    "cust.meta": "Status pesanan, invoice, dan alamat pengirimanmu di Solivagant, dengan akun Google.",
+    "cust.meta": "Status pesanan, invoice, dan alamat pengirimanmu di SOLIVAGANT, dengan akun Google.",
     "cust.eyebrow": "Akun member",
     "cust.heroTitle": "Satu akun untuk pesanan dan harga member.",
     "cust.signOut": "Keluar",
@@ -1383,7 +1383,6 @@ export const MESSAGES = {
     "track.loadFailed": "Status pesanan gagal dimuat. Coba lagi sebentar.",
     "track.searching": "Mencari...",
     "track.notShipped": "Belum dikirim",
-    "track.notAvailable": "Tidak dicatat",
     "track.notFoundEyebrow": "TIDAK DITEMUKAN",
     "track.searchEyebrow": "CARI PESANAN",
     "track.notFoundTitle": "Order belum ditemukan",
@@ -1412,9 +1411,9 @@ export const MESSAGES = {
     // The shell, not a page: these three mount outside <Routes> in App.jsx, so they appear over whatever
     // the buyer is reading — including the English shop. The update toast is not here on purpose; it is
     // behind an isAdmin gate and has one reader, who speaks Indonesian.
-    'pwa.installTitleIos': "Tambahkan Solivagant ke Layar Utama",
-    'pwa.installTitle': "Pasang Solivagant",
-    'pwa.installBodyIos': "Ketuk Bagikan, lalu Tambah ke Layar Utama supaya Solivagant terbuka seperti aplikasi.",
+    'pwa.installTitleIos': "Tambahkan SOLIVAGANT ke Layar Utama",
+    'pwa.installTitle': "Pasang SOLIVAGANT",
+    'pwa.installBodyIos': "Ketuk Bagikan, lalu Tambah ke Layar Utama supaya SOLIVAGANT terbuka seperti aplikasi.",
     'pwa.installBody': "Pasang di HP supaya tampil layar penuh dan terbuka lebih cepat, seperti aplikasi.",
     'pwa.iosShare': "Bagikan → Tambah ke Layar Utama",
     'pwa.install': "Pasang",
@@ -1439,10 +1438,10 @@ export const MESSAGES = {
     "crash.reopen": "If it keeps happening on your phone, close the app and open it again so it picks up the latest version.",
     "crash.retry": "Try again",
     "crash.details": "Technical details",
-    'welcome.title': 'Welcome - Solivagant',
-    'welcome.meta': "Thank you for choosing Solivagant. A note from the maker of the perfume in your parcel.",
+    'welcome.title': 'Welcome - SOLIVAGANT',
+    'welcome.meta': "Thank you for choosing SOLIVAGANT. A note from the maker of the perfume in your parcel.",
     'welcome.eyebrow': 'FROM THE CARD IN YOUR PARCEL',
-    'welcome.heading': 'Thank you for choosing Solivagant.',
+    'welcome.heading': 'Thank you for choosing SOLIVAGANT.',
     // Deliberately not a translation of the Indonesian lead. That one offers a member discount, which an
     // international order does not get — outside Indonesia the price is the export price and shipping is
     // quoted by hand. Promising a discount this buyer cannot have is the bait-and-switch the export panel
@@ -1872,7 +1871,7 @@ export const MESSAGES = {
     'nav.subscribeHow': "New releases and special sizes, sent to you on WhatsApp.",
 
     'loading.eyebrow': 'Loading…',
-    'loading.title': 'Preparing Solivagant',
+    'loading.title': 'Preparing SOLIVAGANT',
     'loading.body': 'One moment, the page is being prepared.',
 
     // A buyer abroad has no marketplace listing to compare with, so the English shop says what the atelier
@@ -2101,7 +2100,7 @@ export const MESSAGES = {
     "catalog.showMore": "Show more",
     "catalog.shownOf": "Showing {shown} of {total}",
     "bsp.shippingLegend": "SHIPPING",
-    "inv.tab": "Invoice {order} - Solivagant",
+    "inv.tab": "Invoice {order} - SOLIVAGANT",
     "inv.invoice": "Invoice",
     "inv.customer": "Customer",
     "inv.maskedNote": "The name and contact are hidden because this invoice was opened with an order code. Sign in with the Google account you ordered with to see the full details.",
@@ -2218,7 +2217,7 @@ export const MESSAGES = {
     "cust.ps.expired": "Expired",
     "cust.ps.refunded": "Refunded",
     "cust.cap": "Cap",
-    "cust.meta": "Your Solivagant orders, invoices and delivery details, with your Google account.",
+    "cust.meta": "Your SOLIVAGANT orders, invoices and delivery details, with your Google account.",
     "cust.eyebrow": "Your account",
     "cust.heroTitle": "Sign in, or look up an earlier order.",
     "cust.signOut": "Sign out",
@@ -2772,7 +2771,6 @@ export const MESSAGES = {
     "track.loadFailed": "The order could not be loaded.",
     "track.searching": "Searching…",
     "track.notShipped": "Not shipped yet",
-    "track.notAvailable": "Not recorded",
     "track.notFoundEyebrow": "NOT FOUND",
     "track.searchEyebrow": "FIND YOUR ORDER",
     "track.notFoundTitle": "No order found",
@@ -2798,9 +2796,9 @@ export const MESSAGES = {
     'mood.floral.name': 'Soft & romantic',
     'mood.floral.short': 'Rose · Jasmine · Powdery',
 
-    'pwa.installTitleIos': 'Add Solivagant to your Home Screen',
-    'pwa.installTitle': 'Install Solivagant',
-    'pwa.installBodyIos': 'Tap Share, then Add to Home Screen, and Solivagant opens like an app.',
+    'pwa.installTitleIos': 'Add SOLIVAGANT to your Home Screen',
+    'pwa.installTitle': 'Install SOLIVAGANT',
+    'pwa.installBodyIos': 'Tap Share, then Add to Home Screen, and SOLIVAGANT opens like an app.',
     'pwa.installBody': 'Install it for full-screen access, a faster start, and a tidier app-like feel.',
     'pwa.iosShare': "Share → Add to Home Screen",
     'pwa.install': 'Install',

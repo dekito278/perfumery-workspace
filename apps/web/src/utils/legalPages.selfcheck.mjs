@@ -39,7 +39,7 @@ assert.ok(!linesOf('privacy', abroad).includes('privacy.shareDoku'), 'the Englis
 // What the privacy page claims, against the code.
 const csp = read('vercel.json').match(/"value": "(default-src[^"]*(?:\\"[^"]*)*)"/)[1];
 const outside = [...new Set([...csp.matchAll(/(?:https|wss):\/\/([a-z0-9.*-]+)/g)].map((match) => match[1]))].sort();
-assert.deepEqual(outside, ['*.doku.com', '*.supabase.co', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com', 'latest.currency-api.pages.dev'],
+assert.deepEqual(outside, ['*.doku.com', '*.supabase.co', 'cdn.jsdelivr.net', 'latest.currency-api.pages.dev'],
   'a new outside service may see buyer data: say so on /privacy (data/legalPages.js), then list it here');
 const said = linesOf('privacy', abroad).concat(linesOf('privacy', home)).map((key) => MESSAGES.en[key]).join(' ');
 for (const name of ['DHL', 'DOKU', 'Supabase', 'Vercel', 'Google', 'WhatsApp', 'exchange rates']) assert.ok(said.includes(name), `/privacy must name ${name}`);

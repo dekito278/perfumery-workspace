@@ -40,6 +40,8 @@ const FALLBACK_LIBRARY_SRCSET = '/brand/home/raw-material-library-900.jpg 900w, 
 // The phone home this page replaced (2026-10-31) capped its hero at 900 and its second full-bleed image
 // at 750; those stay the ceilings, so one responsive home is never heavier on a phone than the old one.
 const PHONE_COLLAB_WIDTHS = [480, 600, 750];
+// A mood tile is half a phone wide or 320px on a desktop: 600 covers both on a sharp screen.
+const MOOD_TILE_WIDTHS = [320, 480, 600];
 
 // `family` is the perfumery family and stays as it is in both languages — Fresh, Gourmand, Woody, Floral
 // are the same words on an Indonesian shelf. `filter` is the real catalog category used in the link (the
@@ -314,7 +316,7 @@ const HomePage = () => {
                   <Link key={mood.nameKey} to={`/catalog?family=${mood.filter}`} className="ng-mood">
                     <span className="ng-mood__swatch" data-family={mood.family.toLowerCase()}>
                       {siteImages[mood.siteImageKey] ? (
-                        <img src={img(siteImages[mood.siteImageKey], 720)} srcSet={srcSet(siteImages[mood.siteImageKey])} sizes="(max-width: 767px) 50vw, 320px" alt="" loading="lazy" decoding="async" />
+                        <img src={img(siteImages[mood.siteImageKey], 720)} srcSet={srcSet(siteImages[mood.siteImageKey], MOOD_TILE_WIDTHS)} sizes="(max-width: 767px) 50vw, 320px" alt="" loading="lazy" decoding="async" />
                       ) : siteImagesLoading ? null : (
                         <img src={`/brand/scenes/${mood.still}.webp`} alt="" loading="lazy" decoding="async" />
                       )}
@@ -368,7 +370,7 @@ const HomePage = () => {
           <section className="ng-section ng-collab" aria-labelledby="home-collab-title" data-reveal>
             {siteImagesLoading ? null : (
               <picture>
-                <source media="(max-width: 767px)" srcSet={srcSet(siteImages['home-newsletter'], PHONE_COLLAB_WIDTHS)} sizes="100vw" />
+                <source media="(max-width: 767px)" srcSet={srcSet(siteImages['home-newsletter'], PHONE_COLLAB_WIDTHS) || '/brand/home/raw-material-library-900.jpg'} sizes="100vw" />
                 <img src={img(siteImages['home-newsletter'], 1600) || '/brand/home/raw-material-library.jpg'} srcSet={srcSet(siteImages['home-newsletter']) || FALLBACK_LIBRARY_SRCSET} sizes="100vw" loading="lazy" decoding="async" alt="" className="ng-collab__image" />
               </picture>
             )}

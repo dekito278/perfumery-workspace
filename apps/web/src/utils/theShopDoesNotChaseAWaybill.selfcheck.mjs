@@ -162,11 +162,11 @@ assert.match(
 // ── 6. And no sentence tells a buyer one is coming ────────────────────────────────────────────────
 // storefrontMessages owns the wording; this is the short version, so the decision is checked from the
 // side of the code that implements it too.
-// track.notAvailable is the TABLE cell under "Nomor resi" and "Kurir". It read "Belum tersedia" /
+// (29 Dec 2026: the key is gone; those rows now show only when filled.) track.notAvailable was the TABLE cell under "Nomor resi" and "Kurir". It read "Belum tersedia" /
 // "Not available yet" — the same promise in two words, printed on every order, and missed when the five
 // sentences above were rewritten because it is a label rather than a sentence. Found by opening a real
 // order's page rather than by trusting this guard.
-for (const key of ['track.shippedNoWaybill', 'track.notAvailable', 'cust.waybillMissing', 'cust.waybillLater', 'inv.waybillMissing', 'inv.waybillLater']) {
+for (const key of ['track.shippedNoWaybill', 'cust.waybillMissing', 'cust.waybillLater', 'inv.waybillMissing', 'inv.waybillLater']) {
   for (const lang of ['id', 'en']) {
     assert.doesNotMatch(
       MESSAGES[lang][key],
@@ -254,6 +254,14 @@ for (const key of waybillKeys) {
   assert.ok(sites > 0,
     `${key} names a waybill and nothing renders it at a readable call site, so no gate can be proven. `
     + 'Either drop the word or render the key by name');
+}
+
+// The twelfth place (29 Dec 2026): the public tracking page printed "Nomor resi: Belum tersedia" on every
+// order. A buyer-facing row for the waybill exists only when the waybill does.
+{
+  const tracking = stripComments(readFileSync(join(root, 'pages', 'PublicTrackingPage.jsx'), 'utf8'));
+  assert.doesNotMatch(tracking, /trackingNumber \|\| t\(/, 'the tracking page fills an empty waybill with a placeholder');
+  assert.match(tracking, /\{order\.trackingNumber \? \(/, 'the tracking page shows the waybill row only when there is one');
 }
 
 console.log(`theShopDoesNotChaseAWaybill: ok — ${files.length} files scanned, ${emptyTests} empty-waybill `

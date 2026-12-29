@@ -43,6 +43,9 @@ assert.match(app, /<PrefetchCheckoutOnAdd \/>/);
 }
 
 assert.doesNotMatch(read('index.css'), /@import url\('https:\/\/fonts\.googleapis\.com/, 'no font @import blocking the shop');
-assert.match(readFileSync(join(src, '..', 'index.html'), 'utf8'), /family=DM\+Sans[^"]*" media="print" onload="this\.media='all'"/, "Studio's face loads without blocking");
+// Since 29 Dec 2026 every face is self-hosted (styles/fonts.css): @font-face files download only when a page
+// sets text in them, so Studio's DM Sans costs a shop page nothing, and no other host holds the first paint.
+assert.doesNotMatch(readFileSync(join(src, '..', 'index.html'), 'utf8'), /fonts\.googleapis\.com/, 'no font stylesheet from another host');
+assert.match(read('main.jsx'), /import '@\/styles\/fonts\.css';/, 'the self-hosted faces are loaded');
 
 console.log('firstBundleWeight selfcheck OK (one motif per screen, rare pages on demand, no blocking font import)');
