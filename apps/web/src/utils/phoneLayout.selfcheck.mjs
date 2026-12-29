@@ -45,6 +45,7 @@ assert.match(header, /if \(phone\) \{\s*const release = lockBodyScroll\(\);/, 't
 assert.match(read('pages', 'CatalogPage.jsx'), /<h2 className="m-0 font-ng-display[^"]*">\{named\.name\}<\/h2>/, 'each perfume in the catalogue is a heading');
 assert.match(read('pages', 'PublicJournalPage.jsx'), /<h2 className="m-0 font-ng-display[^"]*">\{article\.title\}<\/h2>/, 'each article in the journal is a heading');
 assert.match(read('pages', 'CartPage.jsx'), /className="inline-flex min-h-\[44px\] items-center self-start font-ng-display/, 'the cart name link is 44px tall');
+assert.doesNotMatch(read('pages', 'BespokePage.jsx'), /ng-script-mark/, 'no aksara watermark behind the bespoke heading (it spelled Ayang-ayang)');
 assert.match(read('pages', 'BespokePage.jsx'), /<p className="m-0 flex max-w-\[62ch\] flex-col gap-1 text-\[15px\] text-ng-dust">/, 'the bespoke floor note keeps a measure');
 
 // Every shop page starts with a way past the header (seventh audit, 13 Nov 2026).

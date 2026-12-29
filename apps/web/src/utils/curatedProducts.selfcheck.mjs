@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { MESSAGES } from '../i18n/messages.js';
-import { CURATED_LIMIT_DESKTOP, FEATURED_MIN_STOCK, HOME_GRID_LIMIT, hasBottlePhoto, hasCuration, perfumeCountOf, pickCuratedProducts, pickHomeShelf } from './curatedProducts.js';
+import { CURATED_LIMIT_DESKTOP, FEATURED_MIN_STOCK, HOME_GRID_LIMIT, hasBottlePhoto, hasCuration, perfumeCountOf, pickCartSuggestions, pickCuratedProducts, pickHomeShelf } from './curatedProducts.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
@@ -96,5 +96,15 @@ assert.equal(perfumeCountOf(shelfCatalog), shelfCatalog.length - 1, 'sets are no
 assert.match(home, /pickHomeShelf\(\{/, 'the home takes its featured bottle and grid from pickHomeShelf');
 assert.match(home, /\{t\('home\.seeAllCount', \{ count: perfumeCount \}\)\}/, 'and ends on "Lihat semua N parfum"');
 assert.match(MESSAGES.id['home.seeAllCount'], /^Lihat semua \{count\} parfum$/);
+
+// The carts suggest photographed perfumes first, and still fill from the rest when there are too few.
+const card = (slug) => ({ slug, imageUrl: '' });
+const shot = (slug) => ({ slug, imageUrl: `/brand/products/${slug}/1.webp` });
+const box = (slug) => ({ slug, category: 'Discovery Set', imageUrl: `/brand/products/${slug}/1.webp` });
+assert.deepEqual(pickCartSuggestions([card('eldf'), box('set-iv'), shot('la-rose'), card('chypre'), shot('l-iris'), shot('sudra')]).map((x) => x.slug), ['la-rose', 'l-iris', 'sudra', 'eldf']);
+assert.deepEqual(pickCartSuggestions([card('a'), box('b')]).map((x) => x.slug), ['a', 'b'], 'a short list still fills');
+for (const cart of ['CartPage.jsx', 'InternationalCartPage.jsx']) {
+  assert.match(read('pages', cart), /pickCartSuggestions\(/, `${cart} picks its suggestions with pickCartSuggestions`);
+}
 
 console.log('curatedProducts selfcheck OK (the featured flag decides the home; the hero says why to buy here)');

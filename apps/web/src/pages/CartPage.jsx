@@ -27,6 +27,7 @@ import { splitScriptName } from '@/utils/scriptName.js';
 import { onEnter } from '@/utils/onEnter.js';
 import CartQuantityStepper from '@/components/storefront/CartQuantityStepper.jsx';
 import { useCartLineRemoval } from '@/hooks/useCartLineRemoval.js';
+import { pickCartSuggestions } from '@/utils/curatedProducts.js';
 
 
 const formatTotal = (value) => `Rp ${new Intl.NumberFormat('id-ID').format(Number(value || 0))}`;
@@ -72,12 +73,12 @@ const CartPage = () => {
   const recommendations = useMemo(() => {
     const inCart = new Set(items.map((item) => item.productSlug || item.slug));
     const visible = catalogProducts.filter(isProductVisibleInStorefront);
-    return getPublicFragranceCatalog(visible)
+    const available = getPublicFragranceCatalog(visible)
       // Addable, not merely published. getPublicFragranceCatalog is the mapper that produces
       // publicStatus, so this page can read it; the phone carts reach the catalogue through a
       // different mapper that has no such field and count stock instead. Same rule, two shapes.
-      .filter((product) => !inCart.has(product.slug) && product.publicStatus === 'Available')
-      .slice(0, 4);
+      .filter((product) => !inCart.has(product.slug) && product.publicStatus === 'Available');
+    return pickCartSuggestions(available);
   }, [catalogProducts, items]);
 
   return (

@@ -226,7 +226,10 @@ const CatalogPage = () => {
               is on it (it sat at y=880 of 844). Desktop keeps the canvas spacing. */}
           <header className="ng-section !pb-8 !pt-8 md:!pb-14 md:!pt-24">
             <div className="ng-container flex flex-wrap items-end justify-between gap-4 md:gap-8">
-              <div className="flex flex-col gap-5">
+              {/* Sized from nothing (basis 0), so the eyebrow growing from "Semua parfum" to its counts wraps inside
+                  the room left beside the lead instead of pushing the lead onto a new row (1024px jumped 80px,
+                  29 Dec 2026). */}
+              <div className="flex min-w-[240px] flex-1 basis-0 flex-col gap-5">
                 <p className="ng-eyebrow ng-mono m-0">{/* "19 KARYA" over a single search result read as a count of what is shown (fifth visitor
                     audit, 13 Nov 2026): a narrowed list says how many of how many. */}
                   {/* Perfumes are counted as perfumes (audit, 19 Nov 2026: "27 parfum" counted the five discovery
@@ -246,9 +249,13 @@ const CatalogPage = () => {
 
           <section className="ng-section ng-section--deep !py-5 md:!py-8" aria-label={t('catalog.ngFilters')}>
             <div className="ng-container flex flex-col gap-4 md:gap-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                {/* One row that scrolls sideways on a phone, edge to edge, instead of three stacked rows. */}
-                <div className="-mx-[var(--ng-gutter)] flex w-[calc(100%+2*var(--ng-gutter))] shrink-0 gap-2.5 overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap px-[var(--ng-gutter)] md:mx-0 md:w-auto md:shrink md:flex-wrap md:overflow-visible md:px-0" role="list" aria-label={t('catalog.filterBy', { facet: t('catalog.category') })}>
+              {/* Chips and search on rows of their own at every width. Side by side, the search field sat beside
+                  the five placeholders and dropped to a new row once the ten real chips landed, pushing the whole
+                  grid down 60px on desktop (CLS 0.28, 29 Dec 2026). */}
+              <div className="flex flex-col gap-4">
+                {/* One row that scrolls sideways, edge to edge, below 1280px instead of stacked rows; it wraps only where all
+                    the chips fit on one line, so the real chips never add a row the placeholders did not hold. */}
+                <div className="-mx-[var(--ng-gutter)] flex w-[calc(100%+2*var(--ng-gutter))] shrink-0 gap-2.5 overflow-x-auto [&>*]:shrink-0 [&>*]:whitespace-nowrap px-[var(--ng-gutter)] xl:mx-0 xl:w-auto xl:shrink xl:flex-wrap xl:overflow-visible xl:px-0" role="list" aria-label={t('catalog.filterBy', { facet: t('catalog.category') })}>
                   {catalogCategories.map((category) => (
                     <button
                       key={category}

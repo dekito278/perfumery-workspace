@@ -82,6 +82,17 @@ export const hasBottlePhoto = (product) => {
 };
 
 /**
+ * The few products a cart suggests, from a list already narrowed to what can be bought. Photographed
+ * perfumes first, then the rest (sets, label cards) in the list's own order, so a short list still fills
+ * (29 Dec 2026: the empty cart opened on the two label-card perfumes and two set boxes, the first four rows).
+ */
+export const pickCartSuggestions = (list = [], limit = 4) => (Array.isArray(list) ? list : [])
+  .map((product, index) => ({ product, index, rank: !isSet(product) && hasBottlePhoto(product) ? 0 : 1 }))
+  .sort((a, b) => (a.rank - b.rank) || (a.index - b.index))
+  .slice(0, limit)
+  .map(({ product }) => product);
+
+/**
  * { featured, grid } for the home. `curated` is Dekito's flagged set (already ordered for the shop it is
  * shown in); `order` reorders the rest the same way (identity at home, orderForAbroad abroad).
  *

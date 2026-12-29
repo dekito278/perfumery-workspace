@@ -75,4 +75,9 @@ assert.match(
 }
 
 
+// The chip row and the search field never share a row: side by side, the field dropped to a new row when the
+// real chips replaced the placeholders and the grid jumped 60px on desktop (CLS 0.28, 29 Dec 2026).
+assert.match(desktop, /<div className="flex flex-col gap-4">\s*(?:\{ ?\}\s*)*<div className="[^"]*" role="list"/, 'catalogue chips and search sit on rows of their own');
+assert.match(desktop, /<div className="flex min-w-\[240px\] flex-1 basis-0 flex-col gap-5">/, 'the catalogue title block sizes from zero, so a longer eyebrow never pushes the lead down');
+assert.match(desktop, /xl:flex-wrap xl:overflow-visible xl:px-0" role="list"/, 'the chip row wraps only from 1280px, where the chips fit on one line');
 console.log('catalogCategory selfcheck OK (owner category wins, pills and cards share one vocabulary)');
