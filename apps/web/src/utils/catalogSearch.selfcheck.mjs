@@ -26,4 +26,12 @@ assert.match(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'p
   assert.match(catalog, /if \(next\.toString\(\) !== searchParams\.toString\(\)\) setSearchParams\(next, \{ replace: true \}\);/,
     'without a history entry per keystroke, and never for an unchanged address — that navigation cancelled the scroll restore on Back');
 }
+// The wear tags are searchable: "kantor" and "office" reach a bottle tagged kerja, "rain" one tagged hujan (29 Dec 2026).
+{
+  for (const [query, tag] of [['kantor', 'kerja'], ['office', 'kerja'], ['rain', 'hujan'], ['night', 'malam']]) {
+    assert.ok(matchesCatalogSearch(`some perfume ${tag}`, query), `"${query}" should find a perfume tagged ${tag}`);
+  }
+  assert.match(readFileSync(new URL('../pages/CatalogPage.jsx', import.meta.url), 'utf8'), /\.\.\.Object\.values\(normalizeWear\(product\.wear\)\)\.flat\(\)/,
+    'the catalogue search reads the wear tags');
+}
 console.log('catalogSearch selfcheck OK (the shop\'s words and the catalogue\'s words find each other)');

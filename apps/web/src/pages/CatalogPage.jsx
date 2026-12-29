@@ -27,7 +27,7 @@ import { shortNoteList } from '@/utils/shortNoteList.js';
 import { getPrimaryVariant, isProductVisibleInStorefront } from '@/services/productCatalogService.js';
 import { shopPrefixForRegion } from '@/utils/storefrontRegion.js';
 import { buildBreadcrumbJsonLd, getSiteOrigin, shopCanonicalUrl } from '@/utils/seo.js';
-import { matchesWear } from '@/utils/productWear.js';
+import { matchesWear, normalizeWear } from '@/utils/productWear.js';
 import WearFilter from '@/components/storefront/WearFilter.jsx';
 import { splitScriptName, plainName } from '@/utils/scriptName.js';
 import { productCopyFor } from '@/utils/productCopy.js';
@@ -155,6 +155,8 @@ const CatalogPage = () => {
       ...(product.topNotes || []), ...(product.heartNotes || []), ...(product.baseNotes || []),
       // And the English words, so "vanilla" finds what "vanila" names.
       product.descriptionEn, product.notesEn, ...(product.topNotesEn || []), ...(product.heartNotesEn || []), ...(product.baseNotesEn || []),
+      // The wear tags (kerja, hujan, malam…), which catalogSearch pairs with "kantor", "rain", "night".
+      ...Object.values(normalizeWear(product.wear)).flat(),
     ].join(' ').toLowerCase();
     // "segar" finds FRESH, "fresh" finds "segar" (utils/catalogSearch.js).
     return matchesCatalogSearch(searchable, query);

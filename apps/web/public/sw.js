@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'solivagant-v17';
+const CACHE_VERSION = 'solivagant-v18';
 const APP_SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const OFFLINE_URL = '/offline.html';
 const PRECACHE_URLS = [

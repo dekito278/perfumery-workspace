@@ -53,13 +53,15 @@ const collab = widths('PHONE_COLLAB_WIDTHS');
 
 // The ceilings are the widths the phone home used to hardcode. Raising either hands a 3x phone MORE bytes
 // than before, which is the regression the first attempt at this shipped into a measurement.
-assert.equal(Math.max(...hero), 900, 'the phone hero used to request width=900; that stays its ceiling');
+assert.ok(Math.max(...hero) <= 600, 'the phone hero stops at 600: it shows at 32% under a shade, and the 900 copy was the slowest first view (29 Dec 2026)');
 assert.equal(Math.max(...collab), 750, 'the second full-bleed image used to request width=750; that stays its ceiling');
 assert.equal(Math.min(...hero), 480, 'a 1x phone should be able to take a phone-sized hero');
 assert.ok(hero.length >= 3 && collab.length >= 3, 'offer enough steps for the browser to choose from');
 
 for (const [slot, constant] of [['home-hero', 'PHONE_HERO_WIDTHS'], ['home-newsletter', 'PHONE_COLLAB_WIDTHS']]) {
-  const source = page.match(new RegExp(`<source media="\\(max-width: 767px\\)" srcSet=\\{srcSet\\(siteImages\\['${slot}'\\], ${constant}\\)\\} sizes="100vw" />`));
+  const source = page.match(new RegExp(`<source media="\\(max-width: 767px\\)" srcSet=\\{srcSet\\(siteImages\\['${slot}'\\], ${constant}\\)(?: \\|\\| '/brand/home/raw-material-library-900\\.jpg')?\\} sizes="100vw" />`));
+  // home-newsletter may fall back to the 900px library photo: with no upload, the desktop set's 1800px copy
+  // (302 kB) was what a sharp phone picked (29 Dec 2026).
   assert.ok(source, `${slot} must offer the phone its capped widths through a <source> for small screens`);
   // The <source> has to sit inside the same <picture> as the slot's <img>, or it caps nothing.
   const picture = page.slice(source.index, page.indexOf('</picture>', source.index));

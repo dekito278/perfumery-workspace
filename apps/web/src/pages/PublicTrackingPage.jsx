@@ -228,12 +228,18 @@ const PublicTrackingPage = () => {
                     <div className="tracking-detail-row">
                       <span>{t("track.lastUpdate")}</span><strong>{order.updatedAt ? formatDate(order.updatedAt, t('fmt.dateLocale')) : '-'}</strong>
                     </div>
-                    <div className="tracking-detail-row">
-                      <span>{t('track.courier')}</span><strong>{order.courierName || t("track.notAvailable")}</strong>
-                    </div>
-                    <div className="tracking-detail-row">
-                      <span>{t("track.waybill")}</span><strong>{order.trackingNumber || t("track.notAvailable")}</strong>
-                    </div>
+                    {/* Only when filled: the shop keeps no waybill (Dekito, 10 Oct 2026), so "Nomor resi: Belum
+                        tersedia" stood on every order as a promise that never came (29 Dec 2026). */}
+                    {order.courierName ? (
+                      <div className="tracking-detail-row">
+                        <span>{t('track.courier')}</span><strong>{order.courierName}</strong>
+                      </div>
+                    ) : null}
+                    {order.trackingNumber ? (
+                      <div className="tracking-detail-row">
+                        <span>{t("track.waybill")}</span><strong>{order.trackingNumber}</strong>
+                      </div>
+                    ) : null}
                   </div>
 
                   {courierUrl ? (

@@ -14,6 +14,10 @@ const PAIRS = [
   ['mawar', 'rose'], ['kopi', 'coffee'], ['teh', 'tea'], ['buah', 'fruity'], ['bersih', 'clean'],
   ['sabun', 'soapy'], ['bedak', 'powdery'], ['gaharu', 'oud'], ['nilam', 'patchouli'], ['akar wangi', 'vetiver'],
   ['cendana', 'sandalwood'], ['kemenyan', 'incense'], ['madu', 'honey'], ['susu', 'milky'], ['lembut', 'soft'],
+  // The wear tags Dekito set in Studio (utils/productWear.js values), so "kantor" or "rain" finds them (29 Dec 2026).
+  ['kantor', 'kerja'], ['kerja', 'work'], ['kerja', 'office'], ['santai', 'casual'], ['perayaan', 'party'],
+  ['perjalanan', 'travel'], ['pagi', 'morning'], ['siang', 'midday'], ['sore', 'evening'], ['malam', 'night'],
+  ['hujan', 'rain'], ['hujan', 'rainy'], ['panas', 'hot'], ['sejuk', 'cool'],
 ];
 
 /** The query and its translations, lower-cased; the catalogue matches when its text contains any of them. */

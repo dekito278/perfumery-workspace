@@ -27,6 +27,8 @@ export const siteImageEntries = (files = [], publicUrlFor = (name) => name) => {
 };
 
 // The hero's two image sets, exactly as HomePage renders them: the phone <source> and the desktop <img>.
-export const PHONE_HERO_WIDTHS = [480, 720, 900];
+// No 900: the phone hero is shown at 32% under a shade, and the 900 copy (257 kB) made it the slowest
+// first view in the shop on a weak signal (29 Dec 2026). 600 is plenty for what can be seen of it.
+export const PHONE_HERO_WIDTHS = [480, 540, 600];
 export const PHONE_HERO_MEDIA = '(max-width: 767px)';
 export const DESKTOP_HERO_MEDIA = '(min-width: 768px)';

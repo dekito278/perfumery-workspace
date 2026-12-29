@@ -28,7 +28,7 @@ const home = read('pages', 'HomePage.jsx');
 assert.equal(PHONE_HERO_MEDIA, '(max-width: 767px)', 'the preload\'s media is the <source> media below');
 assert.match(home, /<source media="\(max-width: 767px\)" srcSet=\{srcSet\(siteImages\['home-hero'\], PHONE_HERO_WIDTHS\)\} sizes="100vw" \/>/);
 assert.match(home, /srcSet=\{srcSet\(siteImages\['home-hero'\]\) \|\| FALLBACK_LIBRARY_SRCSET\} sizes="100vw"/, 'the desktop hero set is the default one the preload names');
-assert.deepEqual(PHONE_HERO_WIDTHS, [480, 720, 900]);
+assert.deepEqual(PHONE_HERO_WIDTHS, [480, 540, 600]);
 const build = readFileSync(join(src, '..', 'tools', 'build.mjs'), 'utf8');
 assert.match(build, /await bakeSiteImages\(env\);/);
 assert.match(build, /getStorageImageSrcSet\(hero, PHONE_HERO_WIDTHS\)/);

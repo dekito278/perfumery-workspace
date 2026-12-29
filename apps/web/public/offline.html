@@ -3,84 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#263d27" />
-    <meta name="description" content="Solivagant sedang offline. Sambungkan kembali koneksi untuk memuat data storefront dan studio terbaru." />
-    <title>Solivagant Offline</title>
+    <meta name="theme-color" content="#0e0c0a" />
+    <meta name="description" content="SOLIVAGANT sedang tidak tersambung ke internet." />
+    <title>Tidak ada sinyal - SOLIVAGANT</title>
     <style>
-      :root {
-        color: #1f2937;
-        background: #f8f7f4;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
-
-      body {
-        min-height: 100vh;
-        margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-      }
-
-      main {
-        width: min(100%, 390px);
-        border: 1px solid rgba(38, 61, 39, 0.2);
-        border-radius: 22px;
-        background: linear-gradient(180deg, #eef2e8 0%, #ffffff 100%);
-        padding: 24px;
-        box-shadow: 0 24px 50px -34px rgba(24, 47, 27, 0.55);
-      }
-
-      .mark {
-        width: 72px;
-        height: 72px;
-        display: grid;
-        place-items: center;
-        border-radius: 18px;
-        background: #050705;
-        overflow: hidden;
-      }
-
-      .mark img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      h1 {
-        margin: 18px 0 8px;
-        font-size: 1.35rem;
-        line-height: 1.15;
-      }
-
-      p {
-        margin: 0;
-        color: #6b7280;
-        font-size: 0.95rem;
-        line-height: 1.5;
-      }
-
-      a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: center;
-        justify-content: center;
-        margin-top: 18px;
-        border-radius: 14px;
-        background: #263d27;
-        color: white;
-        padding: 0 16px;
-        font-size: 0.9rem;
-        font-weight: 700;
-        text-decoration: none;
-      }
+      /* What the service worker shows when the network is gone (redesigned 29 Dec 2026): the shop's dark page,
+         plain words, and the English shop's words on an /en address. No web fonts: there is no network. */
+      :root { color-scheme: dark; background: #0e0c0a; color: #ede6d6; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 32px 24px; box-sizing: border-box; }
+      main { width: min(100%, 420px); }
+      .brand { margin: 0 0 56px; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-size: 20px; letter-spacing: 0.32em; }
+      .eyebrow { margin: 0 0 16px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #a49d8f; }
+      .eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; margin-right: 12px; vertical-align: middle; background: #d4573a; }
+      h1 { margin: 0 0 16px; font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif; font-weight: 400; font-size: 40px; line-height: 1.1; }
+      p { margin: 0; color: #c9c1b1; font-size: 16px; line-height: 1.6; }
+      button { margin-top: 32px; min-height: 52px; padding: 0 28px; border: 0; background: #ede6d6; color: #0e0c0a; font: inherit; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer; }
+      button:focus-visible { outline: 2px solid #d4573a; outline-offset: 3px; }
     </style>
   </head>
   <body>
     <main>
-      <div class="mark"><img src="/icons/icon-192.png" alt="Solivagant" /></div>
-      <h1>Solivagant sedang offline</h1>
-      <p>Shell aplikasi masih tersedia, tetapi data storefront dan studio terbaru perlu koneksi. Sambungkan internet, lalu coba lagi.</p>
-      <a href="/home">Coba lagi</a>
+      <p class="brand">SOLIVAGANT</p>
+      <p class="eyebrow" data-en="No signal">Tidak ada sinyal</p>
+      <h1 data-en="You're offline for a moment.">Kamu sedang offline.</h1>
+      <p data-en="This page needs the internet to show the latest perfumes and prices. Once you are connected, try again.">Halaman ini butuh internet untuk menampilkan parfum dan harga terbaru. Kalau sudah tersambung, coba lagi.</p>
+      <button type="button" onclick="location.reload()" data-en="Try again">Coba lagi</button>
     </main>
+    <script>
+      if (/^\/en(\/|$)/.test(location.pathname)) {
+        document.documentElement.lang = 'en';
+        document.title = 'No signal - SOLIVAGANT';
+        document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+      }
+    </script>
   </body>
 </html>

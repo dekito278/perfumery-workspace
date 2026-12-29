@@ -35,4 +35,12 @@ for (const shop of ['id', 'en']) {
 }
 assert.match(read('src', 'components', 'storefront', 'StorefrontFooter.jsx'), /wa\.me\/\$\{whatsapp\}\?text=/, 'the footer WhatsApp link opens an empty chat');
 
+// The name is SOLIVAGANT in every title and line the shop writes (29 Dec 2026); home.ngLead is Dekito's own
+// signed sentence and keeps his spelling.
+for (const shop of ['id', 'en']) {
+  for (const [key, text] of Object.entries(MESSAGES[shop])) {
+    if (key !== 'home.ngLead') assert.doesNotMatch(text, /\bSolivagant\b/, `${shop}.${key} writes "Solivagant"`);
+  }
+}
+
 console.log('shareAndInstall selfcheck OK (buyer shortcuts, cream icons, / canonical, one greeting)');

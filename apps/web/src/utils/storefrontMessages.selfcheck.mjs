@@ -1007,7 +1007,7 @@ const walk = (dir, out = []) => {
   // So the earlier honest-but-hopeful wording is now the wrong sentence in the other direction: "resi
   // belum masuk ke sistem" and "Resi akan muncul setelah dikirim" say LATER about something that never
   // happens, on every parcel. These five sentences describe how tracking actually works instead.
-  for (const key of ['track.shippedNoWaybill', 'track.notAvailable', 'cust.waybillMissing', 'cust.waybillLater', 'inv.waybillMissing', 'inv.waybillLater']) {
+  for (const key of ['track.shippedNoWaybill', 'cust.waybillMissing', 'cust.waybillLater', 'inv.waybillMissing', 'inv.waybillLater']) {
     for (const lang of ['id', 'en']) {
       const sentence = MESSAGES[lang][key];
       assert.ok(sentence, `${lang}.${key} is missing`);
