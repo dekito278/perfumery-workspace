@@ -1998,9 +1998,11 @@ body:has(.solivagant-editorial-home, .ng-scope) [data-sonner-toaster] [data-sonn
     /* Compact on a phone (11 Dec 2026): it covered about a third of the screen. */
     padding: 14px 16px 12px;
   }
-  .ng-welcome__title { margin-bottom: 4px; font-size: 19px; }
-  .ng-welcome__body { margin-bottom: 10px; font-size: 13px; line-height: 1.45; }
-  .ng-welcome__actions .ng-btn { min-height: 40px; padding-block: 8px; }
+  .ng-welcome__title { margin-bottom: 2px; font-size: 17px; }
+  .ng-welcome__body { margin-bottom: 0; font-size: 13px; line-height: 1.4; }
+  .ng-welcome__body + .ng-welcome__body { margin-top: 4px; color: var(--ng-bone); }
+  /* A strip, not a card (29 Dec 2026): the catalogue is in the menu, so the buttons stay on wide screens. */
+  .ng-welcome__actions { display: none; }
 }
 
 body:has(.ng-buybar.is-visible) .ng-welcome {
@@ -2012,11 +2014,12 @@ body:has(.ng-buybar.is-visible) .ng-welcome {
   body:has(.ng-welcome) .back-to-top { display: none; }
 }
 
-/* Background music pill (BackgroundMusic.jsx, 27 Dec 2026): frosted, floats gently, bars move while it plays. */
+/* Background music pill (BackgroundMusic.jsx, 27 Dec 2026): frosted, floats gently, bars move while it plays.
+   Bottom right (29 Dec 2026): on the left it sat on the home hero's "Lihat koleksi" on every screen size. */
 .bgm {
   position: fixed;
-  left: 16px;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  right: clamp(16px, 3vw, 32px);
+  bottom: max(clamp(16px, 3vw, 32px), env(safe-area-inset-bottom));
   z-index: 40;
   display: flex;
   align-items: center;
@@ -2033,8 +2036,10 @@ body:has(.ng-buybar.is-visible) .ng-welcome {
   opacity: 0;
   transform: translateY(16px) scale(0.96);
   pointer-events: none;
-  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), bottom 0.4s ease;
 }
+/* It climbs over the back-to-top button when that shows. */
+body:has(.back-to-top.is-visible) .bgm { bottom: calc(clamp(16px, 3vw, 32px) + 60px); }
 .bgm.is-shown {
   opacity: 1;
   transform: none;
@@ -2122,6 +2127,19 @@ body:has(.ng-buybar.is-visible) .ng-welcome {
 @media (prefers-reduced-motion: reduce) {
   .bgm.is-shown,
   .bgm.is-playing .bgm__bars i { animation: none; }
+}
+/* On a phone (29 Dec 2026): only the round button, and it steps aside while the first-visit strip is open
+   (that strip spans the width and closes itself). */
+@media (max-width: 899px) {
+  .bgm {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    padding: 5px;
+  }
+  .bgm__btn { width: 36px; height: 36px; }
+  .bgm__text { display: none; }
+  body:has(.back-to-top.is-visible) .bgm { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:has(.ng-welcome) .bgm { opacity: 0; pointer-events: none; }
 }
 
 /* "Masuk ke dunianya" (29 Dec 2026): one still per designed perfume page, a row to swipe. */
