@@ -201,17 +201,22 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
       <p className="mt-3 text-xs font-semibold leading-relaxed text-ng-dust">
         {t('intlQuote.duties')}
       </p>
-      {/* The condition that reached no screen at all until 2026-10-06, and the one that strands a parcel
-          when it is missed: the courier telephones the RECIPIENT to clear customs, so their name, address
-          and number have to be right. It was one of five sentences in a data file nobody imported. */}
-      <p className="mt-2 text-xs font-semibold leading-relaxed text-ng-dust">
-        {t('intlQuote.recipient')}
-      </p>
-      {/* WHY THERE IS A GAP, said plainly instead of hoped past. Dekito's decision, 2026-10-05: an export
-          price large enough to raise the question is better off answering it. */}
-      <p className="mt-2 text-xs leading-relaxed text-ng-dust">
-        {t('intlQuote.why')}
-      </p>
+      {/* Five footnotes stacked under the total read as a wall (buy-flow audit, 29 Dec 2026). The duties and
+          when money moves stay in sight; the recipient note and the why sit one tap away, still on this card. */}
+      <details className="mt-3 text-xs leading-relaxed text-ng-dust">
+        <summary className="ng-mono min-h-[44px] cursor-pointer py-3 text-ng-bone">{t('intlQuote.more')}</summary>
+        {/* The condition that reached no screen at all until 2026-10-06, and the one that strands a parcel
+            when it is missed: the courier telephones the RECIPIENT to clear customs, so their name, address
+            and number have to be right. It was one of five sentences in a data file nobody imported. */}
+        <p className="mt-2 text-xs font-semibold leading-relaxed text-ng-dust">
+          {t('intlQuote.recipient')}
+        </p>
+        {/* WHY THERE IS A GAP, said plainly instead of hoped past. Dekito's decision, 2026-10-05: an export
+            price large enough to raise the question is better off answering it. */}
+        <p className="mt-2 text-xs leading-relaxed text-ng-dust">
+          {t('intlQuote.why')}
+        </p>
+      </details>
     </div>
   );
 };
