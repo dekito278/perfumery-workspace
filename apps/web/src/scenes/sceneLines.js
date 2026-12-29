@@ -250,7 +250,21 @@ export const farmLines = (description) => {
   };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines };
+// Jason Voorhees (26 Dec 2026): a lake and its forest, after dark; gunpowder, clove and fir; a metallic edge; meat, rust and
+// leather over charred wood; damp soil, moss, vetiver, ash and benzoin; not for everyone; never meant to be, on cream with
+// the bottle. No person, no character, no violence is drawn.
+export const jasonLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [first, second, third, fourth] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1 || fourth.length !== 2) return null;
+  // "Dibuka mesiu, cengkeh, dan cemara yang tajam, dengan bau darah …" / "It opens sharp with gunpowder, clove and fir, and a metallic edge …"
+  const open = second[0].match(/^(.*?,)\s+((?:dengan|and a)\s.+)$/i);
+  if (!open) return null;
+  return { lake: first[0], open: open[1], edge: open[2], rust: second[1], soil: third[0], notForAll: fourth[0], meant: fourth[1] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
