@@ -264,7 +264,21 @@ export const jasonLines = (description) => {
   return { lake: first[0], open: open[1], edge: open[2], rust: second[1], soil: third[0], notForAll: fourth[0], meant: fourth[1] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines };
+// Bloody Luwak (26 Dec 2026): the name from kopi luwak; it opens with dark roasted coffee: dry, bitter, earthy; white florals
+// through the coffee, but nothing clean about them; humid, indolic jasmine; where it meets the coffee the animal side comes
+// out, on cream. No whole animal is drawn.
+export const luwakLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 2) return null;
+  const [first, second] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 4) return null;
+  const roast = second[0].match(/^(.*?:)\s+(.+)$/);
+  const florals = second[1].match(/^(.*?,)\s+((?:tapi|but)\s.+)$/i);
+  if (!roast || !florals) return null;
+  return { name: first[0], roast: roast[1], dry: roast[2], florals: florals[1], clean: florals[2], jasmine: second[2], animal: second[3] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

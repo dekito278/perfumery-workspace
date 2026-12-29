@@ -1,5 +1,6 @@
 /* Journey pages: from the perfume's night to cream. Everything is under .jr (and the shared .mk-day), so no other page changes.
    Each perfume gives its colours here, as RGB triplets: the night, the shade behind words, the glow and the ink. */
+.jr--bloody-luwak { --jr-night: 10 8 14; --jr-shade: 6 4 8; --jr-glow: 255 190 140; --jr-ink: 255 248 244; }
 .jr--jason-voorhees { --jr-night: 8 10 18; --jr-shade: 4 5 10; --jr-glow: 200 214 255; --jr-ink: 248 250 255; }
 .jr--animal-farm { --jr-night: 38 36 30; --jr-shade: 22 20 16; --jr-glow: 255 214 160; --jr-ink: 255 250 240; }
 .jr--l-iris { --jr-night: 30 30 42; --jr-shade: 18 18 28; --jr-glow: 236 230 255; --jr-ink: 255 252 255; }
