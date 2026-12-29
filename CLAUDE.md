@@ -122,6 +122,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   shadow, feathers in the air, warm light on an old saddle → cream and the bottle (`1-depan`). Music: porch groove, harmonica-like reed.
   Jason Voorhees (27 Dec 2026): dusk on a misty pine lake, an old jetty, night falls, thin smoke, dark red dripping from a rusted
   chain into the water, a dead campfire, ash → cream and the bottle (`1-depan`); nobody drawn. Music: drone, detuned piano.
+  Bloody Luwak (27 Dec 2026): a coffee garden at night, dark red cherries, a civet's eyes for a moment (no animal drawn), beans
+  roasting dark in an iron pan, damp jasmine opening between them → cream; no bottle yet (name card only). Music: pelog-like metallophone, gong.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
   Every designed page also gets a door on Home ("Masuk ke dunianya", 29 Dec 2026): one still from its film in
   `WORLD_FRAMES` (`components/storefront/PerfumeWorlds.jsx`); guard `perfumeWorlds` fails the build without it.
