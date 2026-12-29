@@ -7,7 +7,9 @@ import { useTranslate } from '@/hooks/useTranslate.js';
 //
 // It renders nothing until at least one product carries the tag being offered. An empty
 // filter row is worse than no filter row: it promises an answer the catalogue cannot give.
-const WearFilter = ({ products, selection, onChange }) => {
+// `pending` (catalogue still loading) draws the row with every facet, inert, so it holds the exact room the
+// real row takes in either language; a fixed-height placeholder was 81px short in English (29 Dec 2026).
+const WearFilter = ({ products, selection, onChange, pending = false }) => {
   const { t } = useTranslate();
   const available = useMemo(() => {
     const seen = { occasions: new Set(), times: new Set(), weather: new Set() };
@@ -18,7 +20,7 @@ const WearFilter = ({ products, selection, onChange }) => {
     return seen;
   }, [products]);
 
-  const facets = WEAR_KEYS.filter((facet) => available[facet].size > 0);
+  const facets = pending ? WEAR_KEYS : WEAR_KEYS.filter((facet) => available[facet].size > 0);
   // One facet open at a time, as Dekito's canvas draws it: "Pakai untuk" and three quiet buttons. Laid out
   // in full, the twelve options took 600px of a phone before the first perfume, and arrived with the data,
   // pushing the whole list down (CLS 0.17, measured 2026-11-02).
@@ -40,6 +42,7 @@ const WearFilter = ({ products, selection, onChange }) => {
               aria-expanded={open === facet}
               aria-controls={panelId}
               className="ng-chip ng-chip--quiet"
+              disabled={pending}
               onClick={() => setOpenFacet(open === facet ? '' : facet)}
             >
               {t(WEAR_FACETS[facet].labelKey)}
