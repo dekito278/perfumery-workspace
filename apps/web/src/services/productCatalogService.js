@@ -13,6 +13,7 @@ import { deleteProductImages } from '@/services/productImageStorageService.js';
 import { toLaunchYear } from '@/utils/launchYear.js';
 import { batchParts, normalizeProcessImages } from '@/utils/processImages.js';
 import { planBatchRestock } from '@/utils/batchRestock.js';
+import { SOLD_IN_TAG_PREFIX, soldInOf, soldInTag } from '@/utils/soldIn.js';
 
 export const PRODUCT_CATALOG_STORAGE_KEY = 'dekito.storefront.products.v1';
 export const PRODUCT_CATALOG_LAST_VALID_STORAGE_KEY = 'dekito.storefront.products.lastValid.v1';
@@ -65,7 +66,8 @@ const PRODUCT_INTERNAL_TAG_PREFIXES = [
 // public view strips internal prefixes (publicProductsView guard keeps the two lists equal), and the shop
 // must read this one.
 const isHiddenProductTag = (tag) => PRODUCT_INTERNAL_TAG_PREFIXES.some((prefix) => tag.startsWith(prefix))
-  || tag.startsWith(PRODUCT_MAIN_PHOTO_TAG_PREFIX);
+  || tag.startsWith(PRODUCT_MAIN_PHOTO_TAG_PREFIX)
+  || tag.startsWith(SOLD_IN_TAG_PREFIX);
 
 const FALLBACK_VISUALS = [
   'from-[#f5d78f] via-[#f8efe1] to-[#d7b98b]',
@@ -562,6 +564,8 @@ export const normalizeProduct = (input, existingProducts = []) => {
   const bottlePhoto = typeof input.bottlePhoto === 'boolean'
     ? input.bottlePhoto
     : productMainPhotoIsBottle(input) || productMainPhotoIsBottle({ tags: input.internalTags });
+  // Same shape as bottlePhoto: the form sends soldIn, a row carries only the "Sold in:" tag.
+  const soldIn = soldInOf({ soldIn: input.soldIn, tags: [...splitList(input.tags), ...splitList(input.internalTags)] });
   const restockThreshold = getProductRestockThreshold(input);
   const stockCorrections = Array.isArray(input.stockCorrections) ? input.stockCorrections : getProductStockCorrections(input);
 
@@ -616,8 +620,10 @@ export const normalizeProduct = (input, existingProducts = []) => {
       `${PRODUCT_RESTOCK_THRESHOLD_TAG_PREFIX}${restockThreshold}`,
       ...stockCorrections.slice(0, 20).map(serializeStockCorrection),
       ...(bottlePhoto ? [PRODUCT_MAIN_PHOTO_BOTTLE_TAG] : []),
+      ...(soldInTag(soldIn) ? [soldInTag(soldIn)] : []),
     ],
     bottlePhoto,
+    soldIn,
     intensity: input.intensity || 'Medium',
     wear: normalizeWear(input.wear),
     featured: Boolean(input.featured),

@@ -106,7 +106,7 @@ const service = read('services', 'tierPricingService.js');
 assert.match(service, /rpc\('storefront_my_member_status'\)/, 'the storefront asks the member rule for its own session');
 assert.match(service, /rpc\('storefront_my_price_tier'\)/, 'and falls back to the old function until the migration runs');
 const hook = read('hooks', 'useStorefrontProducts.js');
-assert.match(hook, /applyTierPrices\(products, tier, index, formatRupiah, memberPercent(, keepsMemberPrice)?\)/,
+assert.match(hook, /applyTierPrices\((products|shop), tier, index, formatRupiah, memberPercent(, keepsMemberPrice)?\)/,
   'the catalogue a buyer sees must be priced with their code percentage');
 assert.match(hook, /export const refreshTierPrices/, 'a redeemed code has to be able to reload prices in the same session');
 const panel = read('components', 'storefront', 'MemberCodePanel.jsx');
@@ -199,7 +199,7 @@ assert.match(endpoint, /keepsMemberPrice: row\?\.keeps_member_price === true/, '
 assert.match(endpoint, /priceCatalogItems\(input\.items \|\| \[\], buyerTier, buyer\.memberPercent, buyer\.keepsMemberPrice\)/,
   'the order endpoint charges with it');
 assert.match(endpoint, /memberPercent(?:: lineMemberPercent)?,\s*keepsMemberPrice,\s*\}\);/, 'and passes it to resolveTierPrice (a Reserve bottle passes null — reserveTakesNoMemberCode)');
-assert.match(hook, /applyTierPrices\(products, tier, index, formatRupiah, memberPercent, keepsMemberPrice\)/,
+assert.match(hook, /applyTierPrices\((products|shop), tier, index, formatRupiah, memberPercent, keepsMemberPrice\)/,
   'the catalogue a buyer sees is priced with it');
 
 // Between codes: a smaller one is refused with a word, and the code held stays (Dekito, 13 Nov 2026).

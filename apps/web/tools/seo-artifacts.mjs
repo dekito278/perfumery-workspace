@@ -5,6 +5,7 @@
 import { normalizeSiteFacts } from '../src/data/siteFacts.js';
 import fs from 'node:fs';
 import { isFreeVialProduct } from '../src/utils/freeVial.js';
+import { isSoldInShop, soldInOf } from '../src/utils/soldIn.js';
 import { shopNameFor } from '../src/utils/discoverySet.js';
 import { plainName } from '../src/utils/scriptName.js';
 import { getOptimizedStorageImageUrl } from '../src/utils/storageImage.js';
@@ -213,6 +214,8 @@ export const fetchPublicProducts = async (env) => {
       heartNotes: toList(row.heart_notes),
       baseNotes: toList(row.base_notes),
       concentration: row.concentration || 'Eau de Parfum',
+      // Studio → "Dijual di" (utils/soldIn.js): the shop that does not sell it gets no offer and no index.
+      soldIn: soldInOf({ tags: row.tags }),
       updatedAt: row.updated_at || '',
     }));
   return priceAsLive(env, products);
@@ -388,6 +391,9 @@ export const writeProductPages = (distRoot, baseHtml, products, siteUrl) => {
 
     for (const lang of ['id', 'en']) {
       const english = lang === 'en';
+      // Sold in the other shop only: the app answers "not found" here, so the file asks not to be indexed
+      // and states no price or offer. It still exists, so the hreflang pairs the build checks stay whole.
+      const soldHere = isSoldInShop(product, english);
       const canonical = abs(siteUrl, english ? `${EN_PREFIX}${route}` : route);
       // The English shop names the discovery sets in English (src/utils/discoverySet.js).
       const shown = { ...product, name: shopNameFor(product, english) };
@@ -396,6 +402,7 @@ export const writeProductPages = (distRoot, baseHtml, products, siteUrl) => {
       const description = productMetaDescription(shown.name, english ? (product.descriptionEn || product.description) : product.description);
 
       let html = setDocumentLanguage(baseHtml, lang);
+      if (!soldHere) html = upsertMeta(html, 'name', 'robots', 'noindex');
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(productPageTitle(shown.name, product.category, english))}</title>`);
       html = upsertMeta(html, 'name', 'description', description);
       html = upsertCanonical(html, canonical);
@@ -419,18 +426,18 @@ export const writeProductPages = (distRoot, baseHtml, products, siteUrl) => {
       // runtime — reachable from the app, not from this build. A product:price of Rp 750.000 on a page
       // showing Rp 2.630.000 would put the wrong number in a search result and in a shopping card, and
       // "no price stated" is the honest version of "I cannot reach it".
-      if (!english && product.priceNumber > 0) {
+      if (soldHere && !english && product.priceNumber > 0) {
         html = upsertMeta(html, 'property', 'product:price:amount', String(product.priceNumber));
         html = upsertMeta(html, 'property', 'product:price:currency', 'IDR');
       }
       // The English page now reaches its dollar price at build time (storefront_prices_for_me, the RPC the
       // English shop itself reads), so it states it — in dollars, never the domestic rupiah.
-      if (english && product.exportUsd) {
+      if (soldHere && english && product.exportUsd) {
         html = upsertMeta(html, 'property', 'product:price:amount', String(product.exportUsd));
         html = upsertMeta(html, 'property', 'product:price:currency', 'USD');
       }
       html = injectJsonLd(html, [
-        productJsonLd(shown, siteUrl, canonical, { english, description }),
+        ...(soldHere ? [productJsonLd(shown, siteUrl, canonical, { english, description })] : []),
         breadcrumbJsonLd(english
           ? [
             { name: 'Home', path: `${EN_PREFIX}/home` },
