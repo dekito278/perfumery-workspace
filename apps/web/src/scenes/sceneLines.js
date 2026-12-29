@@ -306,7 +306,20 @@ export const samhainLines = (description) => {
   return { door: s[0][0], field: s[1][0], circle: s[1][1], food: s[2][0], apples: s[2][1], count: s[2][2], burns: s[3][0], hand: s[4][0] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines, 'samhain': samhainLines };
+// .Wayback (29 Dec 2026, from Dekito's own photos): memories we do not want to open again and keep anyway; the wrong road home;
+// cherry gone past ripe, bitter almond, then a slow darkening, until only oud is left and something wild behind it; for someone
+// lost, in no hurry to be found (on cream). The long sentence is cut at its commas; ".Wayback" keeps its dot.
+export const waybackLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 3) return null;
+  const [memory, road, lost] = [sentences(paragraphs[0]), paragraphs[1].replace(/\s+/g, ' '), sentences(paragraphs[2])];
+  if (memory.length !== 1 || lost.length !== 1) return null;
+  const cut = road.match(/^(\.?Wayback\s[^.!?]*[.!?])\s+([^,]+,)\s+([^,]+,)\s+((?:lalu|then)\s.+?)\s+((?:sampai|until)\s.+)$/i);
+  if (!cut) return null;
+  return { memory: memory[0], road: cut[1], cherry: cut[2], almond: cut[3], dark: cut[4], wild: cut[5], lost: lost[0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines, 'samhain': samhainLines, 'wayback': waybackLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;

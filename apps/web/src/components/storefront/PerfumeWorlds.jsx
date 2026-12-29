@@ -33,6 +33,7 @@ export const WORLD_FRAMES = {
   'bloody-luwak': 150,
   'everyone-like-dark-fragrance': 40,
   'samhain': 40,
+  'wayback': 116,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
