@@ -124,6 +124,8 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   chain into the water, a dead campfire, ash → cream and the bottle (`1-depan`); nobody drawn. Music: drone, detuned piano.
   Bloody Luwak (27 Dec 2026): a coffee garden at night, dark red cherries, a civet's eyes for a moment (no animal drawn), beans
   roasting dark in an iron pan, damp jasmine opening between them → cream; no bottle yet (name card only). Music: pelog-like metallophone, gong.
+  Everyone Like Dark Fragrance (27 Dec 2026): candlelit plums, rum and polished wood, then on through a door into a dark barn:
+  wilted roses on hay, honeycomb and melting beeswax, wool and suede, moss, tar smoke → cream; no bottle yet. Music: lounge e-piano, cello rub.
   Every agreed concept for the next pages, in order, is in `design/CONCEPTS.md`; build only what is marked agreed there.
   Every designed page also gets a door on Home ("Masuk ke dunianya", 29 Dec 2026): one still from its film in
   `WORLD_FRAMES` (`components/storefront/PerfumeWorlds.jsx`); guard `perfumeWorlds` fails the build without it.

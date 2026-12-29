@@ -31,6 +31,7 @@ export const WORLD_FRAMES = {
   'animal-farm': 150,
   'jason-voorhees': 150,
   'bloody-luwak': 150,
+  'everyone-like-dark-fragrance': 40,
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's

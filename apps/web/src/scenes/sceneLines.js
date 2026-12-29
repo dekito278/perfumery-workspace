@@ -278,7 +278,24 @@ export const luwakLines = (description) => {
   return { name: first[0], roast: roast[1], dry: roast[2], florals: florals[1], clean: florals[2], jasmine: second[2], animal: second[3] };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines };
+// Everyone Like Dark Fragrance (26 Dec 2026): everyone says they like dark; dark plum, rum, wood; dark that is comfortable;
+// what if it keeps going past that; what is in the opening and the end; the middle keeps it warm, suede and wool to hold,
+// and the base keeps it low (the long last sentence in three lines, the last on cream). No corpse, no person is drawn.
+export const eldfLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 4) return null;
+  const [first, second, third, fourth] = paragraphs.map(sentences);
+  if (first.length !== 1 || second.length !== 2 || third.length !== 1 || fourth.length !== 2) return null;
+  // "… supaya tetap hangat, suede dan wol …, lalu oakmoss …" / "… to keep it warm, suede and wool …, and oakmoss …"
+  const rest = fourth[1].match(/^(.+?\s(?:hangat|warm),)\s+(.+?,)\s+((?:lalu|and)\s.+)$/i);
+  if (!rest) return null;
+  return {
+    says: first[0], means: second[0], comfy: second[1], past: third[0], open: fourth[0],
+    warm: rest[1], hold: rest[2], low: rest[3],
+  };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
