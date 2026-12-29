@@ -78,6 +78,7 @@ const DESIGNED_OPENINGS = {
   'jason-voorhees': lazy(() => import('@/scenes/jason-voorhees/JasonScene.jsx')),
   'bloody-luwak': lazy(() => import('@/scenes/bloody-luwak/LuwakScene.jsx')),
   'everyone-like-dark-fragrance': lazy(() => import('@/scenes/everyone-like-dark-fragrance/EldfScene.jsx')),
+  'samhain': lazy(() => import('@/scenes/samhain/SamhainScene.jsx')),
 };
 
 

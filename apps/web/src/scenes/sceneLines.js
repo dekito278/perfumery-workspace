@@ -295,7 +295,18 @@ export const eldfLines = (description) => {
   };
 };
 
-const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines };
+// Samhain (26 Dec 2026): one night a year the door does not quite close; a field, a circle, a fire, nobody spoke; food for
+// whatever came; apples, rum, pumpkin; sweet, until there is one too many; the sugar burns, the fire sinks, black vanilla and
+// coffin wood; if someone takes your hand, on cream with the bottle. One line per sentence. Figures are faceless silhouettes.
+export const samhainLines = (description) => {
+  const paragraphs = String(description || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (paragraphs.length !== 5) return null;
+  const s = paragraphs.map(sentences);
+  if (s[0].length !== 1 || s[1].length !== 2 || s[2].length !== 3 || s[3].length !== 1 || s[4].length !== 1) return null;
+  return { door: s[0][0], field: s[1][0], circle: s[1][1], food: s[2][0], apples: s[2][1], count: s[2][2], burns: s[3][0], hand: s[4][0] };
+};
+
+const SCENES = { maskumambang: maskumambangLines, 'ayang-ayang': ayangLines, 'lintang-asmoro': lintangLines, sudra: sudraLines, 'jata-bhumi': jataLines, pantura: panturaLines, wongka: wongkaLines, 'chypre-oud': chypreLines, 'la-rose': roseLines, 'patchouli-so-sexy': patchouliLines, 'j-adore-la-vetiver': vetiverLines, 'j-adore-la-vanille': vanilleLines, 'vanille-planifolia': planifoliaLines, 'ambar-segara': ambarLines, 'aquilaria-tuberosa': aquilariaLines, 'la-tulipe': tulipeLines, 'l-iris': irisLines, 'animal-farm': farmLines, 'jason-voorhees': jasonLines, 'bloody-luwak': luwakLines, 'everyone-like-dark-fragrance': eldfLines, 'samhain': samhainLines };
 
 /** The lines of the designed page for this perfume, or null when it has none. */
 export const sceneLinesFor = (slug, description) => SCENES[slug]?.(description) || null;
