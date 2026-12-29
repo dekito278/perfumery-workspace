@@ -75,6 +75,7 @@ const DESIGNED_OPENINGS = {
   'la-tulipe': lazy(() => import('@/scenes/la-tulipe/TulipeScene.jsx')),
   'l-iris': lazy(() => import('@/scenes/l-iris/IrisScene.jsx')),
   'animal-farm': lazy(() => import('@/scenes/animal-farm/FarmScene.jsx')),
+  'jason-voorhees': lazy(() => import('@/scenes/jason-voorhees/JasonScene.jsx')),
 };
 
 
