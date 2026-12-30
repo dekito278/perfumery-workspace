@@ -24,4 +24,11 @@ assert.doesNotMatch(checkout, /<ShoppingBag/, 'the floating bag icon is back in 
 assert.match(checkout, /<div className="grid gap-3\.5 sm:flex">\s*<Link to="\/catalog"/);
 assert.match(read('CartPage.jsx'), /\{boughtLines\.length \? <p className="ng-lead">/);
 assert.match(read('InternationalCartPage.jsx'), /\{lines\.length \? <p className="ng-lead">/);
+// Round 2: Home's journal cards are material notes only (the heading says so), with no category label
+// repeating it on every card; the menu lists families in the catalogue pills' order.
+assert.match(home, /posts\.filter\(\(post\) => post\.category === 'material_note'\)\.slice\(0, 3\)/);
+assert.doesNotMatch(home, /getJournalCategoryShopLabel\(/, 'Home prints "Catatan bahan" on every card again');
+const families = readFileSync(new URL('./productBadge.js', import.meta.url), 'utf8').match(/const MAIN_FAMILIES = \[([^\]]+)\]/)[1].match(/'([^']+)'/g).map((x) => x.slice(1, -1));
+const menu = [...readFileSync(new URL('../data/storefront.js', import.meta.url), 'utf8').split('export const storefrontSegments')[0].matchAll(/name: '([^']+)'/g)].map((m) => m[1]);
+assert.deepEqual(menu, families.filter((family) => menu.includes(family)), `menu families ${menu} not in the pills' order ${families}`);
 console.log('saidOnce: ok');
