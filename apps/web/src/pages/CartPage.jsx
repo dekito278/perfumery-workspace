@@ -136,7 +136,6 @@ const CartPage = () => {
                         <h2 className="ng-display text-[36px] font-normal" tabIndex={-1} data-cart-empty-heading>{t('cart.empty')}</h2>
                         {/* Both doors, as the phone cart always offered: a bottle from the shelf, or one
                             made to order. The desktop cart only ever pointed at the catalogue. */}
-                        <p className="m-0 max-w-[480px] text-ng-dust">{t('cart.emptyMobileBody')}</p>
                         <div className="flex flex-wrap gap-3.5">
                           <Link to="/catalog" className="ng-btn">
                             {t('home.seeCollection')} <ArrowRight className="h-4 w-4" aria-hidden="true" />

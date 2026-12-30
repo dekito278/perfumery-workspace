@@ -1640,35 +1640,16 @@ const CustomerPortalPage = () => {
               // read as if the buyer were signed out ("Not signed in yet" in English). 30 Dec 2026.
               <StateBlock className="bg-ng-deep" icon={PackageCheck} title={t('cust.noOrders')} description={t('cust.noOrdersBody')} />
             ) : (
-              <section className="overflow-hidden rounded-none border border-ng-bone/10 bg-transparent">
-                <div className="grid grid-cols-[minmax(0,1fr)] gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-                  <div className="grid min-h-[236px] place-items-center border-b border-ng-bone/10 bg-ng-deep px-6 py-8 text-center lg:border-b-0 lg:border-r">
-                    <StateBlock
-                      className="border-0 bg-transparent p-0 shadow-none"
-                      icon={searched ? Search : ShoppingBag}
-                      // A member reading "Harga member menunggu" beside the panel that says it is on was told two
-                      // opposite things on one screen; the tier the server resolved decides the headline.
-                      title={searched ? t('cust.codeNotFound') : t(priceTier === 'member' || priceTier === 'reseller' ? 'cust.memberActive' : 'cust.memberWaiting')}
-                      description={searched ? t('cust.checkSoliCodeYours') : t('cust.memberWaitingBody')}
-                    />
-                  </div>
-                  <div className="grid content-center gap-3 bg-ng-ink p-5">
-                    {[
-                      ['1', 'cust.signInGoogle', 'cust.memberNow'],
-                      ['2', 'cust.checkPayProd', 'cust.checkPayProdBody'],
-                      ['3', 'cust.reorderFast', 'cust.reorderFastBody'],
-                    ].map(([step, titleKey, descriptionKey]) => (
-                      <div key={step} className="flex gap-3 rounded-none bg-transparent p-3">
-                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-none bg-ng-bone text-xs font-bold text-ng-ink">{step}</span>
-                        <span>
-                          <span className="block text-sm font-bold text-ng-bone">{t(titleKey)}</span>
-                          <span className="mt-1 block text-xs font-semibold leading-relaxed text-ng-dust">{t(descriptionKey)}</span>
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </section>
+              // Signed out: one status line. The lead above already says what the account is for; the panel
+              // and its three steps said it twice more (Dekito, 30 Dec 2026: "lebih clean").
+              <StateBlock
+                className="bg-ng-deep"
+                icon={searched ? Search : ShoppingBag}
+                // A member reading "Harga member menunggu" beside the panel that says it is on was told two
+                // opposite things on one screen; the tier the server resolved decides the headline.
+                title={searched ? t('cust.codeNotFound') : t(priceTier === 'member' || priceTier === 'reseller' ? 'cust.memberActive' : 'cust.memberWaiting')}
+                description={searched ? t('cust.checkSoliCodeYours') : undefined}
+              />
             )}
           </div>
         </div>
