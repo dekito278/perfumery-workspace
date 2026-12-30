@@ -38,4 +38,9 @@ assert.ok(Math.abs(columns[0] - (columns[1] + 2)) <= 2, `footer columns lopsided
 const phoneRing = css.match(/\.ng-ring \{\s*top: (\d+)px;\s*right: 12px;\s*width: (\d+)px;/);
 assert.ok(phoneRing && Number(phoneRing[1]) + Number(phoneRing[2]) < 120, 'the phone ring reaches the eyebrow line again');
 
+// 6. Second pass (30 Dec 2026, "atur lau aje"): the empty cart's two buttons stack at one width on a phone,
+// and the Bespoke steps sit in two columns there instead of a ragged wrap.
+assert.match(read('../pages/CartPage.jsx'), /<div className="grid gap-3\.5 sm:flex">\s*<Link to="\/catalog"/, 'empty-cart buttons ragged again');
+assert.match(read('../pages/BespokePage.jsx'), /<ol className="ng-mono[^"]*\bgrid list-none grid-cols-2\b[^"]*sm:flex/, 'Bespoke steps wrap raggedly again');
+
 console.log('tidyLayout: ok');
