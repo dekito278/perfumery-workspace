@@ -41,4 +41,12 @@ export const withoutRepeatedLead = (content = '', { title = '', excerpt = '' } =
   return blocks.join('\n\n');
 };
 
+// The excerpt is the body's first words but the sentence goes on ("…terluka." against "…terluka dan melawan
+// jamur…"): the body cannot be cut, so the PAGE leaves out the italic excerpt instead (audit loop, 31 Dec 2026).
+// The excerpt still serves the cards and the meta description.
+export const bodyOpensWithExcerpt = (content = '', excerpt = '') => {
+  const head = plain(excerpt);
+  return Boolean(head) && plain(String(content || '').split(/\n\s*\n/)[0]).startsWith(head);
+};
+
 export default withoutRepeatedLead;
