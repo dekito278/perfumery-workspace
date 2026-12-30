@@ -40,4 +40,9 @@ assert.doesNotMatch(checkout, /className="truncate font-ng-display text-xl/, 'ch
 assert.match(checkout, /whitespace-nowrap font-ng-display text-\[34px\]/);
 const picker = readFileSync(new URL('../components/storefront/FreeVialPicker.jsx', import.meta.url), 'utf8');
 assert.match(picker, /slots\.length > 1 \? t\('cart\.giftCount', \{ count: slots\.length \}\) : t\('cart\.giftTitle'\)/);
+// Round 5: the abroad quote named the free-shipping threshold twice when the "add US$X more" line showed.
+const quote = readFileSync(new URL('../components/storefront/InternationalShippingQuote.jsx', import.meta.url), 'utf8');
+assert.match(quote, /freeFromUsd && !\(totalUsd && freeShippingGap\) \? t\('intlQuote\.flat'/);
+const naskah = readFileSync(new URL('../styles/naskah.css', import.meta.url), 'utf8');
+assert.doesNotMatch(naskah, /\.ng-chip\[aria-current="page"\],\s*\.ng-chip\[aria-expanded="true"\]/, 'an opened wear group looks like an applied filter again');
 console.log('saidOnce: ok');

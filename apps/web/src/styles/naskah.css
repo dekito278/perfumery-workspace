@@ -295,11 +295,18 @@
 }
 
 .ng-chip[aria-pressed="true"],
-.ng-chip[aria-current="page"],
-.ng-chip[aria-expanded="true"] {
+.ng-chip[aria-current="page"] {
   background: var(--ng-bone);
   border-color: var(--ng-bone);
   color: var(--ng-ink);
+}
+
+/* An opened group ("Momen") is not a chosen filter: filled, it read as one and the shelf below had not
+   changed (audit loop, 31 Dec 2026). Open = solid outline; filled stays for what is actually applied. */
+.ng-chip[aria-expanded="true"] {
+  border-style: solid;
+  border-color: var(--ng-bone);
+  color: var(--ng-bone);
 }
 
 .ng-chip--quiet {

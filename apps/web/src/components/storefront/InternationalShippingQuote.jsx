@@ -157,7 +157,9 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           mistake on a parcel crossing a border, so a free parcel says why. */}
       {shippingUsd > 0 && flatUsd ? (
         <p className="mt-1 text-xs font-semibold leading-relaxed text-ng-bone">
-          {freeFromUsd ? t('intlQuote.flat', { flat: flatUsd, freeFrom: freeFromUsd }) : t('intlQuote.flatOnly', { flat: flatUsd })}
+          {/* The threshold once: when "Add US$X more…" shows under the total, the rule leaves it out
+              (audit loop, 31 Dec 2026: "Free from US$500" sat three lines above "Add US$401 more"). */}
+          {freeFromUsd && !(totalUsd && freeShippingGap) ? t('intlQuote.flat', { flat: flatUsd, freeFrom: freeFromUsd }) : t('intlQuote.flatOnly', { flat: flatUsd })}
         </p>
       ) : null}
       {shippingUsd === 0 && freeFromUsd ? (
