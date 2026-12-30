@@ -20,6 +20,9 @@ const footerColumns = [
       // Only once a review is published (Dekito, 25 Nov 2026): a link to an empty page would say nobody has
       // bought — the reason the product page stays silent with no reviews.
       { labelKey: 'nav.reviews', to: '/reviews', onlyWithReviews: true },
+      // Account and tracking sit here since 30 Dec 2026: under Info they made it seven links against two.
+      { labelKey: 'nav.account', to: '/customer' },
+      { labelKey: 'nav.trackOrder', to: '/track-order' },
     ],
   },
   {
@@ -30,8 +33,6 @@ const footerColumns = [
       { labelKey: 'nav.about', to: '/about' },
       { labelKey: 'nav.help', to: '/help' },
       { labelKey: 'nav.journal', to: '/journal' },
-      { labelKey: 'nav.account', to: '/customer' },
-      { labelKey: 'nav.trackOrder', to: '/track-order' },
     ],
   },
 ];

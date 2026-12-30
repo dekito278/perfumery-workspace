@@ -19,6 +19,7 @@ import StaleCatalogNotice from '@/components/storefront/StaleCatalogNotice.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { CATALOG_PAGE_SIZE } from '@/utils/catalogPageSize.js';
 import { cardLabels, catalogCategoryPills, matchesCatalogCategory } from '@/utils/productBadge.js';
+import DotList from '@/components/storefront/DotList.jsx';
 import { useScrollReveal } from '@/hooks/useScrollReveal.js';
 import SkipToResults from '@/components/storefront/SkipToResults.jsx';
 import { catalogPillCounts, pillIsOffered } from '@/utils/catalogFacets.js';
@@ -322,7 +323,7 @@ const CatalogPage = () => {
                           />
                         </Link>
                         <Link to={`/catalog/${product.slug}`} className="ng-cat-card__name">
-                          <span className="ng-cat-card__label ng-mono text-ng-ash">{cardLabels(product).join(' · ') || t('catalog.cardFallbackLabel')}</span>
+                          <span className="ng-cat-card__label ng-mono text-ng-ash">{cardLabels(product).length ? <DotList items={cardLabels(product)} /> : t('catalog.cardFallbackLabel')}</span>
                           {/* A heading per perfume, so a screen reader can move through the list by name (fifth
                               visitor audit, 13 Nov 2026: 19 perfumes under one h1 and nothing else). */}
                           <h2 className="m-0 font-ng-display text-[24px] font-normal leading-none [overflow-wrap:anywhere] md:text-[28px]">{named.name}</h2>
@@ -332,10 +333,10 @@ const CatalogPage = () => {
                         <span className="text-[14px] leading-normal text-ng-dust">
                           {taglineFor(product, region) || shortNoteList(productCopyFor(product, region).notes, CARD_NOTE_LIMIT)}
                         </span>
-                        <span className="flex flex-col gap-1 text-[15px]">
+                        <span className="mt-auto flex flex-col gap-1 text-[15px]">
                           <CardPrice product={product} />
                         </span>
-                        <span className="mt-auto pt-1">
+                        <span className="pt-1">
                           {/* Quick-add in both shops since 2026-10-06. It once added the bottle at the
                               DOMESTIC price into a cart the English shop could not open. The English cart
                               now prices every line at its export price on read, so what the card adds is a
