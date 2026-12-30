@@ -115,7 +115,6 @@ const InternationalCartPage = () => {
                       <div className="flex flex-col items-start gap-5 border-b border-ng-bone/15 py-14">
                         <ShoppingBag className="h-8 w-8 text-ng-ash" aria-hidden="true" />
                         <h2 className="ng-display text-[36px] font-normal" tabIndex={-1} data-cart-empty-heading>{t('cart.empty')}</h2>
-                        <p className="m-0 text-ng-dust">{t('cart.emptyBody')}</p>
                         <Link to="/catalog" className="ng-btn">
                           {t('home.seeCollection')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Link>

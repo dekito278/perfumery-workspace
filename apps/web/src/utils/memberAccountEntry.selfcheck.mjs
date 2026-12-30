@@ -107,7 +107,8 @@ assert.doesNotMatch(MESSAGES.en['cust.heroTitle'], /member price/i,
 // And no member price at all on the English account page (visitor audit, 13 Nov 2026): it said "Member
 // prices apply in the Indonesian shop" three times, once with "where the checkout runs" — untrue since the
 // English cart places orders. Nothing on that page offers a member price, so nothing needs explaining.
-for (const key of ['cust.tab', 'cust.eyebrow', 'cust.heroBody', 'cust.memberWaitingBody', 'cust.memberNow']) {
+// cust.memberWaitingBody and cust.memberNow were deleted with the signed-out panel's steps (30 Dec 2026).
+for (const key of ['cust.tab', 'cust.eyebrow', 'cust.heroBody']) {
   assert.doesNotMatch(MESSAGES.en[key], /member/i, `en.${key} talks about membership to a shop that has none: ${MESSAGES.en[key]}`);
 }
 assert.match(MESSAGES.en['cust.heroBody'], /cart/, 'the English account says where an order is placed');

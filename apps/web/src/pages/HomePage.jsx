@@ -259,7 +259,8 @@ const HomePage = () => {
                   <p className="ng-mono m-0 text-ng-ash">{perfumeCount ? t('home.ngTableEyebrow', { count: perfumeCount }) : t('home.ngTableEyebrowBare')}</p>
                   <h2 id="home-table-title" className="ng-display ng-h2">{t('home.ngTableTitle')} <em>{t('home.ngTableTitleEm')}</em></h2>
                 </div>
-                <Link to="/catalog" className="ng-link ng-mono inline-flex min-h-[44px] items-center gap-3">
+                {/* On a phone the same link waits under the eight bottles ("Lihat semua 24 parfum"). */}
+                <Link to="/catalog" className="ng-link ng-mono hidden min-h-[44px] items-center gap-3 md:inline-flex">
                   {t('home.seeAll')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
@@ -341,7 +342,6 @@ const HomePage = () => {
                     <h2 id="home-spec-title" className="ng-display ng-h2">{t('home.ngSpecTitle')} <em>{t('home.ngSpecTitleEm')}</em></h2>
                   </div>
                   <div className="flex flex-col gap-3 md:justify-self-end">
-                    <p className="ng-lead m-0">{t('home.ngSpecLead')}</p>
                     {/* The notes below are Indonesian; the journal says so, and so must the home page that links to them. */}
                     {isInternational ? <p className="m-0 text-sm text-ng-dust">{t('journal.indonesianOnly')}</p> : null}
                   </div>

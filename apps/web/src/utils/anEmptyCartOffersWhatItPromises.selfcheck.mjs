@@ -74,10 +74,11 @@ assert.ok(recommending.length >= 2,
 // by reading the strings rather than by listing the screens: a new one inherits the rule.
 const PROMISES_BESPOKE = Object.keys(MESSAGES.en)
   .filter((key) => /empty|start/i.test(key) && /bespoke/i.test(String(MESSAGES.en[key] || '')));
-assert.ok(PROMISES_BESPOKE.length >= 2,
-  `only ${PROMISES_BESPOKE.length} empty-state string offers a bespoke request; expected the cart's and `
-  + "the checkout's. If the wording changed, change this rule with it rather than leaving it pointing at "
-  + 'nothing');
+// The cart's own sentence went on 30 Dec 2026 (Dekito, "lebih clean": it only named the two buttons under
+// it); the checkout's is left, so the floor is one.
+assert.ok(PROMISES_BESPOKE.length >= 1,
+  `only ${PROMISES_BESPOKE.length} empty-state string offers a bespoke request; expected the checkout's. `
+  + 'If the wording changed, change this rule with it rather than leaving it pointing at nothing');
 for (const file of carts) {
   const source = strip(readFileSync(file, 'utf8'));
   if (!PROMISES_BESPOKE.some((key) => source.includes(key))) continue;
