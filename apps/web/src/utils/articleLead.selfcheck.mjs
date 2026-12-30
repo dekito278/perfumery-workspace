@@ -1,6 +1,6 @@
 // `node src/utils/articleLead.selfcheck.mjs` — the article page skips what repeats its title and excerpt.
 import assert from 'node:assert/strict';
-import { withoutRepeatedLead } from './articleLead.js';
+import { bodyOpensWithExcerpt, withoutRepeatedLead } from './articleLead.js';
 
 // Live shapes, 30 Dec 2026.
 const vetiver = withoutRepeatedLead(
@@ -26,4 +26,8 @@ const gaharu = 'Gaharu tidak lahir dari pohon yang baik-baik saja.\n\nWanginya b
 assert.equal(withoutRepeatedLead(gaharu, { title: 'Gaharu tidak lahir dari pohon yang baik-baik saja', excerpt: 'Wanginya baru muncul setelah pohon terluka.' }),
   'Wanginya baru muncul setelah pohon terluka dan melawan jamur.');
 
+// …and then the page drops the italic excerpt instead (live gaharu, 31 Dec 2026).
+assert.equal(bodyOpensWithExcerpt('Kayu Aquilaria yang sehat itu pucat. Wanginya baru muncul setelah pohon terluka dan melawan jamur.', 'Kayu Aquilaria yang sehat itu pucat. Wanginya baru muncul setelah pohon terluka.'), true);
+assert.equal(bodyOpensWithExcerpt(jason, 'Cerita di balik perjalanan'), false);
+assert.equal(bodyOpensWithExcerpt('Teks.', ''), false);
 console.log('articleLead selfcheck OK (title and excerpt are not printed twice)');

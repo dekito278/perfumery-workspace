@@ -24,7 +24,7 @@ import { formatDate } from '@/utils/formatting.js';
 // og:url and JSON-LD @id pointing at that host (audit round 8).
 import { DEFAULT_SHARE_IMAGE, SITE_NAME, brandedTitle, getSiteOrigin, metaSnippet, shopCanonicalUrl, stripTrailingBrand, toAbsoluteUrl } from '@/utils/seo.js';
 import { stripMarkdown } from '@/utils/articleExcerpt.js';
-import { withoutRepeatedLead } from '@/utils/articleLead.js';
+import { bodyOpensWithExcerpt, withoutRepeatedLead } from '@/utils/articleLead.js';
 
 const getReadingMinutes = (content) => {
   const wordCount = String(content || '').trim().split(/\s+/).filter(Boolean).length;
@@ -95,6 +95,7 @@ const PublicJournalArticlePage = () => {
   const readingMinutes = useMemo(() => getReadingMinutes(post?.content), [post?.content]);
   const title = stripTrailingBrand(post?.seo_title || post?.title || 'Journal Article');
   // excerpt, else the title — exactly what the prerendered page says (tools/seo-artifacts.mjs).
+  const articleBody = post?.content ? withoutRepeatedLead(post.content, { title: post.title, excerpt: post.excerpt }) : '';
   const description = post ? metaSnippet(stripMarkdown(post.seo_description || post.excerpt || post.title || '')) : t(DEFAULT_DESCRIPTION_KEY);
   const canonicalPath = post?.slug ? `/articles/${post.slug}` : `/articles/${slug || ''}`;
   const siteOrigin = getSiteOrigin();
@@ -212,7 +213,7 @@ const PublicJournalArticlePage = () => {
                     <span><span aria-hidden="true" className="mr-3.5">·</span>{t('journal.minutesRead', { n: readingMinutes })}</span>
                   </p>
                   <h1 className="ng-display text-[44px] leading-[1.02] md:text-[80px]">{post.title}</h1>
-                  {post.excerpt ? (
+                  {post.excerpt && !bodyOpensWithExcerpt(articleBody, post.excerpt) ? (
                     <p className="m-0 max-w-[600px] font-ng-display text-[22px] italic leading-snug text-ng-sand md:text-[24px]">{post.excerpt}</p>
                   ) : null}
                   {/* Said in the reader's language, inside an article marked lang="id". */}
@@ -231,7 +232,7 @@ const PublicJournalArticlePage = () => {
                 <div className="mx-auto flex max-w-[680px] flex-col gap-10">
                   <div className="ng-article">
                     {post.content ? (
-                      <JournalMarkdownContent content={withoutRepeatedLead(post.content, { title: post.title, excerpt: post.excerpt })} />
+                      <JournalMarkdownContent content={articleBody} />
                     ) : (
                       <p className="m-0 text-ng-dust">{t("journal.noContent")}</p>
                     )}
