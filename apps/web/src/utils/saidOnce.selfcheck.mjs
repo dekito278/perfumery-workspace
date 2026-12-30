@@ -34,4 +34,10 @@ assert.deepEqual(menu, families.filter((family) => menu.includes(family)), `menu
 // Round 3: one bottle in the Indonesian cart showed its price twice in one row (unit, then line total).
 assert.match(read('CartPage.jsx'), /\{Number\(item\.quantity\) > 1 \? <span className="text-sm text-ng-dust">\{item\.price\}<\/span> : null\}/);
 assert.match(read('InternationalCartPage.jsx'), /line\.unitUsd && line\.quantity > 1 \?/, 'the English cart shows a line total for one bottle again');
+// Round 4: the checkout summary cut the vial's scent name, the total broke "Rp / 569.000" over two lines,
+// and the vial picker said "A free vial" above two pickers.
+assert.doesNotMatch(checkout, /className="truncate font-ng-display text-xl/, 'checkout summary names are cut again');
+assert.match(checkout, /whitespace-nowrap font-ng-display text-\[34px\]/);
+const picker = readFileSync(new URL('../components/storefront/FreeVialPicker.jsx', import.meta.url), 'utf8');
+assert.match(picker, /slots\.length > 1 \? t\('cart\.giftCount', \{ count: slots\.length \}\) : t\('cart\.giftTitle'\)/);
 console.log('saidOnce: ok');
