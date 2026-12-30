@@ -89,7 +89,8 @@ const HelpContent = () => {
           <p className="m-0">
             {facts.problemReportDays > 0 ? t('help.problemPromise', { days: facts.problemReportDays }) : t('help.problemAsk')}
           </p>
-          <AskAtelierButton className="justify-self-start" />
+          {/* Abroad the section above already carries this very button (audit loop, 31 Dec 2026). */}
+          {isInternational ? null : <AskAtelierButton className="justify-self-start" />}
         </Section>
 
         {/* Dekito's policy, agreed 16 Nov 2026 (fresh buyer audit: "Help & policies" had none). The Indonesian
@@ -100,7 +101,7 @@ const HelpContent = () => {
           <p className="m-0">{t('help.returnsBespoke')}</p>
           {isInternational ? <p className="m-0">{t('help.returnsAbroad')}</p> : null}
           <p className="m-0">{t('help.returnsRefund')}</p>
-          <AskAtelierButton className="justify-self-start" labelKey="help.contactCta" />
+          {/* No chat button here: Contact, two sections down, has the same one (audit loop, 31 Dec 2026). */}
         </Section>
 
         <Section id="help-bespoke" title={t('help.bespokeTitle')}>

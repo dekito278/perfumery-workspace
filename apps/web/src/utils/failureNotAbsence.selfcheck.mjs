@@ -225,7 +225,8 @@ assert.match(read('pages/RawMaterialsPage.jsx'), /checkFailed=\{page\.deleteDepe
   assert.match(page, /const foundNothing = searched && !failed;/,
     '"we looked and there is nothing" must be told apart from "we could not look"');
   for (const key of ['track.notFoundEyebrow', 'track.notFoundTitle', 'track.checkNumber']) {
-    assert.match(page, new RegExp(`foundNothing \\? t\\("${key.replace('.', '\\.')}"\\)`),
+    // Either `foundNothing ? t("key")` or a fragment gated the same way (`foundNothing ? ( <>…t("key")`, 31 Dec 2026).
+    assert.match(page, new RegExp(`foundNothing \\? (?:\\([\\s\\S]{0,240}?)?t\\("${key.replace('.', '\\.')}"\\)`),
       `the card's "${key}" line must be gated on foundNothing, or a failed lookup claims the order does not exist`);
   }
   assert.match(page, /setFailed\(true\);/, 'and a failed lookup has to say so');
