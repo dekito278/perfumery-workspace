@@ -137,7 +137,13 @@ export const catalogCategoryPills = (products = []) => {
     const already = pills.some((pill) => String(pill).trim().toLowerCase() === badge.label.toLowerCase());
     if (!already && list.some((product) => wearsBadge(product, badge))) pills.push(badge.label);
   }
-  return pills;
+  // The families in one fixed order, then everything else (Limited, Discovery Set, badges) at the end. Built in
+  // catalogue order, the row read SEMUA, WOODY, LIMITED, DISCOVERY SET, FLORAL… (30 Dec 2026).
+  const rank = (pill) => {
+    const index = MAIN_FAMILIES.findIndex((family) => family.toLowerCase() === String(pill).toLowerCase());
+    return index < 0 ? MAIN_FAMILIES.length : index;
+  };
+  return ['All', ...pills.slice(1).sort((a, b) => rank(a) - rank(b))];
 };
 
 /** The whole label line: the family, the badge, or both once a limited perfume has been re-filed. */

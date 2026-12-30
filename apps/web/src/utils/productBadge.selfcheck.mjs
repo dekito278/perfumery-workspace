@@ -162,8 +162,8 @@ assert.deepEqual(familiesOf(''), []);
 const fine = { slug: 'f', category: 'Woody Floral', limited: true };
 for (const pill of ['Woody', 'Floral', 'Limited']) assert.equal(matchesCatalogCategory(fine, pill), true, pill);
 assert.equal(matchesCatalogCategory(fine, 'Gourmand'), false);
-assert.deepEqual(catalogCategoryPills([fine, { category: 'Dark Woody' }]), ['All', 'Woody', 'Floral', 'Limited'],
-  'no pill for a name only one bottle carries');
+assert.deepEqual(catalogCategoryPills([fine, { category: 'Dark Woody' }]), ['All', 'Floral', 'Woody', 'Limited'],
+  'no pill for a name only one bottle carries (families in their fixed order since 30 Dec 2026)');
 assert.deepEqual(cardLabels(fine), ['Woody Floral', 'Limited'], 'the card prints his words, not the pill');
 
 // --- The pill LIST is the other half, and it is built from the category too ---------------------------
@@ -181,18 +181,20 @@ const asFiled = [
   { slug: 'd', category: 'Floral', limited: false },
 ];
 const byCategoryAlone = ['All', ...new Set(asFiled.map((p) => p.publicCategory || p.category).filter(Boolean))];
-assert.deepEqual(catalogCategoryPills(asFiled), byCategoryAlone,
-  'while a perfume is still filed under Limited the pills must be exactly what the category alone gave, '
-  + 'in the same order — this change is not allowed to move the shop that exists today');
+// The same pills; since 30 Dec 2026 (Dekito, tidiness pass) the families come first in a fixed order and
+// Limited / Discovery Set follow, instead of whatever order the catalogue arrived in.
+assert.deepEqual([...catalogCategoryPills(asFiled)].sort(), [...byCategoryAlone].sort(),
+  'while a perfume is still filed under Limited the pills must be exactly what the category alone gave');
+assert.deepEqual(catalogCategoryPills(asFiled), ['All', 'Floral', 'Woody', 'Limited'], 'families first, then Limited');
 
 // The day the last one is re-filed, which is the stated plan.
 const allRefiled = asFiled.map((product) => (
   product.category === 'Limited' ? { ...product, category: 'Woody' } : product
 ));
-// Pinned exactly, position included: the families keep the order the catalogue gave them and the badge's
+// Pinned exactly, position included: the families in their fixed order (30 Dec 2026) and the badge's
 // pill goes last. Asserting only that it is present somewhere let it be spliced in among the families,
 // which reorders the pills of every shop that has one still filed under Limited.
-assert.deepEqual(catalogCategoryPills(allRefiled), ['All', 'Woody', 'Floral', 'Limited'],
+assert.deepEqual(catalogCategoryPills(allRefiled), ['All', 'Floral', 'Woody', 'Limited'],
   'with every limited perfume re-filed into its family the LIMITED pill must still be offered — ten '
   + 'perfumes wear the badge and the matcher finds all ten, but only if a pill can reach it — and it '
   + 'goes after the families, never among them');

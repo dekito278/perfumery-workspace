@@ -977,11 +977,12 @@ body:has(.ng-header-wrap) > .back-to-top {
     padding-bottom: 88px;
   }
 
+  /* Lifted clear of the eyebrow: at 56px it ran its letters through "BOGOR" on every phone (30 Dec 2026). */
   .ng-ring {
-    top: 56px;
+    top: 12px;
     right: 12px;
-    width: 112px;
-    height: 112px;
+    width: 100px;
+    height: 100px;
     opacity: 0.8;
   }
 
@@ -1597,8 +1598,11 @@ body:has(.ng-header-wrap) > .back-to-top {
   content: "\2212";
 }
 
+/* Full height of its grid row, with the price pushed to the foot: a two-line label or note list no longer
+   leaves one price 20–60px lower than its neighbour's (30 Dec 2026). */
 .ng-card {
   display: flex;
+  height: 100%;
   flex-direction: column;
   gap: 12px;
   color: var(--ng-bone);

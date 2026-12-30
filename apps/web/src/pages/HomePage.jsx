@@ -6,6 +6,7 @@ import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import ProductVisual from '@/components/storefront/ProductVisual.jsx';
+import DotList from '@/components/storefront/DotList.jsx';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
 import StorefrontFooter from '@/components/storefront/StorefrontFooter.jsx';
 import WhyBuyDirect from '@/components/storefront/WhyBuyDirect.jsx';
@@ -272,11 +273,11 @@ const HomePage = () => {
                       <li key={product.slug || product.id} className="min-w-0">
                         <Link to={`/catalog/${product.slug}`} className="ng-card">
                           <ProductVisual product={product} className="aspect-[4/5] w-full" imageFit="cover" label={false} sizes="(max-width: 767px) 50vw, 300px" />
-                          <span className="ng-mono text-ng-ash">{familyLine(product)}</span>
+                          <span className="ng-mono text-ng-ash"><DotList items={familyLine(product)} /></span>
                           <span className="font-ng-display text-[24px] leading-none [overflow-wrap:anywhere] md:text-[28px]">{named.name}</span>
                           {/* What it smells of — the same helper and the same three notes as the catalogue. */}
                           <span className="text-[14px] leading-normal text-ng-dust">{shortNoteList(productCopyFor(product, region).notes, HOME_CARD_NOTE_LIMIT)}</span>
-                          <span className="flex flex-col gap-1 text-[15px]">
+                          <span className="mt-auto flex flex-col gap-1 text-[15px]">
                             {(product.price || product.priceNumber) ? <CardPrice product={product} /> : null}
                           </span>
                         </Link>
@@ -323,7 +324,7 @@ const HomePage = () => {
                       )}
                     </span>
                     <span className="font-ng-display text-[24px] leading-none md:text-[28px]">{t(mood.nameKey)}</span>
-                    <span className="ng-mono text-ng-ash">{t(mood.shortKey)}</span>
+                    <span className="ng-mono text-ng-ash"><DotList items={t(mood.shortKey)} /></span>
                   </Link>
                 ))}
               </div>
