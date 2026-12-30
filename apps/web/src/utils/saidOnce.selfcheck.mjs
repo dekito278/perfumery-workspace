@@ -1,0 +1,27 @@
+// `node src/utils/saidOnce.selfcheck.mjs` — audit loop, 31 Dec 2026 (Dekito: "nggak ada hal-hal yang double").
+// Each screen says a thing once: one chat button per need on Help, no second "enter your order number"
+// heading on Track, the same card line for a bottle on Home and in the catalogue, nothing asked of an empty cart.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (file) => readFileSync(new URL(`../pages/${file}`, import.meta.url), 'utf8').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+
+const help = read('HelpPage.jsx');
+const returns = help.slice(help.indexOf('id="help-returns"'), help.indexOf('id="help-bespoke"'));
+assert.doesNotMatch(returns, /<AskAtelierButton/, 'Returns carries a chat button again; Contact has the same one');
+const problem = help.slice(help.indexOf('id="help-problem"'), help.indexOf('id="help-returns"'));
+assert.match(problem, /isInternational \? null : <AskAtelierButton/, 'abroad, Tracking and Problem show the same button twice');
+
+const track = read('PublicTrackingPage.jsx');
+assert.doesNotMatch(track, /track\.(searchEyebrow|enterNumber)/, 'Track repeats its lead as a heading before any lookup');
+
+const home = read('HomePage.jsx');
+assert.match(home, /const cardLine = \(product, region\) => taglineFor\(product, region\) \|\| shortNoteList\(/);
+assert.equal((home.match(/shortNoteList\(/g) || []).length, 1, 'a Home card line bypasses cardLine (notes where the catalogue shows the tagline)');
+
+const checkout = read('CheckoutPage.jsx');
+assert.doesNotMatch(checkout, /<ShoppingBag/, 'the floating bag icon is back in the empty checkout');
+assert.match(checkout, /<div className="grid gap-3\.5 sm:flex">\s*<Link to="\/catalog"/);
+assert.match(read('CartPage.jsx'), /\{boughtLines\.length \? <p className="ng-lead">/);
+assert.match(read('InternationalCartPage.jsx'), /\{lines\.length \? <p className="ng-lead">/);
+console.log('saidOnce: ok');

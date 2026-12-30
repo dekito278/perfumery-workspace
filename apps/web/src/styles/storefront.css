@@ -721,6 +721,19 @@ main :is(a, figure, picture, div, span):has(> img) {
   font-size: 0.9rem;
 }
 
+/* Before any lookup the box held one hint line in a tall frame: show it as a plain note under the form
+   (audit loop, 31 Dec 2026). A miss, a found order, or the English shop's chat button keep the box. */
+.tracking-card:has(> .tracking-card__empty > p:only-child) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tracking-card__empty:has(> p:only-child) {
+  padding: 0;
+  text-align: left;
+}
+
 .tracking-timeline {
   display: flex;
   gap: 0;

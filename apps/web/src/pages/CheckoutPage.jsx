@@ -9,7 +9,7 @@ import OrderAgreement from '@/components/storefront/OrderAgreement.jsx';
 import AbroadAskLink from '@/components/storefront/AbroadAskLink.jsx';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { BadgePercent, CreditCard, Search, ShoppingBag, UserRound, X } from 'lucide-react';
+import { BadgePercent, CreditCard, Search, UserRound, X } from 'lucide-react';
 import { toast } from 'sonner';
 import ProductVisual from '@/components/storefront/ProductVisual.jsx';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
@@ -206,9 +206,10 @@ const CheckoutPage = () => {
                 <h1 className="ng-display ng-h1">{t('checkout.title')}</h1>
                 <p className="ng-lead">{t('checkout.emptyTitle')}</p>
                 {/* The heading already says the cart is empty; what is left is the instruction and the way out. */}
-                <p className="m-0 flex items-center gap-3 text-ng-dust"><ShoppingBag className="h-5 w-5" aria-hidden="true" /> {t('checkout.emptyBody')}</p>
+                {/* No bag icon: beside a wrapping line it floated mid-paragraph on a phone (audit loop, 31 Dec 2026). */}
+                <p className="m-0 max-w-xl text-ng-dust">{t('checkout.emptyBody')}</p>
                 {/* Both doors, as the phone checkout always offered: a bottle from the shelf, or one made to order. */}
-                <div className="flex flex-wrap gap-3.5">
+                <div className="grid gap-3.5 sm:flex">
                   <Link to="/catalog" className="ng-btn">{t('home.seeCollection')}</Link>
                   <Link to="/bespoke" className="ng-btn ng-btn--ghost">{t('cart.bespoke')}</Link>
                 </div>

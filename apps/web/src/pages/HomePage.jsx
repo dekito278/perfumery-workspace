@@ -17,6 +17,7 @@ import ScrollProgress from '@/components/storefront/ScrollProgress.jsx';
 import { getPublicFragranceCatalog } from '@/data/publicStorefront.js';
 import { useStorefrontProducts } from '@/hooks/useStorefrontProducts.js';
 import { shortNoteList } from '@/utils/shortNoteList.js';
+import { taglineFor } from '@/data/perfumeTaglines.js';
 import { CURATED_LIMIT_DESKTOP, orderForAbroad, perfumeCountOf, pickCuratedProducts, pickHomeShelf } from '@/utils/curatedProducts.js';
 import { useTierPrices } from '@/hooks/useStorefrontProducts.js';
 import { tierPricesForLine } from '@/utils/tierPrice.js';
@@ -66,6 +67,9 @@ const HOME_CARD_NOTE_LIMIT = 3;
 // product page; the home page only has to make someone want to open it.
 const firstParagraph = (text) => String(text || '').split(/\n\s*\n/)[0].trim();
 
+// What a card says it smells of: the tagline, else three notes — the catalogue card's own rule, so one bottle
+// reads the same on Home and in the catalogue (audit loop, 31 Dec 2026: notes here, tagline there).
+const cardLine = (product, region) => taglineFor(product, region) || shortNoteList(productCopyFor(product, region).notes, HOME_CARD_NOTE_LIMIT);
 const familyLine = (product) => [product.category, product.limited && product.category !== 'Limited' ? 'Limited' : null]
   .filter(Boolean)
   .join(' · ');
@@ -231,8 +235,8 @@ const HomePage = () => {
                   {/* What it smells of, then one line of facts (11 Dec 2026): the labelled rows "Bahan / Ukuran /
                       Harga" read like a spec sheet, and "Bahan: Green" was not even true. */}
                   <div className="flex flex-col gap-2 border-t border-ng-bone/15 pt-5 text-[15px]">
-                    {shortNoteList(productCopyFor(featured, region).notes, HOME_CARD_NOTE_LIMIT) ? (
-                      <p className="m-0 text-ng-sand">{shortNoteList(productCopyFor(featured, region).notes, HOME_CARD_NOTE_LIMIT)}</p>
+                    {cardLine(featured, region) ? (
+                      <p className="m-0 text-ng-sand">{cardLine(featured, region)}</p>
                     ) : null}
                     <p className="m-0 flex flex-wrap items-baseline gap-x-2 text-ng-dust">
                       {featured.size ? <span>{featured.size} ·</span> : null}
@@ -276,7 +280,7 @@ const HomePage = () => {
                           <span className="ng-mono text-ng-ash"><DotList items={familyLine(product)} /></span>
                           <span className="font-ng-display text-[24px] leading-none [overflow-wrap:anywhere] md:text-[28px]">{named.name}</span>
                           {/* What it smells of — the same helper and the same three notes as the catalogue. */}
-                          <span className="text-[14px] leading-normal text-ng-dust">{shortNoteList(productCopyFor(product, region).notes, HOME_CARD_NOTE_LIMIT)}</span>
+                          <span className="text-[14px] leading-normal text-ng-dust">{cardLine(product, region)}</span>
                           <span className="mt-auto flex flex-col gap-1 text-[15px]">
                             {(product.price || product.priceNumber) ? <CardPrice product={product} /> : null}
                           </span>

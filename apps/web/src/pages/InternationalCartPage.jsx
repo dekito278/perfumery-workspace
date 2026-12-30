@@ -91,7 +91,8 @@ const InternationalCartPage = () => {
               <div className="flex flex-col gap-5">
                 <p className="ng-eyebrow ng-mono m-0">{t('cart.eyebrow')}</p>
                 <h1 className="ng-display ng-h1">{t('cart.title')}</h1>
-                <p className="ng-lead">{t('cart.intl.lead')}</p>
+                {/* Said to an empty cart it asked to review nothing (audit loop, 31 Dec 2026). */}
+                {lines.length ? <p className="ng-lead">{t('cart.intl.lead')}</p> : null}
               </div>
 
               <div className={`grid items-start gap-12 lg:gap-[72px] ${items.length ? 'lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]' : ''}`}>

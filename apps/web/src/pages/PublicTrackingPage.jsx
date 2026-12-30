@@ -252,8 +252,14 @@ const PublicTrackingPage = () => {
                 <div className="tracking-card__empty">
                   {/* foundNothing, not searched: a failed lookup falls back to the neutral prompt and
                       lets the red line below carry what actually happened. */}
-                  <p className="editorial-eyebrow">{foundNothing ? t("track.notFoundEyebrow") : t("track.searchEyebrow")}</p>
-                  <h2>{foundNothing ? t("track.notFoundTitle") : t("track.enterNumber")}</h2>
+                  {/* Before a lookup the lead above already says "enter your order number"; the box said it again
+                      under a heading of its own (audit loop, 31 Dec 2026). Only a miss gets a heading. */}
+                  {foundNothing ? (
+                    <>
+                      <p className="editorial-eyebrow">{t("track.notFoundEyebrow")}</p>
+                      <h2>{t("track.notFoundTitle")}</h2>
+                    </>
+                  ) : null}
                   <p>{foundNothing ? t("track.checkNumber") : t("track.whereNumber")}</p>
                   {/* A number that finds nothing is often a typo or a lost payment page: a person can look it up
                       (visitor audit, 13 Nov 2026 — the page offered no way to ask). */}
