@@ -175,13 +175,17 @@ const BespokeBottlePreview = ({ activeGroup = 'size', bottle, cap, label, size, 
           generic word, so with the bottle, cap and label options switched off the strip read
           "Botol · Cap · Label" for ever — three categories named and none of them offered. `material`
           was already written this way; the other three now match it. */}
-      <div className="editorial-bespoke-preview__meta">
-        {size?.label ? <span className={activeGroup === 'size' ? 'is-active' : ''}>{size.label}</span> : null}
-        {bottle?.label ? <span className={activeGroup === 'bottle' ? 'is-active' : ''}>{bottle.label}</span> : null}
-        {cap?.label ? <span className={activeGroup === 'cap' ? 'is-active' : ''}>{cap.label}</span> : null}
-        {label?.label ? <span className={activeGroup === 'label' ? 'is-active' : ''}>{label.label}</span> : null}
-        {material?.label ? <span className={activeGroup === 'material' ? 'is-active' : ''}>{material.label}</span> : null}
-      </div>
+      {/* With bottle, cap and label switched off only the size is left, and it already stands just above in
+          "Pilihanmu" and in the cards below: one part alone printed "30 ml" a third time (30 Dec 2026). */}
+      {[size, bottle, cap, label, material].filter((part) => part?.label).length > 1 ? (
+        <div className="editorial-bespoke-preview__meta">
+          {size?.label ? <span className={activeGroup === 'size' ? 'is-active' : ''}>{size.label}</span> : null}
+          {bottle?.label ? <span className={activeGroup === 'bottle' ? 'is-active' : ''}>{bottle.label}</span> : null}
+          {cap?.label ? <span className={activeGroup === 'cap' ? 'is-active' : ''}>{cap.label}</span> : null}
+          {label?.label ? <span className={activeGroup === 'label' ? 'is-active' : ''}>{label.label}</span> : null}
+          {material?.label ? <span className={activeGroup === 'material' ? 'is-active' : ''}>{material.label}</span> : null}
+        </div>
+      ) : null}
     </div>
   );
 };
@@ -879,7 +883,7 @@ const BespokePage = () => {
               {/* The steps say where the buyer is (sixth visitor audit, 13 Nov 2026: every label stayed the same
                   grey before and after "Lanjut ke checkout"). Scent first; the moment and the size have
                   defaults, so a written brief is at the size; the checkout step is the address, then payment. */}
-              <ol className="ng-mono m-0 mt-2 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 text-ng-ash">
+              <ol className="ng-mono m-0 mt-2 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 pr-14 text-ng-ash sm:pr-0">
                 {bespokeStepKeys(stepKeys, isInternational).map((stepKey, index) => (
                   <li key={stepKey} aria-current={index === currentStep ? 'step' : undefined} className={index < currentStep ? 'text-ng-dust' : index === currentStep ? 'text-ng-bone' : undefined}>
                     <span className="mr-2 text-ng-ember">{index < currentStep ? '✓' : (ROMAN_STEPS[index] || index + 1)}</span>{t(stepKey)}

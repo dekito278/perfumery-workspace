@@ -46,4 +46,14 @@ assert.match(seo, /if \(!soldHere\) html = upsertMeta\(html, 'name', 'robots', '
 assert.match(seo, /\.\.\.\(soldHere \? \[productJsonLd\(/);
 assert.doesNotMatch(read('../i18n/messages.js'), /soldIn|sold in Indonesia only|khusus Indonesia/i, 'buyers are told nothing');
 
+
+// Its free vial goes with it (30 Dec 2026).
+{
+  const { vialProductWithout } = await import('./freeVial.js');
+  const vial = { variants: [{ id: 'a', size: 'La rose' }, { id: 'b', size: 'HUG N°1' }, { id: 'c', size: 'Sudra' }] };
+  assert.deepEqual(vialProductWithout(vial, ['HUG N°1', 'La Rose']).variants.map((v) => v.id), ['c']);
+  assert.equal(vialProductWithout(vial, []), vial);
+  assert.match(read('../hooks/useStorefrontProducts.js'), /isFreeVialProduct\(product\) \? vialProductWithout\(product, awayNames\)/);
+}
+
 console.log('soldIn selfcheck OK (a perfume can be sold in one shop only, silently)');

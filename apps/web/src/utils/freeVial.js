@@ -138,6 +138,16 @@ const nameKey = (value) => String(value ?? '')
 const ownedKeys = (bought = []) => new Set((Array.isArray(bought) ? bought : []).map(nameKey).filter(Boolean));
 const labelIsOwned = (label, owned) => owned.has(nameKey(label)) || owned.has(nameKey(String(label).split(/\s+[^\x00-\x7F]/)[0]));
 
+/**
+ * The vial product without the scents of `names` (30 Dec 2026): a perfume Dekito sells in the other shop only
+ * (Studio → "Dijual di") is not offered as a free vial here either.
+ */
+export const vialProductWithout = (vialProduct = {}, names = []) => {
+  const gone = ownedKeys(names);
+  if (!gone.size || !Array.isArray(vialProduct?.variants)) return vialProduct;
+  return { ...vialProduct, variants: vialProduct.variants.filter((variant) => !labelIsOwned(String(variant?.size || variant?.name || ''), gone)) };
+};
+
 // `taken`: aromas already chosen for the other vials of this order — each vial is a different scent.
 export const freeVialChoices = (vialProduct = {}, bought = [], taken = []) => {
   const owned = ownedKeys(bought);

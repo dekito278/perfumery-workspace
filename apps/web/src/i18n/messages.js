@@ -372,7 +372,7 @@ export const MESSAGES = {
     'help.member': 'Harga member untuk pemegang kode komunitas dan yang sudah pernah belanja di sini. Masuk dengan Google, lalu masukkan kode member di kolom Kode saat checkout atau di halaman akun. Belanja pertama dengan akun dapat potongan 5% pakai kode WANCIKAHURIPAN, tidak digabung dengan harga member.',
     'help.shipTitle': 'Pengiriman',
     'help.shipId': 'Ongkir dihitung di checkout dari alamat dan kurir pilihanmu ({couriers}). Semua botol kami kemas sendiri.',
-    'help.shipEn': 'Ke luar negeri dikirim dengan DHL dari Indonesia. Ongkir dan perkiraan sampai untuk negaramu muncul di keranjang.',
+    'help.shipEn': 'Ke luar negeri dikirim dengan DHL dari Indonesia. Perkiraan sampai untuk negaramu muncul di keranjang.',
     'help.shipEnShare': 'Ongkirnya flat: US${flat} per pesanan ke negara mana pun, berapa pun botolnya — dan gratis kalau total parfumnya US${freeFrom} atau lebih.',
     'help.dispatch': "Pesanan dikirim dalam {days} hari kerja setelah pembayaran diterima.",
     'help.vial': "Setiap botol yang kamu beli dapat satu vial 2 ml gratis — maksimal tiga per pesanan, aromanya berbeda-beda dan bukan yang sedang kamu beli. Dikirim dalam paket yang sama.",
@@ -399,7 +399,7 @@ export const MESSAGES = {
     // /terms and /privacy (26 Dec 2026). Returns, payment and shipping reuse help.*; see data/legalPages.js.
     'nav.terms': "Syarat & Ketentuan",
     'nav.privacy': "Kebijakan Privasi",
-    'legal.updated': "Berlaku sejak 28 Desember 2026",
+    'legal.updated': "Berlaku sejak 30 Desember 2026",
     'legal.agree': "Dengan memesan, kamu setuju dengan",
     'legal.and': "dan",
     'legal.whoTitle': "Siapa kami",
@@ -440,7 +440,7 @@ export const MESSAGES = {
     'privacy.shareCourier': "Kurir yang kamu pilih menerima nama, nomor, dan alamatmu untuk mengantar paket.",
     'privacy.shareDoku': "DOKU, kalau kamu bayar online, menerima nama, kontak, dan total pesananmu. Kamu memasukkan data pembayaran langsung di DOKU, bukan di sini.",
     'privacy.shareHost': "Supabase menyimpan data pesanan dan akun, dan Vercel menjalankan situsnya.",
-    'privacy.shareGoogle': "Google mengurus masuk dengan akun Google. Huruf di situs ini juga dimuat dari Google, jadi Google melihat alamat IP-mu.",
+    'privacy.shareGoogle': "Google mengurus masuk dengan akun Google.",
     'privacy.shareChat': "WhatsApp dipakai untuk chat denganmu. Saat pesanan masuk, kami dapat pemberitahuan lewat aplikasi pesan berisi nama, kontak, dan total pesananmu.",
     'privacy.cookiesTitle': "Cookie & penyimpanan di browser",
     'privacy.cookies': "Hanya ada cookie kecil untuk toko mana yang kamu lihat, misalnya kode negara dua huruf. Tidak ada cookie iklan.",
@@ -492,7 +492,6 @@ export const MESSAGES = {
     'loading.body': 'Sebentar, halaman sedang disiapkan.',
 
     // A door into each perfume with a page of its own design (Dekito, 29 Dec 2026).
-    'catalog.hasWorld': 'Punya dunianya sendiri',
     'home.worldsEyebrow': 'MASUK KE DUNIANYA',
     'home.worldsTitle': 'Tiap botol punya dunianya.',
     'home.worldsLead': 'Ketuk satu, lalu scroll pelan-pelan. Sebelum kenal wanginya, kenalan dulu sama ceritanya.',
@@ -1758,7 +1757,7 @@ export const MESSAGES = {
     'help.member': 'Member prices are for holders of a community code and for anyone who has ordered here before. Sign in with Google, then enter the code in the Code field at checkout or on your account page.',
     'help.shipTitle': 'Shipping',
     'help.shipId': 'Shipping is worked out at checkout from your address and the courier you pick ({couriers}). We pack every bottle by hand.',
-    'help.shipEn': 'Parcels abroad go by DHL from Indonesia. The shipping cost and the estimated delivery for your country appear in the cart.',
+    'help.shipEn': 'Parcels abroad go by DHL from Indonesia. The estimated delivery for your country shows in the cart.',
     'help.shipEnShare': 'Shipping is flat: US${flat} an order to any country, however many bottles — and free when the perfume comes to US${freeFrom} or more.',
     'help.dispatch': 'Orders leave {days} working days after the payment arrives.',
     'help.vial': "Every bottle you buy comes with one free 2 ml vial — up to three per order, each a different scent you're not already buying — and they travel in the same parcel.",
@@ -1785,7 +1784,7 @@ export const MESSAGES = {
     // /terms and /privacy (26 Dec 2026). Returns, payment and shipping reuse help.*; see data/legalPages.js.
     'nav.terms': "Terms & Conditions",
     'nav.privacy': "Privacy Policy",
-    'legal.updated': "In effect since 28 December 2026",
+    'legal.updated': "In effect since 30 December 2026",
     'legal.agree': "By placing an order you agree to our",
     'legal.and': "and",
     'legal.whoTitle': "Who we are",
@@ -1826,7 +1825,7 @@ export const MESSAGES = {
     'privacy.shareCourier': "DHL and customs receive your name, phone number, email and address to deliver the parcel.",
     'privacy.shareDoku': "DOKU, if you pay online, receives your name, contact and order total. You enter your payment details with DOKU, not here.",
     'privacy.shareHost': "Supabase stores orders and accounts, and Vercel runs the site.",
-    'privacy.shareGoogle': "Google handles signing in with a Google account. The fonts on this site also load from Google, so Google sees your IP address.",
+    'privacy.shareGoogle': "Google handles signing in with a Google account.",
     'privacy.shareChat': "We use WhatsApp to chat with you. When an order comes in, we get an alert in a messaging app with your name, contact and order total.",
     'privacy.shareRates': "The daily exchange rates load from a public service, which sees your IP address and nothing about your order.",
     'privacy.cookiesTitle': "Cookies & browser storage",
@@ -1874,7 +1873,6 @@ export const MESSAGES = {
     // A buyer abroad has no marketplace listing to compare with, so the English shop says what the atelier
     // does and measures itself against no one (Dekito, 2026-11-07). The Indonesian copy keeps its comparison:
     // the brand's marketplace listings there really are priced higher.
-    'catalog.hasWorld': 'A world of its own',
     'home.worldsEyebrow': 'STEP INSIDE',
     'home.worldsTitle': 'Every bottle has a world of its own.',
     'home.worldsLead': 'Tap one, then scroll slowly. Meet the story before the scent.',

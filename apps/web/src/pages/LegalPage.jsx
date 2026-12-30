@@ -11,12 +11,14 @@ import { checkoutPaymentMethods } from '@/services/cartService.js';
 import { PAYMENT_RESERVATION_TTL_HOURS } from '@/services/orderService.js';
 import { shopCanonicalUrl } from '@/utils/seo.js';
 import { LEGAL_COPY, LEGAL_ROUTES, legalSections } from '@/data/legalPages.js';
+import { useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
 
 // /terms and /privacy, in both shops (Dekito, 26 Dec 2026: a friend abroad warned that small shops without
 // them get chased). One component, two documents; what each says is listed in data/legalPages.js.
 const LegalPage = ({ doc }) => {
   const { t, region, isInternational } = useTranslate();
   const facts = useSiteFacts();
+  const { flatUsd, freeFromUsd } = useExportShippingPolicy();
   const sections = legalSections(doc, {
     isInternational,
     // DOKU is the Indonesian till; the English shop never pays through it.
@@ -28,6 +30,8 @@ const LegalPage = ({ doc }) => {
     couriers: checkoutCourierOptions.map((courier) => courier.label).join(', '),
     city: facts.brandCity,
     days: facts.problemReportDays,
+    flat: flatUsd,
+    freeFrom: freeFromUsd,
   };
   const copy = LEGAL_COPY[doc];
   const other = doc === 'terms' ? 'privacy' : 'terms';
