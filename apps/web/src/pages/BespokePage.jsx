@@ -883,7 +883,7 @@ const BespokePage = () => {
               {/* The steps say where the buyer is (sixth visitor audit, 13 Nov 2026: every label stayed the same
                   grey before and after "Lanjut ke checkout"). Scent first; the moment and the size have
                   defaults, so a written brief is at the size; the checkout step is the address, then payment. */}
-              <ol className="ng-mono m-0 mt-2 flex list-none flex-wrap gap-x-8 gap-y-3 p-0 pr-14 text-ng-ash sm:pr-0">
+              <ol className="ng-mono m-0 mt-2 grid list-none grid-cols-2 gap-x-6 gap-y-3 p-0 pr-14 text-ng-ash sm:flex sm:flex-wrap sm:gap-x-8 sm:pr-0">
                 {bespokeStepKeys(stepKeys, isInternational).map((stepKey, index) => (
                   <li key={stepKey} aria-current={index === currentStep ? 'step' : undefined} className={index < currentStep ? 'text-ng-dust' : index === currentStep ? 'text-ng-bone' : undefined}>
                     <span className="mr-2 text-ng-ember">{index < currentStep ? '✓' : (ROMAN_STEPS[index] || index + 1)}</span>{t(stepKey)}
