@@ -1223,7 +1223,9 @@ body:has(.ng-header-wrap) > .back-to-top {
 
 .editorial-bespoke-option-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  /* auto-fit, not auto-fill: the two size cards stretch across the column instead of leaving an empty third
+     track beside them on a desktop (audit loop, 31 Dec 2026). */
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 12px;
 }
 

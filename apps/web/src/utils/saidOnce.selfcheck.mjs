@@ -45,4 +45,7 @@ const quote = readFileSync(new URL('../components/storefront/InternationalShippi
 assert.match(quote, /freeFromUsd && !\(totalUsd && freeShippingGap\) \? t\('intlQuote\.flat'/);
 const naskah = readFileSync(new URL('../styles/naskah.css', import.meta.url), 'utf8');
 assert.doesNotMatch(naskah, /\.ng-chip\[aria-current="page"\],\s*\.ng-chip\[aria-expanded="true"\]/, 'an opened wear group looks like an applied filter again');
+// Round 6: the checkout summary's vial thumbnail was its name card cut to "SOLI".
+assert.match(checkout, /isFreeVialLine\(item\) \? \(\s*<span className="flex h-full w-full items-center justify-center[^"]*"><Gift/);
+assert.match(naskah, /\.editorial-bespoke-option-grid \{[^}]*repeat\(auto-fit,/, 'the bespoke size cards leave an empty track beside them again');
 console.log('saidOnce: ok');

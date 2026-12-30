@@ -9,7 +9,7 @@ import OrderAgreement from '@/components/storefront/OrderAgreement.jsx';
 import AbroadAskLink from '@/components/storefront/AbroadAskLink.jsx';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
-import { BadgePercent, CreditCard, Search, UserRound, X } from 'lucide-react';
+import { BadgePercent, CreditCard, Gift, Search, UserRound, X } from 'lucide-react';
 import { toast } from 'sonner';
 import ProductVisual from '@/components/storefront/ProductVisual.jsx';
 import PublicHeader from '@/components/storefront/PublicHeader.jsx';
@@ -485,7 +485,13 @@ const CheckoutPage = () => {
                     {items.map((item) => (
                       <div key={item.slug} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3.5">
                         <div className="h-[60px] w-12">
-                          <ProductVisual product={item} className="h-full w-full" imageFit="cover" label={false} sizes="48px" />
+                          {/* The vial has no photo of its own: its name card, cut to 48 px, read "SOLI" (audit loop,
+                              31 Dec 2026). The gift mark the cart's vial picker uses stands in. */}
+                          {isFreeVialLine(item) ? (
+                            <span className="flex h-full w-full items-center justify-center border border-ng-bone/15"><Gift className="h-5 w-5 text-ng-ember" aria-hidden="true" /></span>
+                          ) : (
+                            <ProductVisual product={item} className="h-full w-full" imageFit="cover" label={false} sizes="48px" />
+                          )}
                         </div>
                         <div className="flex min-w-0 flex-col gap-1">
                           {/* Wraps, never cut: "Vial hadiah — Lint…" hid the very scent chosen (audit loop, 31 Dec 2026). */}
