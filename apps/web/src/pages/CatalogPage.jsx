@@ -1,5 +1,4 @@
 import CardPrice from '@/components/storefront/CardPrice.jsx';
-import { hasWorld } from '@/components/storefront/PerfumeWorlds.jsx';
 import CardRating from '@/components/storefront/CardRating.jsx';
 import { useReviewStats } from '@/hooks/useReviews.js';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -328,8 +327,6 @@ const CatalogPage = () => {
                               visitor audit, 13 Nov 2026: 19 perfumes under one h1 and nothing else). */}
                           <h2 className="m-0 font-ng-display text-[24px] font-normal leading-none [overflow-wrap:anywhere] md:text-[28px]">{named.name}</h2>
                           <CardRating stats={reviewStats[product.slug]} className="self-start" />
-                          {/* A perfume with a page of its own design says so (Dekito, 29 Dec 2026). */}
-                          {hasWorld(product, region) ? <span className="ng-mono text-[11px] text-ng-ember">{t('catalog.hasWorld')}</span> : null}
                         </Link>
                         {/* What it smells of: Dekito's one-line tagline, else three notes (the cart lines' clamp). */}
                         <span className="text-[14px] leading-normal text-ng-dust">

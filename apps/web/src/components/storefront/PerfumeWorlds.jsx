@@ -38,7 +38,7 @@ export const WORLD_FRAMES = {
 };
 
 // True when this perfume's page opens with its designed scene in this shop's language — the product page's
-// own test. The home doors and the catalogue mark both ask it, so neither points at an ordinary page.
+// own test. The home doors ask it, so none points at an ordinary page.
 export const hasWorld = (product, region) => (
   WORLD_FRAMES[product?.slug] !== undefined && Boolean(sceneLinesFor(product.slug, productCopyFor(product, region).description))
 );
