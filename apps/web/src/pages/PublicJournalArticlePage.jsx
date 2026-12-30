@@ -206,10 +206,11 @@ const PublicJournalArticlePage = () => {
               <header className="ng-section !border-b-0 !pb-14 !pt-20 md:!pt-28">
                 <div className="mx-auto flex max-w-[880px] flex-col items-center gap-7 text-center">
                   <p className="ng-mono m-0 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-ng-ash">
-                    <Link to={`/journal`} className="inline-flex min-h-[44px] items-center text-ng-ember no-underline">{getJournalCategoryShopLabel(post.category, t)}</Link>
-                    {/* Each dot travels with the item after it, so a wrapped line starts with "·" instead of the
-                        line above ending in one (seen on a phone, 2026-11-02). */}
-                    <span><span aria-hidden="true" className="mr-3.5">·</span>{formatDate(post.published_at || post.updated || post.created, t('fmt.dateLocale'))}</span>
+                    <Link to={`/journal`} className="inline-flex min-h-[44px] basis-full items-center justify-center text-ng-ember no-underline sm:basis-auto">{getJournalCategoryShopLabel(post.category, t)}</Link>
+                    {/* Each dot travels with the item after it. On a phone the category takes its own line and date ·
+                        minutes share the next: wrapped freely, "· 1 MENIT BACA" sat alone on a third line (audit loop,
+                        31 Dec 2026). */}
+                    <span><span aria-hidden="true" className="mr-3.5 hidden sm:inline">·</span>{formatDate(post.published_at || post.updated || post.created, t('fmt.dateLocale'))}</span>
                     <span><span aria-hidden="true" className="mr-3.5">·</span>{t('journal.minutesRead', { n: readingMinutes })}</span>
                   </p>
                   <h1 className="ng-display text-[44px] leading-[1.02] md:text-[80px]">{post.title}</h1>
