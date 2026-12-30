@@ -31,4 +31,7 @@ assert.doesNotMatch(home, /getJournalCategoryShopLabel\(/, 'Home prints "Catatan
 const families = readFileSync(new URL('./productBadge.js', import.meta.url), 'utf8').match(/const MAIN_FAMILIES = \[([^\]]+)\]/)[1].match(/'([^']+)'/g).map((x) => x.slice(1, -1));
 const menu = [...readFileSync(new URL('../data/storefront.js', import.meta.url), 'utf8').split('export const storefrontSegments')[0].matchAll(/name: '([^']+)'/g)].map((m) => m[1]);
 assert.deepEqual(menu, families.filter((family) => menu.includes(family)), `menu families ${menu} not in the pills' order ${families}`);
+// Round 3: one bottle in the Indonesian cart showed its price twice in one row (unit, then line total).
+assert.match(read('CartPage.jsx'), /\{Number\(item\.quantity\) > 1 \? <span className="text-sm text-ng-dust">\{item\.price\}<\/span> : null\}/);
+assert.match(read('InternationalCartPage.jsx'), /line\.unitUsd && line\.quantity > 1 \?/, 'the English cart shows a line total for one bottle again');
 console.log('saidOnce: ok');
