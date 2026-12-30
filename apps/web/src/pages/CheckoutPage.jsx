@@ -488,7 +488,8 @@ const CheckoutPage = () => {
                           <ProductVisual product={item} className="h-full w-full" imageFit="cover" label={false} sizes="48px" />
                         </div>
                         <div className="flex min-w-0 flex-col gap-1">
-                          <strong className="truncate font-ng-display text-xl font-normal leading-none">{splitScriptName(item.name).name}</strong>
+                          {/* Wraps, never cut: "Vial hadiah — Lint…" hid the very scent chosen (audit loop, 31 Dec 2026). */}
+                          <strong className="font-ng-display text-xl font-normal leading-tight [overflow-wrap:anywhere]">{splitScriptName(item.name).name}</strong>
                           {/* The gift vial's "size" is the scent chosen, already in its name: "Vial hadiah — La Rose"
                               over "La Rose · Qty 1" said it twice (fifth visitor audit, 13 Nov 2026). */}
                           {isFreeVialLine(item) ? null : <span className="text-xs text-ng-ash">{t('checkout.sizeQty', { size: item.size, qty: item.quantity })}</span>}
@@ -521,7 +522,7 @@ const CheckoutPage = () => {
                     ) : null}
                     <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-ng-bone/30 pt-4">
                       <dt className="ng-mono text-ng-dust">{t(selectedShipping ? 'checkout.total' : 'checkout.totalBeforeShipping')}</dt>
-                      <dd className="m-0 font-ng-display text-[34px] leading-none">{formatTotal(totalDue)}</dd>
+                      <dd className="m-0 whitespace-nowrap font-ng-display text-[34px] leading-none">{formatTotal(totalDue)}</dd>
                     </div>
                   </dl>
 

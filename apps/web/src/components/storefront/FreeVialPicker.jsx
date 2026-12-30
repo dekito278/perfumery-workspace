@@ -84,7 +84,8 @@ const FreeVialPicker = ({ items = [], products = [], onPick }) => {
     <section className="flex flex-col gap-4" aria-label={t('cart.giftTitle')}>
       <p className="m-0 flex items-center gap-3 font-ng-display text-[32px] leading-none">
         <Gift className="h-5 w-5 text-ng-ember" aria-hidden="true" />
-        {t('cart.giftTitle')}
+        {/* "A free vial" over two vial pickers read wrong (audit loop, 31 Dec 2026). */}
+        {slots.length > 1 ? t('cart.giftCount', { count: slots.length }) : t('cart.giftTitle')}
       </p>
       <p className="m-0 text-[15px] leading-relaxed text-ng-dust" role="status">{status}</p>
       {slots.map((gift, index) => (
