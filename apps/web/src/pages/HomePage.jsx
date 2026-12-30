@@ -27,7 +27,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal.js';
 import { useSiteImages } from '@/hooks/useSiteImages.js';
 import { PHONE_HERO_WIDTHS } from '@/utils/siteImageMap.js';
 import { isProductVisibleInStorefront } from '@/services/productCatalogService.js';
-import { getPublishedJournalPosts, getJournalCategoryShopLabel, getJournalPublicPath } from '@/services/journalPostsSupabaseService.js';
+import { getPublishedJournalPosts, getJournalPublicPath } from '@/services/journalPostsSupabaseService.js';
 import { DEFAULT_SHARE_IMAGE, buildOrganizationJsonLd, buildWebSiteJsonLd, getSiteOrigin, shopCanonicalUrl, toAbsoluteUrl } from '@/utils/seo.js';
 import { getOptimizedStorageImageUrl as img, getStorageImageSrcSet as srcSet } from '@/utils/storageImage.js';
 import { articleExcerpt } from '@/utils/articleExcerpt.js';
@@ -118,7 +118,9 @@ const HomePage = () => {
   useEffect(() => {
     let active = true;
     getPublishedJournalPosts()
-      .then((posts) => { if (active) setPublishedArticles(posts.slice(0, 3)); })
+      // Material notes only: the section is headed "catatan bahan" and numbers each card "Bahan 01" — an
+      // experience story there was misnamed (audit loop, 31 Dec 2026).
+      .then((posts) => { if (active) setPublishedArticles(posts.filter((post) => post.category === 'material_note').slice(0, 3)); })
       .catch(() => { if (active) setPublishedArticles([]); });
     return () => { active = false; };
   }, []);
@@ -354,10 +356,8 @@ const HomePage = () => {
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                   {publishedArticles.map((article, index) => (
                     <Link key={article.id} to={getJournalPublicPath(article)} className="ng-specimen">
-                      <span className="ng-mono flex justify-between gap-4 text-ng-ash">
-                        <span className="text-ng-ember">{t('home.ngSpecLabel', { number: String(index + 1).padStart(2, '0') })}</span>
-                        <span>{getJournalCategoryShopLabel(article.category, t)}</span>
-                      </span>
+                      {/* No category beside the number: every card is a material note, as the heading says. */}
+                      <span className="ng-mono text-ng-ember">{t('home.ngSpecLabel', { number: String(index + 1).padStart(2, '0') })}</span>
                       <span lang="id" className="font-ng-display text-[32px] leading-[1.05]">{article.title}</span>
                       <span lang="id" className="text-[15px] leading-relaxed text-ng-dust">{getArticleExcerpt(article)}</span>
                       <span className="ng-mono mt-auto">{t('home.ngSpecRead')}</span>

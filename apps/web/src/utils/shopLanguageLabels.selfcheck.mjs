@@ -54,7 +54,8 @@ setStudioCategories(DEFAULT_JOURNAL_CATEGORIES);
 for (const page of ['HomePage.jsx', 'PublicJournalPage.jsx', 'PublicJournalArticlePage.jsx']) {
   const body = read('pages', page).replace(/<meta[^>]*\/>/g, '');
   assert.doesNotMatch(body, />\{getJournalCategoryLabel\(|\{getJournalCategoryLabel\([^)]*\)\} ·/, `${page} prints the Studio label`);
-  assert.match(body, /getJournalCategoryShopLabel\(/, `${page} no longer names categories for the shop`);
+  // Home shows material notes only and names no category since 31 Dec 2026; the journal pages still do.
+  if (page !== 'HomePage.jsx') assert.match(body, /getJournalCategoryShopLabel\(/, `${page} no longer names categories for the shop`);
 }
 
 // --- 3. Indonesian free text stays out of the English product page -------------------------------------

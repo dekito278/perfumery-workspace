@@ -1,9 +1,6 @@
+// The menu's families, in the catalogue pills' order (MAIN_FAMILIES in utils/productBadge.js; audit loop,
+// 31 Dec 2026: the menu said Fresh first, the pills Floral first).
 export const storefrontCategories = [
-  {
-    name: 'Fresh',
-    description: 'Citrus, aquatic, and clean daily wear.',
-    accent: 'bg-[#f7f1e5] text-[#1b1a16] border-[#1b1a16]/15',
-  },
   {
     name: 'Floral',
     description: 'Soft petals, jasmine, rose, and powdery musk.',
@@ -18,6 +15,11 @@ export const storefrontCategories = [
     name: 'Gourmand',
     description: 'Vanilla, tonka, coffee, and edible warmth.',
     accent: 'bg-[#fffaf0] text-[#1b1a16] border-[#1b1a16]/15',
+  },
+  {
+    name: 'Fresh',
+    description: 'Citrus, aquatic, and clean daily wear.',
+    accent: 'bg-[#f7f1e5] text-[#1b1a16] border-[#1b1a16]/15',
   },
 ];
 
