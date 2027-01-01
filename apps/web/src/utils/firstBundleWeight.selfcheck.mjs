@@ -48,4 +48,24 @@ assert.doesNotMatch(read('index.css'), /@import url\('https:\/\/fonts\.googleapi
 assert.doesNotMatch(readFileSync(join(src, '..', 'index.html'), 'utf8'), /fonts\.googleapis\.com/, 'no font stylesheet from another host');
 assert.match(read('main.jsx'), /import '@\/styles\/fonts\.css';/, 'the self-hosted faces are loaded');
 
-console.log('firstBundleWeight selfcheck OK (one motif per screen, rare pages on demand, no blocking font import)');
+// 1 Jan 2027: fontsource's latin-ext faces claim the space (U+20, U+A0, U+0, U+D), so every page downloaded
+// each face twice (~110–190 KB on a phone). The build's own PostCSS plugin takes those single points out; a
+// range like the latin face's U+20-7E stays, and a real ā or ₹ still pulls the extra file. Run on the real files.
+{
+  const { default: postcss } = await import('postcss');
+  const config = await import(join(src, '..', 'postcss.config.js'));
+  assert.ok(config.default.plugins.includes(config.spaceOnlyInLatinFaces), 'the space-point plugin is in the build');
+  const face = (file) => readFileSync(join(src, '..', '..', '..', 'node_modules', '@fontsource', file), 'utf8');
+  const range = async (file) => (await postcss([config.spaceOnlyInLatinFaces]).process(face(file), { from: undefined })).css.match(/unicode-range:([^;]+)/)[1].split(',').map((p) => p.trim());
+  for (const file of ['inter/latin-ext-400.css', 'cormorant-garamond/latin-ext-400.css', 'jetbrains-mono/latin-ext-400.css']) {
+    const ext = await range(file);
+    assert.ok(!ext.some((p) => /^U\+(0|D|20|A0)$/i.test(p)), `${file} no longer claims the space`);
+    assert.ok(ext.some((p) => /^U\+20A0-/i.test(p)) || ext.some((p) => /^U\+100-/i.test(p)), `${file} still covers ā / ₹`);
+  }
+  assert.ok((await range('inter/latin-400.css')).includes('U+20-7E'), 'the latin face keeps the space');
+}
+const html = readFileSync(join(src, '..', 'index.html'), 'utf8');
+assert.match(html, /<link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin \/>/, 'the data connection opens while the scripts download');
+assert.match(html, /<link rel="preconnect" href="%VITE_SUPABASE_URL%" \/>/, 'and the image connection too');
+
+console.log('firstBundleWeight selfcheck OK (one motif per screen, rare pages on demand, no blocking font import, no font twice for a space, Supabase preconnected)');

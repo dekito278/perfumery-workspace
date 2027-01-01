@@ -6,6 +6,11 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="manifest" href="/manifest.webmanifest" />
 		<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+		<!-- The products, prices and Studio photos come from Supabase: open that connection while the scripts
+		     download, not after them (~3 round trips saved on a phone). Two, because fetch() connects without
+		     credentials and images with them. -->
+		<link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+		<link rel="preconnect" href="%VITE_SUPABASE_URL%" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 		<!-- Baseline share preview. The prerender replaces these per page; without them a link to the
 		     bare domain previews with no picture at all. -->
