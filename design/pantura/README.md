@@ -12,10 +12,16 @@ The journey (226 pictures, `public/brand/scenes/pantura/j/` for phones, `jw/` fo
 4. the sun goes down to a shaded dusk, the brake lights glow along the road;
 5. cream, and the bottle rises, cut from his photo `1-depan.webp` (`bottle_pantura.png`).
 
-Re-render: Python 3.11 with `bpy==4.5.18 numpy scipy pillow`, inside `render/` next to `lib.py` and `sambac.py` from
-`design/maskumambang/render/` and `bottle_pantura.png`; `WIDE=1` in front for the laptop pictures:
-`pantura.py run 24` (Blender, 200 frames into `f_pantura/`), `pantura.py horizon` (where the far road meets the sky,
-for the heat shimmer), then `panturapost.py run`.
+Re-render (realistic, 1 Jan 2027: Dekito found the first film "masih animasi banget"): the same journey and camera path,
+built in Blender 5 (Cycles on the Mac's GPU, AgX) from scanned CC0 Poly Haven skies, ground, grass, wild flowers, trees and
+poles, with the vehicles, racks and salted fish modelled in `render/pantura_real.py`. Inside a work folder:
+1. `python3 render/fetch_assets.py ph` (about 800 MB, not committed);
+2. `PH=ph Blender -b --factory-startup --python pantura_real.py -- clip` (vehicles the camera would pass through), then
+   `-- horizon` and `-- run 80` (200 frames into `f_pantura/`); again with `WIDE=1` for the laptop pictures;
+3. `python panturapost.py run` with `bottle_pantura.png` next to it (cut from `1-depan.webp` by `cut_bottle.py`:
+   `python cut_bottle.py <1-depan.webp> bottle_pantura.png`), again with `WIDE=1`; copy `j_pantura/` and `jw_pantura/`
+   into `public/brand/scenes/pantura/j/` and `jw/`.
+The first, stylised film's script `pantura.py` stays for reference.
 
 The music, `pantura.mp3`, is an original tune synthesised by `render/lagu.py` with a nod to the slow dangdut and tarling
 heard from roadside stalls on that road (a hand-drum "tak-dut", a round bass, picked guitar in A minor with its raised
