@@ -42,3 +42,4 @@ Thumbs.db
 # are deleted in a finally block — but a crash between writing and deleting leaves one behind, and two
 # were caught on their way into a commit.
 apps/web/src/utils/.*.selfcheck.*.mjs
+__pycache__/
