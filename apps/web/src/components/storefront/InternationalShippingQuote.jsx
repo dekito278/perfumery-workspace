@@ -50,7 +50,7 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
   const price = fromCart ? quote.goodsUsd : ownPrice;
   const {
     country, bottles, setCountry, setBottles,
-    goodsUsd, shippingUsd, totalUsd, onRequest, bottleSizeLabel, eta, freeShippingGap, flatUsd, freeFromUsd, sets = 0,
+    goodsUsd, shippingUsd, totalUsd, onRequest, bottleSizeLabel, eta, freeShippingGap, freeFromUsd, sets = 0,
   } = fromCart ? { ...quote, setBottles: null, bottleSizeLabel: `${SHIPPING_RATE_BOTTLE_SIZE_ML} ml` } : own;
   // A STABLE id for the country picker, not a useId one: the order buttons on this page send a buyer who
   // has not chosen yet to this control, and they find it by id.
@@ -152,14 +152,14 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
         </div>
       </dl>
 
-      {/* THE RULE, in one sentence, under a settled figure (flat shipping, 10 Dec 2026): the same fee to
-          every country and for any number of bottles, free from the threshold. "Free" on its own reads as a
-          mistake on a parcel crossing a border, so a free parcel says why. */}
-      {shippingUsd > 0 && flatUsd ? (
+      {/* THE RULE, in one sentence, under a settled figure (2 Jan 2027): priced by region and number of
+          bottles, free from the threshold when there is one. "Free" on its own reads as a mistake on a
+          parcel crossing a border, so a free parcel says why. */}
+      {shippingUsd > 0 ? (
         <p className="mt-1 text-xs font-semibold leading-relaxed text-ng-bone">
           {/* The threshold once: when "Add US$X more…" shows under the total, the rule leaves it out
               (audit loop, 31 Dec 2026: "Free from US$500" sat three lines above "Add US$401 more"). */}
-          {freeFromUsd && !(totalUsd && freeShippingGap) ? t('intlQuote.flat', { flat: flatUsd, freeFrom: freeFromUsd }) : t('intlQuote.flatOnly', { flat: flatUsd })}
+          {freeFromUsd && !(totalUsd && freeShippingGap) ? t('intlQuote.rule', { freeFrom: freeFromUsd }) : t('intlQuote.ruleOnly')}
         </p>
       ) : null}
       {shippingUsd === 0 && freeFromUsd ? (

@@ -168,7 +168,7 @@ const SHIPPING_RATE_BOTTLE_SIZE_ML = 30;
 // shipped default, which is what the shop charges until Dekito changes the row. Passing undefined gets
 // the same answer through normalizeExportShippingPolicy, so the harness states nothing of its own. The
 // hook that loads the row (useExportShippingPolicy) reads the same function, so it gets the same answer.
-const getExportShippingPolicy = () => undefined;
+const getExportShippingPolicy = () => globalThis.__fx.policy;
 const loadExportShippingPolicy = () => {};
 const subscribeExportShippingPolicy = () => () => {};
 const useEffect = () => {};
@@ -184,8 +184,8 @@ const { useInternationalQuote, internationalQuoteFor } = quoteHook;
 // The real English catalogue, so a worded value in a draft is what a buyer actually reads.
 const tEn = (key, vars) => String(MESSAGES.en[key] ?? key).replace(/\{(\w+)\}/g, (whole, name) => (
   vars && Object.prototype.hasOwnProperty.call(vars, name) ? String(vars[name]) : whole));
-const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => {
-  globalThis.__fx = { country, bottles };
+const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml', policy }) => {
+  globalThis.__fx = { country, bottles, policy };
   return useInternationalQuote({ price, product: { size }, variant: { size } });
 };
 
@@ -193,11 +193,13 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
 {
   const europe = ask({ country: 'DE', bottles: 1 });
   assert.equal(europe.goodsUsd, 80, 'the bottle price must be the published export price in dollars');
-  assert.equal(europe.shippingUsd, 65, 'and the shipping must be the flat fee (10 Dec 2026)');
-  assert.equal(europe.shippingCostUsd, 115, 'with the carrier cost still known');
-  assert.equal(europe.shippingSupportUsd, 50, 'and what the shop carries on top of the fee');
-  assert.equal(europe.freeShippingGap, 420, 'US$80 of perfume is US$420 from free shipping');
-  assert.equal(europe.totalUsd, 145, 'the total must be the sum of the two lines above it');
+  assert.equal(europe.shippingUsd, 175, "and the shipping must be Europe's region fee (2 Jan 2027)");
+  assert.equal(europe.shippingCostUsd, 175, 'with the carrier cost still known (2027 sheet)');
+  assert.equal(europe.shippingSupportUsd, 0, 'and nothing left for the shop to carry');
+  assert.equal(europe.freeShippingGap, null, 'free shipping is off: no gap to promise');
+  assert.equal(ask({ country: 'DE', bottles: 1, policy: { freeFromUsd: 500 } }).freeShippingGap, 420,
+    'with a threshold back on, US$80 of perfume is US$420 from free shipping');
+  assert.equal(europe.totalUsd, 255, 'the total must be the sum of the two lines above it');
   assert.equal(europe.onRequest, null, 'a settled total must not also claim to be on request');
   // Dekito's ask, 2026-10-06: the buyer arrives on WhatsApp already knowing when it lands. The estimate
   // is a table per zone and a promise, so it must be present, in working days, and WIDER for zone 8
@@ -208,26 +210,27 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
   const near = ask({ country: 'SG', bottles: 1 }); const far = ask({ country: 'BR', bottles: 1 });
   assert.ok(near.transitDays[1] < far.transitDays[0], 'Singapore must arrive before Brazil even on its slowest day');
 }
-// The same bottle, the neighbours: the SAME bottle price and, since the flat rule (10 Dec 2026), the SAME
-// shipping. Kuala Lumpur and Berlin pay one total; only what the shop carries differs.
+// The same bottle, the neighbours: the SAME bottle price, and since 2 Jan 2027 each its own REGION's
+// shipping — Berlin's parcel costs DHL more, so Berlin pays more, and the shop carries neither.
 {
   const asia = ask({ country: 'MY', bottles: 1 });
   const europe = ask({ country: 'DE', bottles: 1 });
   assert.equal(asia.goodsUsd, europe.goodsUsd, 'one bottle price everywhere — the 2.2x split is retired');
-  assert.equal(asia.shippingUsd, europe.shippingUsd, 'one shipping fee everywhere');
-  assert.ok(asia.shippingSupportUsd < europe.shippingSupportUsd, 'the shop carries more of the far parcel');
+  assert.ok(asia.shippingUsd < europe.shippingUsd, 'the far parcel pays more shipping');
+  assert.equal(asia.shippingSupportUsd + europe.shippingSupportUsd, 0, 'and the shop carries neither');
 }
-// Two bottles, one shipment, one flat fee; free once the perfume reaches US$500.
+// Two bottles, one shipment, one fee; free once the perfume reaches a threshold, when one is set.
 {
   const one = ask({ country: 'US', bottles: 1 });
   const two = ask({ country: 'US', bottles: 2 });
   assert.equal(one.shippingCostUsd, two.shippingCostUsd, 'one and two bottles are the same one-kilo parcel');
-  assert.equal(one.shippingUsd, 65, 'the flat fee for one bottle');
-  assert.equal(two.shippingUsd, 65, 'and the same for two');
-  const free = ask({ country: 'US', bottles: 7, price: 1260000 });
+  assert.equal(one.shippingUsd, 145, 'the US fee for one bottle');
+  assert.equal(two.shippingUsd, 145, 'and the same for two');
+  assert.ok(ask({ country: 'US', bottles: 6, price: 1650000 }).shippingUsd > 0, 'free shipping is off by default');
+  const free = ask({ country: 'US', bottles: 7, price: 1260000, policy: { freeFromUsd: 500 } });
   assert.equal(free.goodsUsd, 560);
   assert.equal(free.shippingUsd, 0, 'US$560 ships free, past the bottle cap too');
-  const six = ask({ country: 'US', bottles: 6, price: 1650000 });
+  const six = ask({ country: 'US', bottles: 6, price: 1650000, policy: { freeFromUsd: 500 } });
   assert.equal(six.goodsUsd, 600);
   assert.equal(six.shippingUsd, 0, 'US$600 of perfume ships free');
   assert.equal(six.shippingFree, true);
@@ -245,7 +248,7 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
     'a destination the sheet does not name must say so, not blame the bottle count');
   assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, price: 500000 }).onRequest, 'bottles',
     'past the last bracket, under the free threshold, the reason is the quantity');
-  assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1 }).shippingUsd, 0,
+  assert.equal(ask({ country: 'DE', bottles: SHIPPING_RATE_MAX_BOTTLES + 1, policy: { freeFromUsd: 500 } }).shippingUsd, 0,
     'and past it with US$560 of perfume the parcel is simply free');
   // THE SIZE THE RULE WAS WRITTEN FOR. Every bottle in the shop is 30 ml today, which is why this rule
   // would otherwise be invisible: a 50 ml added next month would be quoted 30 ml freight as a published
@@ -378,16 +381,17 @@ for (const shop of ['id', 'en']) {
 // --- 6. THE GAP IS EXPLAINED, THE RULE IS SAID, AND THE FREIGHT IS STILL NOT IN THE PRICE ---------
 const quoteBlock = read('components', 'storefront', 'InternationalShippingQuote.jsx');
 assert.match(quoteBlock, /t\('intlQuote\.why'\)/, 'the quote block must say what the international price covers');
-assert.match(quoteBlock, /t\('intlQuote\.flat', \{ flat: flatUsd, freeFrom: freeFromUsd \}\)/,
-  'the quote block says the flat rule with the loaded figures — the sentence a buyer can repeat');
+assert.match(quoteBlock, /t\('intlQuote\.rule', \{ freeFrom: freeFromUsd \}\) : t\('intlQuote\.ruleOnly'\)/,
+  'the quote block says the rule, with the loaded threshold — the sentence a buyer can repeat');
 // Said only with a settled figure: a rule sentence over "quoted on request" is a promise about a parcel we
 // have not priced.
-assert.match(quoteBlock, /\{shippingUsd > 0 && flatUsd \? \(/, 'and only when there is a shipping figure');
+assert.match(quoteBlock, /\{shippingUsd > 0 \? \(/, 'and only when there is a shipping figure');
 for (const shop of ['id', 'en']) {
-  for (const key of ['intlQuote.why', 'intlQuote.duties', 'intlQuote.flat', 'intlQuote.flatOnly']) {
+  for (const key of ['intlQuote.why', 'intlQuote.duties', 'intlQuote.rule', 'intlQuote.ruleOnly']) {
     assert.ok(MESSAGES[shop][key], `${key} is missing from the ${shop} shop`);
   }
-  assert.match(MESSAGES[shop]['intlQuote.flat'], /\{flat\}[\s\S]*\{freeFrom\}/, `${shop}: the rule carries the figures, not hard-coded ones`);
+  assert.match(MESSAGES[shop]['intlQuote.rule'], /\{freeFrom\}/, `${shop}: the rule carries the threshold, not a hard-coded one`);
+  assert.doesNotMatch(MESSAGES[shop]['intlQuote.ruleOnly'], /US\$\d/, `${shop}: the rule names no figure of its own`);
   for (const [key, text] of Object.entries(MESSAGES[shop])) {
     if (!key.startsWith('intlQuote.')) continue;
     assert.doesNotMatch(String(text), /shipping is included|ongkir (sudah )?termasuk/i,

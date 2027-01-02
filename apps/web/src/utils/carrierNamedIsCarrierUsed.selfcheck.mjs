@@ -92,7 +92,7 @@ for (const destination of destinations) {
   quoted += 1;
 }
 // The two destinations the contradiction was measured on, and the one that proved it mattered.
-assert.equal(quoteExportShipping({ countryCode: 'MY', weightGram: 500 }).total, 909000,
+assert.equal(quoteExportShipping({ countryCode: 'MY', weightGram: 500 }).total, 1279000,
   'Malaysia is the country this screen opens on, and the one the two sheets disagreed about seven-fold');
 assert.ok(quoteExportShipping({ countryCode: 'DE', weightGram: 500 }).total > 900000, 'Europe still quotes');
 assert.equal(quoteExportShipping({ countryCode: 'ID', weightGram: 500 }), null, 'home is not an export');

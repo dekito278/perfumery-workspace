@@ -51,10 +51,12 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   shop with `?toko=en` / `?toko=id` (cookie, 30 days); `?toko=auto` turns it back on.
 - Abroad pricing (Dekito, 30 Nov 2026, SQL `20261130090000_abroad_prices_and_shipping_support.sql`): bottles
   +US$5 (85 / 99 / 145 / 165 / 190; sets unchanged), stored as dollars × 16.500 — a whole-dollar amount shows
-  as itself (`usdPriceFor`), anything else rounds up to US$5. Shipping abroad is FLAT (Dekito, 10 Dec 2026,
-  copied from homhaute): US$65 an order to every country, any number of bottles, free from US$500 of perfume
-  (`exportShippingPolicy.js`; Studio → Ekspor once SQL `20261210090000_flat_abroad_shipping.sql` has run).
-  The per-zone DHL cost is still computed, only as what the shop carries. US$0 shipping is a real figure and reads "Free". DHL's remote-area (ODA) fee is the shop's cost, never charged or mentioned to buyers (Dekito, 10 Dec 2026). The destination
+  as itself (`usdPriceFor`), anything else rounds up to US$5. Shipping abroad is PER REGION (Dekito, 2 Jan 2027,
+  on DHL's 2027 sheet: "saya gak mau boncos"): the buyer pays the dearest DHL zone in their region for the parcel
+  size (1–2 / 3–4 / 5–6 bottles), rounded up to US$5, derived from `data/exportRates.js` by `regionFeeUsd` — so
+  shipping never costs the shop more than the buyer pays (guard `oneShippingPolicy`). Free shipping is OFF
+  (threshold 0; still a setting in Studio → Ekspor). 10 Dec 2026 – 2 Jan 2027 it was a flat US$65, free from US$500.
+  US$0 shipping is a real figure and reads "Free". DHL's remote-area (ODA) fee is the shop's cost, never charged or mentioned to buyers (Dekito, 10 Dec 2026). The destination
   is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
   product page says the delivered total under the price. Guard: `abroadLandedPrice`.
   The buyer's own money shows beside US$ (Dekito, 11 Dec 2026, `utils/localCurrency.js`, daily rate, rounded, "≈"):

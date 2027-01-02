@@ -76,7 +76,6 @@ export const saveExportShippingPolicy = async (policy) => {
     .from(TABLE)
     .upsert({
       id: ROW_ID,
-      flat_usd: next.flatUsd,
       free_from_usd: next.freeFromUsd,
       cost_rate_idr: next.costRateIdr,
       max_quoted_bottles: next.maxQuotedBottles,
@@ -85,9 +84,8 @@ export const saveExportShippingPolicy = async (policy) => {
     .select('id')
     .maybeSingle();
 
-  // The two flat-rule columns arrive with supabase/manual/20261210090000_flat_abroad_shipping.sql. Until it
-  // has run, the shop already charges the defaults (US$65, free from US$500); only saving waits for it.
-  if (error && /flat_usd|free_from_usd/.test(error.message || '')) {
+  // free_from_usd arrived with supabase/manual/20261210090000_flat_abroad_shipping.sql (run 10 Dec 2026).
+  if (error && /free_from_usd/.test(error.message || '')) {
     throw new Error('Kolom ongkir flat belum ada. Jalankan SQL 20261210090000_flat_abroad_shipping.sql dulu.');
   }
   if (error) throw new Error(error.message || 'Gagal menyimpan kebijakan ongkir ekspor');

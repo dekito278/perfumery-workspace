@@ -84,11 +84,10 @@ export const internationalQuoteFor = ({
   // free parcel read as "no rate — quoted on request" and the order button shut. Only null means unknown.
   const hasShipping = shippingUsd !== null;
   const totalUsd = goodsUsd && hasShipping ? goodsUsd + shippingUsd : null;
-  // How far the perfume is from free shipping (flat rule, 10 Dec 2026). It replaced "one more bottle ships
-  // cheaper", which the flat fee made untrue: a second bottle now costs no extra shipping, and the only
-  // thing that changes the figure is reaching the threshold. Null when it would say nothing.
+  // How far the perfume is from free shipping, when there is a threshold at all (off since 2 Jan 2027).
+  // Null when it would say nothing.
   const freeShippingGap = hasShipping && shippingUsd > 0 && goodsUsd ? freeShippingGapUsd(goodsUsd, policy) : null;
-  const { flatUsd, freeFromUsd } = normalizeExportShippingPolicy(policy);
+  const { freeFromUsd } = normalizeExportShippingPolicy(policy);
 
   // Which "no number" this is, most specific first. A size the rule was not written for is not the
   // buyer's fault and not their country's either, so it outranks both.
@@ -137,7 +136,7 @@ export const internationalQuoteFor = ({
   return {
     country, bottles, destination, transitDays, eta,
     goodsUsd, shippingUsd, shippingCostUsd, shippingSupportUsd, totalUsd, onRequest,
-    freeShippingGap, flatUsd, freeFromUsd,
+    freeShippingGap, freeFromUsd,
     shippingFree: hasShipping && shippingUsd === 0,
     settled: Boolean(totalUsd), draftVars, needsDestination, sets, setsNeedBottle: sets > 0 && !bottles,
   };

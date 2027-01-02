@@ -24,9 +24,9 @@ const SRC = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (...parts) => readFileSync(join(SRC, ...parts), 'utf8');
 
 // --- 1. US$0 is a settled figure -------------------------------------------------------------------------
-const sgThree = quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 3, goodsUsd: 500, policy: DEFAULT_EXPORT_SHIPPING_POLICY });
+const sgThree = quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 3, goodsUsd: 500, policy: { ...DEFAULT_EXPORT_SHIPPING_POLICY, freeFromUsd: 500 } });
 assert.equal(sgThree.usd, 0, 'US$500 of perfume to Singapore ships free');
-assert.equal(sgThree.costUsd, 85, 'and the shop pays the whole DHL cost');
+assert.equal(sgThree.costUsd, 115, 'and the shop pays the whole DHL cost');
 const hook = read('hooks', 'useInternationalQuote.js');
 assert.match(hook, /const hasShipping = shippingUsd !== null;/);
 assert.match(hook, /const totalUsd = goodsUsd && hasShipping \? goodsUsd \+ shippingUsd : null;/, 'a free parcel still has a total');

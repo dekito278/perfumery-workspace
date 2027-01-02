@@ -41,35 +41,35 @@ assert.equal(named.find((d) => d.code === 'XB')?.name, 'Bonaire');
 // --- brackets ----------------------------------------------------------------------------------------
 // One 30 g... one 300 g bottle is billed at 0.5 kg, the smallest bracket there is.
 assert.equal(quoteExportShipping({ countryCode: 'MY', weightGram: 300 }).chargeableKg, 0.5);
-assert.equal(quoteExportShipping({ countryCode: 'MY', weightGram: 300 }).total, 909000,
-  'Malaysia, 0.5 kg, is Rp 909.000 on the sheet');
+assert.equal(quoteExportShipping({ countryCode: 'MY', weightGram: 300 }).total, 1279000,
+  'Malaysia, 0.5 kg, is Rp 1.279.000 on the 2027 sheet');
 // Three bottles = 900 g, which is billed at 1.0 kg.
 assert.equal(quoteExportShipping({ countryCode: 'SG', weightGram: 900 }).chargeableKg, 1);
-assert.equal(quoteExportShipping({ countryCode: 'SG', weightGram: 900 }).total, 1092000);
+assert.equal(quoteExportShipping({ countryCode: 'SG', weightGram: 900 }).total, 1577000);
 // Exactly on a bracket edge stays in that bracket rather than rounding up to the next.
 assert.equal(quoteExportShipping({ countryCode: 'US', weightGram: 2000 }).chargeableKg, 2);
-assert.equal(quoteExportShipping({ countryCode: 'US', weightGram: 2000 }).total, 2396000);
-assert.equal(quoteExportShipping({ countryCode: 'GB', weightGram: 500 }).total, 1580000);
+assert.equal(quoteExportShipping({ countryCode: 'US', weightGram: 2000 }).total, 3419000);
+assert.equal(quoteExportShipping({ countryCode: 'GB', weightGram: 500 }).total, 2335000);
 
 // --- the printed anomaly -----------------------------------------------------------------------------
-// Zone 1 at 5.0 kg prints as Rp 5.470.000 while 5.5 kg prints as Rp 2.704.000. A buyer must never be
-// quoted more for a lighter parcel than a heavier one costs.
+// The 2026 sheet printed zone 1 at 5.0 kg as Rp 5.470.000 while 5.5 kg was Rp 2.704.000; the 2027 sheet
+// is clean, but the rule stays: a buyer must never be quoted more for a lighter parcel than a heavier one costs.
 const fiveKg = quoteExportShipping({ countryCode: 'SG', weightGram: 5000 });
 const fiveAndHalf = quoteExportShipping({ countryCode: 'SG', weightGram: 5500 });
 assert.ok(fiveKg.total <= fiveAndHalf.total,
   `5 kg to zone 1 quoted ${fiveKg.total} while 5.5 kg quotes ${fiveAndHalf.total}`);
-assert.equal(fiveKg.total, 2704000, 'it should fall back to the cheapest heavier bracket');
+assert.equal(fiveKg.total, 3160000, 'zone 1, 5.0 kg, is Rp 3.160.000 on the 2027 sheet');
 
 // --- past the table ----------------------------------------------------------------------------------
 const bulk = quoteExportShipping({ countryCode: 'MY', weightGram: 40000 });
 assert.ok(bulk.overThirtyKg, 'over 30 kg switches to the flat per-kg band');
 assert.equal(bulk.chargeableKg, 40);
-assert.equal(bulk.total, 473000 * 40, 'zone 2, 31-70 kg band, is Rp 473.000 per kg');
+assert.equal(bulk.total, 471000 * 40, 'zone 2, 31-70 kg band, is Rp 471.000 per kg');
 
 // --- the extras the sheet does not include -----------------------------------------------------------
 const plain = quoteExportShipping({ countryCode: 'MY', weightGram: 300 });
 const remote = quoteExportShipping({ countryCode: 'MY', weightGram: 300, outsideDeliveryArea: true });
-assert.equal(remote.total - plain.total, 390000, 'the ODA fee is Rp 390.000 and only when asked for');
+assert.equal(remote.total - plain.total, 400000, 'the ODA fee is Rp 400.000 and only when asked for');
 assert.equal(plain.odaFee, 0, 'ODA is never assumed — only the carrier knows if an address needs it');
 
 // --- domestic and nonsense ---------------------------------------------------------------------------

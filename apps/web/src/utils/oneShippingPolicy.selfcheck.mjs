@@ -5,9 +5,10 @@
 // change to it moves both by the same amount. That is kept by there being one of each number, not by
 // comparing two of them somewhere.
 //
-// Since 10 Dec 2026 the policy is Dekito's FLAT rule — one fee per order to every country, however many
-// bottles, waived from a perfume total — plus the rate the carrier's rupiah converts at (for what the shop
-// pays) and the bottle cap. The carrier's sheet stays transcribed in exportRates.js.
+// Since 2 Jan 2027 the buyer's fee is DERIVED — the dearest DHL zone in the buyer's region, per parcel size
+// ("saya gak mau boncos") — and the policy is what is left to decide: the free-shipping threshold (0 = off),
+// the rate the carrier's rupiah converts at, and the bottle cap. 10 Dec 2026 – 2 Jan 2027 it was a flat
+// US$65 to every country, free from US$500. The carrier's sheet stays transcribed in exportRates.js.
 process.env.TZ = 'Asia/Jakarta';
 
 import assert from 'node:assert/strict';
@@ -38,18 +39,16 @@ const chain = [
 ].map((file) => readFileSync(file, 'utf8')
   .replace(/^import [\s\S]*?from '[^']+';$/gm, '')
   .replace(/^export /gm, '')).join('\n');
-writeFileSync(shimPath, `${chain}\nexport { quoteInternationalShippingPrice, SHIPPING_COST_RATE, SHIPPING_RATE_MAX_BOTTLES };\n`);
+writeFileSync(shimPath, `${chain}\nexport { quoteInternationalShippingPrice, SHIPPING_COST_RATE, SHIPPING_RATE_MAX_BOTTLES, EXPORT_ZONE_BY_COUNTRY };\n`);
 
 try {
-  const { quoteInternationalShippingPrice, SHIPPING_COST_RATE, SHIPPING_RATE_MAX_BOTTLES } = await import(`file://${shimPath}`);
+  const { quoteInternationalShippingPrice, SHIPPING_COST_RATE, SHIPPING_RATE_MAX_BOTTLES, EXPORT_ZONE_BY_COUNTRY } = await import(`file://${shimPath}`);
   const at = (policy, bottles = 1, countryCode = 'US', goodsUsd = 0) => (
     quoteInternationalShippingPrice({ countryCode, bottles, goodsUsd, policy })?.usd
   );
 
-  // --- 1. The defaults are Dekito's flat rule ---------------------------------------------------------
-  // "ikut saran homhaute aja" (10 Dec 2026): US$65 an order, free from US$500 of perfume. The shop runs on
-  // these before the manual SQL adds the columns, so they ARE the live price.
-  assert.deepEqual(DEFAULT_EXPORT_SHIPPING_POLICY, { flatUsd: 65, freeFromUsd: 500, costRateIdr: 18000, maxQuotedBottles: 6 });
+  // --- 1. The defaults: no free shipping (Dekito, 2 Jan 2027) -----------------------------------------
+  assert.deepEqual(DEFAULT_EXPORT_SHIPPING_POLICY, { freeFromUsd: 0, costRateIdr: 18000, maxQuotedBottles: 6 });
   assert.equal(DEFAULT_EXPORT_SHIPPING_POLICY.maxQuotedBottles, SHIPPING_RATE_MAX_BOTTLES,
     'the policy default and the rate sheet must name the same bottle cap');
 
@@ -62,15 +61,16 @@ try {
   const raised = { maxQuotedBottles: 8 };
   assert.ok(quote(raised, 7).costUsd > quote(raised, 6).costUsd, 'a raised cap prices bottle seven, heavier than six (for the shop)');
   assert.equal(quote(raised, 7).costUsd, quote(raised, 8).costUsd, 'seven and eight ride in the same four boxes');
-  assert.equal(quote(raised, 7).usd, 65, 'and the buyer still pays the flat fee');
+  assert.equal(quote(raised, 7).usd, quote(raised, 8).usd, 'and the buyer pays one region fee for the four boxes');
   assert.equal(quote(raised, 9).onRequest, 'bottles', 'and past the new cap it asks again');
   // Free is free past the cap: a big order that reached the threshold was promised free shipping, and
   // "ask us on WhatsApp" would take that back on the largest order the shop gets.
-  const sevenFree = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 595 });
+  const withFree = { freeFromUsd: 500 };
+  const sevenFree = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 595, policy: withFree });
   assert.equal(sevenFree.usd, 0, 'seven bottles worth US$595 ship free, not "on request"');
   assert.equal(sevenFree.onRequest, undefined);
   assert.equal(sevenFree.costUsd, null, 'only the shop\'s own cost is left to check by hand');
-  assert.equal(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 499 }).onRequest, 'bottles',
+  assert.equal(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 7, goodsUsd: 499, policy: withFree }).onRequest, 'bottles',
     'under the threshold, past the cap still asks');
   // A typo cannot open the gate wide or shut it: clamped to the migration's 1–24.
   assert.equal(normalizeExportShippingPolicy({ maxQuotedBottles: 500 }).maxQuotedBottles, 24);
@@ -81,57 +81,56 @@ try {
   // own figures. This asserts they are the same instead, which is the cheaper half of the same promise.
   assert.equal(DEFAULT_EXPORT_SHIPPING_POLICY.costRateIdr, SHIPPING_COST_RATE,
     'the policy default and the rate sheet must name the same conversion rate');
-  // FLAT: the same figure for every country on the sheet and every count up to the cap.
-  for (const country of ['SG', 'MY', 'JP', 'AU', 'US', 'AE', 'GB', 'DE', 'KW']) {
-    for (const bottles of [1, 2, 3, 6]) {
-      assert.equal(at(null, bottles, country, 85 * bottles > 499 ? 0 : 85 * bottles), 65,
-        `${country}, ${bottles} bottle(s) under US$500: US$65`);
+  // NEVER A LOSS: for every destination on the sheet and every count up to the cap, the buyer pays at least
+  // what DHL bills for that parcel (Dekito, 2 Jan 2027: "saya gak mau boncos").
+  for (const country of Object.keys(EXPORT_ZONE_BY_COUNTRY)) {
+    for (const bottles of [1, 2, 3, 4, 5, 6]) {
+      const q = quoteInternationalShippingPrice({ countryCode: country, bottles, goodsUsd: 5000 });
+      assert.ok(q.usd >= q.costUsd, `${country} x${bottles}: buyer pays US$${q.usd}, DHL costs US$${q.costUsd}`);
+      assert.equal(q.supportUsd, 0, `${country} x${bottles}: nothing for the shop to carry`);
     }
   }
-  // FREE FROM THE THRESHOLD, measured on the perfume, not on the count.
-  assert.equal(at(null, 1, 'US', 499), 65, 'US$499 of perfume still pays the flat fee');
-  assert.equal(at(null, 3, 'US', 500), 0, 'US$500 ships free');
-  assert.equal(at(null, 2, 'DE', 620), 0, 'and so does more, anywhere');
-  assert.equal(at(null, 1, 'US'), 65, 'no perfume total given: the flat fee, never free by omission');
+  assert.equal(at(null, 1, 'SG'), at(null, 1, 'MY'), "Singapore pays its region's figure, Malaysia's zone");
+  assert.equal(at(null, 1, 'MY'), quoteInternationalShippingPrice({ countryCode: 'MY', bottles: 1 }).costUsd,
+    'the dearest zone pays exactly its own DHL cost');
+  // The 2027 figures, 1–2 bottles, so a changed sheet shows up here as a changed price.
+  for (const [country, usd] of [['SG', 100], ['JP', 125], ['US', 145], ['AE', 155], ['DE', 175], ['BR', 240]]) {
+    assert.equal(at(null, 1, country), usd, `${country}, 1 bottle: US$${usd}`);
+  }
+  assert.equal(at(null, 1, 'US'), at(null, 2, 'US'), 'one and two bottles are the same one-kilo box');
+  assert.ok(at(null, 3, 'US') > at(null, 2, 'US'), 'three bottles are two boxes');
+  assert.equal(at(null, 3, 'US', 5000), at(null, 3, 'US'), 'free shipping is off: a large order still pays');
   assert.equal(at(DEFAULT_EXPORT_SHIPPING_POLICY, 1, 'US'), at(null, 1, 'US'),
     'passing the defaults explicitly is the same as passing nothing');
-  // What the shop pays on top is the carrier's cost less the fee, never negative.
-  const us = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: null });
-  assert.equal(us.costUsd, 95, 'one bottle to the US costs the shop US$95 of DHL');
-  assert.equal(us.supportUsd, 30, 'so it carries US$30 above the US$65 fee');
-  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1 }).supportUsd, 0,
-    'Singapore: the fee covers the carrier, nothing to carry');
-  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1, policy: { flatUsd: 90 } }).supportUsd, 0,
-    'a fee above the cost is margin, never a negative subsidy');
+  // FREE FROM THE THRESHOLD when Dekito turns it back on, measured on the perfume, not on the count.
+  assert.equal(at(withFree, 1, 'US', 499), 145, 'US$499 of perfume still pays');
+  assert.equal(at(withFree, 3, 'US', 500), 0, 'US$500 ships free');
+  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1, goodsUsd: 600, policy: withFree }).supportUsd, 90,
+    'and then the shop carries the whole DHL cost');
   // How far from free.
-  assert.equal(freeShippingGapUsd(340), 160, 'US$340 of perfume is US$160 from free shipping');
-  assert.equal(freeShippingGapUsd(500), null, 'free already: nothing to say');
-  assert.equal(freeShippingGapUsd(100, { freeFromUsd: 0 }), null, 'never free: nothing to promise');
+  assert.equal(freeShippingGapUsd(340, withFree), 160, 'US$340 of perfume is US$160 from free shipping');
+  assert.equal(freeShippingGapUsd(500, withFree), null, 'free already: nothing to say');
+  assert.equal(freeShippingGapUsd(100), null, 'never free: nothing to promise');
 
   // --- 2. A change moves the price, by exactly what was changed ---------------------------------------
-  assert.equal(at({ flatUsd: 45 }, 1, 'US'), 45, 'a lower flat fee is what the buyer pays');
   assert.equal(at({ freeFromUsd: 300 }, 2, 'US', 340), 0, 'a lower threshold frees a smaller order');
-  assert.equal(at({ freeFromUsd: 0 }, 6, 'US', 5000), 65, '0 = never free, however large the order');
-  assert.equal(at({ flatUsd: 0 }, 1, 'GB'), 0, 'a fee of 0 is free shipping everywhere — a decision, not a bug');
   const cheaperRate = { ...DEFAULT_EXPORT_SHIPPING_POLICY, costRateIdr: 16000 };
-  assert.equal(at(cheaperRate, 1, 'US'), 65, 'the cost rate changes what the shop pays, not the buyer');
-  assert.ok(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: cheaperRate }).costUsd > 95);
+  assert.ok(at(cheaperRate, 1, 'US') > 145, 'a lower rupiah rate turns the same rupiah into more dollars');
 
   // --- 3. The old subsidy is never read as a fee ------------------------------------------------------
-  // A row saved before the flat rule carries support_single_usd = 45 and no flat_usd. Reading the 45 as a
-  // fee would quietly cut shipping by US$20; it has to fall to the default.
-  assert.equal(normalizeExportShippingPolicy({ support_single_usd: 45, support_multiple_usd: 65 }).flatUsd, 65);
+  // The live row still carries flat_usd = 65 and maybe support_* figures. Neither is a fee any more.
+  assert.equal('flatUsd' in normalizeExportShippingPolicy({ flat_usd: 65, support_single_usd: 45 }), false);
+  assert.equal(at({ flat_usd: 65 }, 1, 'US'), 145, 'a stored flat fee never prices a parcel');
   assert.equal(normalizeExportShippingPolicy({ flat_usd: 70, free_from_usd: 600 }).freeFromUsd, 600, 'the database names are read');
 
   // --- 4. A typo cannot price a parcel at nothing ------------------------------------------------------
   for (const broken of [{ costRateIdr: 0 }, { costRateIdr: -5 }, { costRateIdr: 'x' }]) {
     const policy = normalizeExportShippingPolicy({ ...DEFAULT_EXPORT_SHIPPING_POLICY, ...broken });
     assert.equal(policy.costRateIdr, 18000, `${JSON.stringify(broken)} falls back to the known rate`);
-    assert.equal(at(policy, 1, 'US'), 65, 'and the price is unchanged');
+    assert.equal(at(policy, 1, 'US'), 145, 'and the price is unchanged');
   }
-  assert.equal(normalizeExportShippingPolicy({ flatUsd: -10 }).flatUsd, 0, 'a negative fee clamps at zero');
-  assert.equal(normalizeExportShippingPolicy({ freeFromUsd: -1 }).freeFromUsd, 0, 'and so does a negative threshold');
-  assert.equal(normalizeExportShippingPolicy({ flatUsd: '' }).flatUsd, 65, 'an emptied field is the default, not zero');
+  assert.equal(normalizeExportShippingPolicy({ freeFromUsd: -1 }).freeFromUsd, 0, 'a negative threshold clamps at zero');
+  assert.equal(normalizeExportShippingPolicy({ costRateIdr: '' }).costRateIdr, 18000, 'an emptied field is the default, not zero');
 
   // --- 5. One policy, read by both callers ------------------------------------------------------------
   const cart = readFileSync(join(here, '..', 'hooks', 'useInternationalQuote.js'), 'utf8');
@@ -173,23 +172,24 @@ try {
   assert.match(migration, /using \(public\.is_admin\(\)\)/, 'and only Dekito may write it');
   assert.match(migration, /cost_rate_idr integer not null default 18000 check \(cost_rate_idr > 0\)/,
     'the database refuses a rate of zero too, not just the client');
-  // The flat columns: defaults equal to the code's, so running the SQL changes no price.
+  // The columns the Dec 2026 flat rule added (flat_usd is no longer read; free_from_usd is).
   const flatSql = readFileSync(
     join(here, '..', '..', '..', '..', 'supabase', 'manual', '20261210090000_flat_abroad_shipping.sql'), 'utf8',
   );
   assert.match(flatSql, /add column if not exists flat_usd integer not null default 65 check \(flat_usd >= 0\)/);
   assert.match(flatSql, /add column if not exists free_from_usd integer not null default 500 check \(free_from_usd >= 0\)/);
-  assert.match(service, /flat_usd: next\.flatUsd,\n\s*free_from_usd: next\.freeFromUsd,/, 'Studio saves both');
+  assert.match(service, /free_from_usd: next\.freeFromUsd,/, 'Studio saves the threshold');
+  assert.doesNotMatch(service, /flat_usd:/, 'and no longer writes a flat fee nothing reads');
   assert.doesNotMatch(service, /support_single_usd|support_multiple_usd/, 'and no longer writes the retired subsidy');
 
-  console.log('oneShippingPolicy: ok (flat US$65 to every country and count, free from US$500 of perfume, '
-    + 'both callers on one policy, the old subsidy never read as a fee, and a typo cannot zero a parcel)');
+  console.log('oneShippingPolicy: ok (region fee >= DHL cost for every country and count, free shipping off, '
+    + 'both callers on one policy, old flat/subsidy columns never read as a fee, and a typo cannot zero a parcel)');
 } finally {
   try { unlinkSync(shimPath); } catch { /* already gone */ }
 }
 
-// FLAT MEANS FLAT (Dekito, 10 Dec 2026: "kami tanggung"). DHL's remote-area (ODA) fee is the shop's cost,
-// never a buyer's extra: no buyer text may promise a flat rate and then mention a surcharge.
+// DHL's remote-area (ODA) fee is the shop's cost, never a buyer's extra (Dekito, 10 Dec 2026: "kami
+// tanggung"): no buyer text may quote a shipping figure and then mention a surcharge.
 {
   const messages = readFileSync(join(src, 'i18n', 'messages.js'), 'utf8');
   for (const word of [/remote[- ]area/i, /surcharge/i, /alamat terpencil/i]) {

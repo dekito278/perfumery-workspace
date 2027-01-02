@@ -129,7 +129,7 @@ const staticPublicPages = [
     sections: [
       // The English shop's page: order in the cart (pay page + receipt) or on WhatsApp (11 Dec 2026).
       ['Order & pay', 'Add perfumes to the cart, choose your country, then place the order right there and pay in US dollars by Wise, Remitly, Western Union or a bank wire. Prefer to chat? Order on WhatsApp instead.'],
-      ['Shipping', 'DHL from Indonesia at one flat rate to every country, free on larger orders.'],
+      ['Shipping', 'DHL from Indonesia to every country, priced by region and number of bottles.'],
     ],
   },
   {
