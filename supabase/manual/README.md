@@ -51,5 +51,6 @@ SQL that must never be applied by a migration run, only by hand and on purpose �
 | `20261225220000_four_perfumes_notes_and_story.sql` | Maskumambang, Aquilaria tuberosa, Animal Farm and Patchouli so sexy: full notes and updated stories | once — **run** 25 Dec 2026 (by Claude) |
 | `20261226090000_contact_email.sql` | The shop's email on the Help, Terms and Privacy pages | once — **run** 26 Dec 2026 (by Claude) |
 | `20261226100000_ayang_ayang_new_look_bottle_photos.sql` | Ayang-ayang: three photos of the new-look bottle replace the old ones | after the photos deploy — **run** 26 Dec 2026 (by Claude) |
+| `20270102090000_abroad_free_shipping_off.sql` | Abroad shipping: free shipping off (threshold 0; was US$500), shipping is per region now | once — **run** 2 Jan 2027 (by Claude; Dekito: "Hapus gratis ongkir") |
 
 Everything that is safe to apply unconditionally lives in `supabase/migrations/` instead.

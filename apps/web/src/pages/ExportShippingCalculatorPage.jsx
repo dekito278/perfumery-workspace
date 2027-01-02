@@ -112,7 +112,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
   const quote = quoteExportShipping({ countryCode, weightGram, outsideDeliveryArea });
   // What the buyer is CHARGED: the region's fee, or nothing from the threshold (exportShippingPolicy.js). Written for 30 ml bottles, so a cart holding other sizes is counted
   // but flagged rather than quietly quoted at a price the rule never covered.
-  // The perfume in dollars, the way the shop rounds it: the flat rule waives shipping from a threshold.
+  // The perfume in dollars, the way the shop rounds it: a free-shipping threshold (0 = off) reads it.
   const goodsUsd = lines.reduce((sum, line) => (
     line.product ? sum + usdPriceFor(line.unitPrice) * Math.max(0, Math.round(Number(line.quantity) || 0)) : sum
   ), 0);

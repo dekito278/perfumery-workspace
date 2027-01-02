@@ -67,12 +67,13 @@ const InternationalPrice = ({ price, className = '', canOrder = true, size = '',
     && bottleMillilitres(size) === SHIPPING_RATE_BOTTLE_SIZE_ML;
   const one = priced ? quoteInternationalShippingPrice({ countryCode: country, bottles: 1, goodsUsd: usd, policy }) : null;
   const delivered = one && one.usd !== null && one.usd !== undefined ? one : null;
-  // The second bottle, only when it is there to buy and really ships for less — under the flat rule
-  // (10 Dec 2026) that is only when two bottles reach the free-shipping threshold.
+  // The second bottle, only when it is there to buy. Under the per-region fee (2 Jan 2027) a box holds two,
+  // so the second bottle ships for the SAME figure — said as such; cheaper only if it reaches a free threshold.
   const two = delivered && (stock === null || Number(stock) >= 2)
     ? quoteInternationalShippingPrice({ countryCode: country, bottles: 2, goodsUsd: usd * 2, policy })
     : null;
   const twoUsd = two && two.usd !== null && two.usd !== undefined && two.usd < delivered.usd ? two.usd : null;
+  const twoSame = Boolean(two && delivered.usd > 0 && two.usd === delivered.usd);
 
   return (
     <div className={className}>
@@ -99,6 +100,7 @@ const InternationalPrice = ({ price, className = '', canOrder = true, size = '',
                 ? t('intl.delivered', { country: countryNameFor(country, region), total: usd + delivered.usd, goods: usd, shipping: delivered.usd })
                 : t('intl.deliveredFree', { country: countryNameFor(country, region), total: usd })}
               {twoUsd !== null ? ` ${twoUsd > 0 ? t('intl.twoBottles', { to: twoUsd }) : t('intl.twoBottlesFree')}` : ''}
+              {twoSame ? ` ${t('intl.twoBottlesSame', { shipping: delivered.usd })}` : ''}
             </span>
           ) : shippingNote ? <span>{t('intl.priceNote')}</span> : null}
         </p>

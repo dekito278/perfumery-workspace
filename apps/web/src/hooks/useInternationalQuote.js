@@ -88,6 +88,14 @@ export const internationalQuoteFor = ({
   // Null when it would say nothing.
   const freeShippingGap = hasShipping && shippingUsd > 0 && goodsUsd ? freeShippingGapUsd(goodsUsd, policy) : null;
   const { freeFromUsd } = normalizeExportShippingPolicy(policy);
+  // ONE MORE BOTTLE, SAME SHIPPING (Dekito, 2 Jan 2027). DHL boxes hold two bottles at 1 kg, so under the
+  // per-region fee 1 and 2 bottles, 3 and 4, 5 and 6 cost the buyer the same. When the basket sits on the odd
+  // count and the next bottle really ships for the same figure, the cart says so. Priced, not assumed: the
+  // next count goes through the same rule, so past the cap or on a dearer tier this stays false.
+  const next = hasShipping && shippingUsd > 0 && bottles > 0 && country && onTheCard
+    ? quoteInternationalShippingPrice({ countryCode: country, bottles: Math.max(1, parcelBottlesFor(bottles + 1, sets)), goodsUsd: goodsUsd || 0, policy })
+    : null;
+  const oneMoreSameShipping = Boolean(next && next.usd === shippingUsd && parcel % 2 === 1);
 
   // Which "no number" this is, most specific first. A size the rule was not written for is not the
   // buyer's fault and not their country's either, so it outranks both.
@@ -136,7 +144,7 @@ export const internationalQuoteFor = ({
   return {
     country, bottles, destination, transitDays, eta,
     goodsUsd, shippingUsd, shippingCostUsd, shippingSupportUsd, totalUsd, onRequest,
-    freeShippingGap, freeFromUsd,
+    freeShippingGap, freeFromUsd, oneMoreSameShipping,
     shippingFree: hasShipping && shippingUsd === 0,
     settled: Boolean(totalUsd), draftVars, needsDestination, sets, setsNeedBottle: sets > 0 && !bottles,
   };

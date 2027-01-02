@@ -48,4 +48,21 @@ const ordered = orderForAbroad([p('maskumambang', 160, 2), p('samhain', 80, 0), 
 assert.deepEqual(ordered.map((x) => x.slug), ['hug', 'animal', 'maskumambang', 'unpriced', 'samhain'],
   'in stock first, gentlest price first, ties in Dekito\'s order, unpriced after priced, sold out last');
 assert.match(home, /if \(!isInternational\) return curated;/, 'the Indonesian home keeps Dekito\'s order exactly');
-console.log('abroadWorthIt selfcheck OK (free-shipping gap line, pay-after line, no Indonesian notes on /en, gentlest first)');
+// E. One more bottle, same shipping (Dekito, 2 Jan 2027): a box holds two, so on an odd count the next bottle
+//    costs no extra shipping — and the cart and the product page say so. The fact first, with no threshold.
+for (const country of ['SG', 'US', 'GB', 'DE', 'AU', 'AE', 'BR']) {
+  const at = (bottles) => quoteInternationalShippingPrice({ countryCode: country, bottles, goodsUsd: 99 * bottles, policy: { freeFromUsd: 0 } }).usd;
+  assert.equal(at(1), at(2), `${country}: 1 and 2 bottles ship for the same fee, or "shipping stays" lies`);
+  assert.equal(at(3), at(4), `${country}: 3 and 4 too`);
+  assert.equal(at(5), at(6), `${country}: 5 and 6 too`);
+  assert.ok(at(3) > at(2), `${country}: the third bottle opens a second box`);
+}
+assert.match(hook, /const oneMoreSameShipping = Boolean\(next && next\.usd === shippingUsd && parcel % 2 === 1\);/,
+  'priced, not assumed: the next count goes through the same rule');
+assert.match(quote, /\{fromCart && totalUsd && oneMoreSameShipping && !freeShippingGap \? \(/);
+assert.match(read('components', 'storefront', 'InternationalPrice.jsx'), /t\('intl\.twoBottlesSame', \{ shipping: delivered\.usd \}\)/);
+for (const lang of ['id', 'en']) {
+  assert.match(MESSAGES[lang]['intlQuote.oneMoreSame'], /US\$\{shipping\}/, `${lang}: the note names the figure`);
+  assert.match(MESSAGES[lang]['intl.twoBottlesSame'], /US\$\{shipping\}/, `${lang}: the product page too`);
+}
+console.log('abroadWorthIt selfcheck OK (free-shipping gap line, one-more-bottle line, pay-after line, no Indonesian notes on /en, gentlest first)');
