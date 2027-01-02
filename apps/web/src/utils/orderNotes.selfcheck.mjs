@@ -40,4 +40,20 @@ assert.equal(getOrderNoteField(singleLine, 'Nope'), '');
 assert.equal(getOrderNoteField('', 'Address'), '');
 assert.deepEqual(parseOrderNoteRows(''), []);
 
+// An order from the English shop (api/orders/create.js): the address sits under "Alamat:" on its own lines,
+// and the buyer's note under "Notes:" so it is not glued onto the address. The label printed
+// "Alamat belum tersedia" for these until 2 Jan 2027.
+const abroad = [
+  'Order luar negeri dari toko EN (web) — United States.',
+  'Parfum US$99 · Ongkir DHL US$65 · Total US$164 (kurs toko Rp 16.500).',
+  'Alamat:',
+  '414 Liliha Court Lane',
+  '96817 Honolulu',
+  'Hawaii',
+  'United States',
+  'Notes: Please call before delivery',
+].join('\n');
+assert.equal(getOrderNoteField(abroad, 'Address'), '414 Liliha Court Lane\n96817 Honolulu\nHawaii\nUnited States');
+assert.equal(getOrderNoteField(abroad, 'Notes'), 'Please call before delivery');
+
 console.log('orderNotes selfcheck OK');
