@@ -194,8 +194,8 @@ const ask = ({ country = '', bottles = 1, price = 1260000, size = '30 ml' }) => 
   const europe = ask({ country: 'DE', bottles: 1 });
   assert.equal(europe.goodsUsd, 80, 'the bottle price must be the published export price in dollars');
   assert.equal(europe.shippingUsd, 65, 'and the shipping must be the flat fee (10 Dec 2026)');
-  assert.equal(europe.shippingCostUsd, 115, 'with the carrier cost still known');
-  assert.equal(europe.shippingSupportUsd, 50, 'and what the shop carries on top of the fee');
+  assert.equal(europe.shippingCostUsd, 175, 'with the carrier cost still known (2027 sheet)');
+  assert.equal(europe.shippingSupportUsd, 110, 'and what the shop carries on top of the fee');
   assert.equal(europe.freeShippingGap, 420, 'US$80 of perfume is US$420 from free shipping');
   assert.equal(europe.totalUsd, 145, 'the total must be the sum of the two lines above it');
   assert.equal(europe.onRequest, null, 'a settled total must not also claim to be on request');

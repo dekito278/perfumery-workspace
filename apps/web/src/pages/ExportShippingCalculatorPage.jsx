@@ -7,7 +7,7 @@ import MobileAuthenticatedLayout from '@/layouts/MobileAuthenticatedLayout.jsx';
 import { Button } from '@/components/ui/button.jsx';
 import LocalizedNumberInput from '@/components/LocalizedNumberInput.jsx';
 import { listExportDestinations } from '@/data/exportZones.js';
-import { EXPORT_RATE_EFFECTIVE } from '@/data/exportRates.js';
+import { EXPORT_ODA_FEE, EXPORT_RATE_EFFECTIVE } from '@/data/exportRates.js';
 import { quoteExportShipping } from '@/utils/exportShipping.js';
 import { quoteInternationalShippingPrice, formatShippingUsd } from '@/utils/internationalShippingPrice.js';
 import {
@@ -338,7 +338,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
               checked={outsideDeliveryArea}
               onChange={(event) => setOutsideDeliveryArea(event.target.checked)}
             />
-            Alamat di luar jangkauan normal (ODA) — biaya DHL tambah {formatPrice(390000)}, kami tanggung (tidak ditagih ke pembeli, 10 Des 2026)
+            Alamat di luar jangkauan normal (ODA) — biaya DHL tambah {formatPrice(EXPORT_ODA_FEE)}, kami tanggung (tidak ditagih ke pembeli, 10 Des 2026)
           </label>
         </section>
 

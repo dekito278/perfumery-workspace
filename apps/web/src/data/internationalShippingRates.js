@@ -18,7 +18,7 @@
 
 import { EXPORT_ZONE_BY_COUNTRY } from './exportZones.js';
 
-export const SHIPPING_RATES_EFFECTIVE_YEAR = 2026;
+export const SHIPPING_RATES_EFFECTIVE_YEAR = 2027;
 
 /** The rule is written for 30 ml bottles — the only size in the shop, and the size the weights assume. */
 export const SHIPPING_RATE_BOTTLE_SIZE_ML = 30;
@@ -33,7 +33,7 @@ export const SHIPPING_RATE_MAX_BOTTLES = 6;
  * Deliberately the MARKET rate, not the pricing rate in usdPrice.js. That one is held below the market
  * so a bottle price can never come in under its rupiah; this one converts a COST, and a cost converted
  * at an understated rate looks dearer than it is, which would overstate the subsidy and quietly raise
- * every shipping price. Dekito's own figure — "DHL ke Amerika sekitar $95" — is Rp 1.709.000 at 18.000.
+ * every shipping price. Dekito's own figure — "DHL ke Amerika sekitar $95" — was Rp 1.709.000 at 18.000 on the 2026 sheet (Rp 2.597.000 on the 2027 one).
  */
 export const SHIPPING_COST_RATE = 18000;
 
@@ -43,8 +43,8 @@ export const SHIPPING_COST_RATE = 18000;
  * dengan ukuran 1kg."
  *
  * So the thing the carrier bills is the BOX, not the bottle. One bottle ships in the same kilo as two —
- * confirmed by Dekito's own cost figure for the United States, "DHL sekitar $95": that is Rp 1.709.000, the
- * sheet's 1 kg row for zone 5, and not the 0.5 kg row at Rp 1.304.000. A single bottle is not half a
+ * confirmed by Dekito's own cost figure for the United States, "DHL sekitar $95": that was Rp 1.709.000, the
+ * 2026 sheet's 1 kg row for zone 5, and not the 0.5 kg row at Rp 1.304.000. A single bottle is not half a
  * parcel; it is a parcel with a spare slot.
  *
  * Every export weight in the app is derived from here. `itemWeight.js` keeps the per-bottle gram table

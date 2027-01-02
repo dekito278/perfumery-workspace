@@ -57,15 +57,16 @@ const {
 } = module;
 
 // --- 1. Dekito's own numbers, as facts -------------------------------------------------------------------
-// "DHL ke Amerika sekitar $95" is Rp 1.709.000 at 18.000. The buyer pays the flat US$65 for one or two.
+// "DHL ke Amerika sekitar $95" was Rp 1.709.000 at 18.000 on the 2026 sheet; the 2027 sheet (1 Jan 2027) bills
+// Rp 2.597.000 for the same kilo, US$145. The buyer still pays the flat US$65 for one or two.
 assert.equal(SHIPPING_COST_RATE, 18000, 'the cost is converted at the market rate Dekito quoted, not the pricing rate');
 {
   const one = quote({ countryCode: 'US', bottles: 1, goodsUsd: 165 });
   const two = quote({ countryCode: 'US', bottles: 2, goodsUsd: 330 });
-  assert.equal(one.costUsd, 95, 'one bottle to the United States costs the shop US$95 to send');
+  assert.equal(one.costUsd, 145, 'one bottle to the United States costs the shop US$145 to send (2027 sheet)');
   assert.equal(one.usd, 65, 'and the buyer is charged the flat US$65');
-  assert.equal(one.supportUsd, 30, 'the shop carries the other US$30');
-  assert.equal(two.costUsd, 95, 'two bottles ride in the same one-kilo parcel');
+  assert.equal(one.supportUsd, 80, 'the shop carries the other US$80');
+  assert.equal(two.costUsd, 145, 'two bottles ride in the same one-kilo parcel');
   assert.equal(two.usd, 65, 'and are charged the same flat US$65');
   assert.equal(quote({ countryCode: 'US', bottles: 3, goodsUsd: 500 }).usd, 0, 'free from US$500 of perfume');
   assert.equal(one.zone, 5, 'the United States is zone 5 on the carrier sheet');
@@ -172,7 +173,7 @@ for (let bottles = 1; bottles <= SHIPPING_RATE_MAX_BOTTLES; bottles += 1) {
 }
 assert.equal(exportParcelKg(1), exportParcelKg(2),
   'one bottle and two must cost the same: a single bottle is a box with a spare slot, not half a parcel. '
-  + "Dekito's own US figure, $95 = Rp 1.709.000, is the sheet's 1 kg row and not the 0.5 kg one");
+  + "Dekito's own US figure, $95 = Rp 1.709.000, was the 2026 sheet's 1 kg row and not the 0.5 kg one");
 assert.equal(exportParcelKg(SHIPPING_RATE_MAX_BOTTLES + 1), Math.ceil((SHIPPING_RATE_MAX_BOTTLES + 1) / EXPORT_BOX.bottles),
   'past the quoting limit the rule must still answer — the Studio comparison table asks it for 12 and 24');
 for (const absurd of [0, -3, null, undefined, NaN, '']) {

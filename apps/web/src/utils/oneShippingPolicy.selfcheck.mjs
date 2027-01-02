@@ -97,11 +97,11 @@ try {
     'passing the defaults explicitly is the same as passing nothing');
   // What the shop pays on top is the carrier's cost less the fee, never negative.
   const us = quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: null });
-  assert.equal(us.costUsd, 95, 'one bottle to the US costs the shop US$95 of DHL');
-  assert.equal(us.supportUsd, 30, 'so it carries US$30 above the US$65 fee');
-  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1 }).supportUsd, 0,
-    'Singapore: the fee covers the carrier, nothing to carry');
-  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1, policy: { flatUsd: 90 } }).supportUsd, 0,
+  assert.equal(us.costUsd, 145, 'one bottle to the US costs the shop US$145 of DHL (2027 sheet)');
+  assert.equal(us.supportUsd, 80, 'so it carries US$80 above the US$65 fee');
+  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1 }).supportUsd, 25,
+    'Singapore: US$90 of DHL (2027 sheet), US$25 above the fee');
+  assert.equal(quoteInternationalShippingPrice({ countryCode: 'SG', bottles: 1, policy: { flatUsd: 100 } }).supportUsd, 0,
     'a fee above the cost is margin, never a negative subsidy');
   // How far from free.
   assert.equal(freeShippingGapUsd(340), 160, 'US$340 of perfume is US$160 from free shipping');
@@ -115,7 +115,7 @@ try {
   assert.equal(at({ flatUsd: 0 }, 1, 'GB'), 0, 'a fee of 0 is free shipping everywhere — a decision, not a bug');
   const cheaperRate = { ...DEFAULT_EXPORT_SHIPPING_POLICY, costRateIdr: 16000 };
   assert.equal(at(cheaperRate, 1, 'US'), 65, 'the cost rate changes what the shop pays, not the buyer');
-  assert.ok(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: cheaperRate }).costUsd > 95);
+  assert.ok(quoteInternationalShippingPrice({ countryCode: 'US', bottles: 1, policy: cheaperRate }).costUsd > 145);
 
   // --- 3. The old subsidy is never read as a fee ------------------------------------------------------
   // A row saved before the flat rule carries support_single_usd = 45 and no flat_usd. Reading the 45 as a
