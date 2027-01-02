@@ -24,7 +24,7 @@ const TERMS = ({ isInternational, hasDoku, hasProblemWindow }) => [
   {
     id: 'ship',
     title: 'help.shipTitle',
-    // The flat rate the buyer agrees to, with the Help page's own sentence (30 Dec 2026: Terms never named it).
+    // The shipping rule the buyer agrees to, with the Help page's own sentence (30 Dec 2026: Terms never named it).
     lines: isInternational ? ['help.shipEn', 'help.shipEnShare', 'intlQuote.duties'] : ['help.shipId'],
   },
   {

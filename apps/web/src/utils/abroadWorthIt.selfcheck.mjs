@@ -21,8 +21,9 @@ const read = (...parts) => readFileSync(join(src, ...parts), 'utf8');
 
 // A. The fact the line rests on: the gap is exactly the perfume still to add, and reaching it frees the parcel.
 for (const country of ['SG', 'US', 'GB', 'DE', 'AU', 'AE']) {
-  assert.equal(quoteInternationalShippingPrice({ countryCode: country, bottles: 2, goodsUsd: 340 }).usd, 65);
-  assert.equal(quoteInternationalShippingPrice({ countryCode: country, bottles: 3, goodsUsd: 340 + 160 }).usd, 0,
+  const policy = { freeFromUsd: 500 };
+  assert.ok(quoteInternationalShippingPrice({ countryCode: country, bottles: 2, goodsUsd: 340, policy }).usd > 0);
+  assert.equal(quoteInternationalShippingPrice({ countryCode: country, bottles: 3, goodsUsd: 340 + 160, policy }).usd, 0,
     `${country}: adding the US$160 the line names must make the shipping free, or the line lies`);
 }
 const hook = read('hooks', 'useInternationalQuote.js');
@@ -35,7 +36,7 @@ assert.match(quote, /t\('intlQuote\.freeGap', \{ gap: freeShippingGap \}\)/);
 // B.
 assert.match(quote, /\{totalUsd \? \(\s*<p[^>]*>\{t\('intlQuote\.payAfter'\)\}/);
 for (const lang of ['id', 'en']) {
-  for (const key of ['intlQuote.freeGap', 'intlQuote.flat', 'intlQuote.flatOnly', 'intlQuote.freeOver', 'intlQuote.payAfter']) assert.ok(MESSAGES[lang][key], `${lang}.${key}`);
+  for (const key of ['intlQuote.freeGap', 'intlQuote.rule', 'intlQuote.ruleOnly', 'intlQuote.freeOver', 'intlQuote.payAfter']) assert.ok(MESSAGES[lang][key], `${lang}.${key}`);
   assert.doesNotMatch(MESSAGES[lang]['intlQuote.payAfter'], /PayPal|card|kartu/i, 'no payment method we do not take');
 }
 // C.

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
+import { shippingRangeUsd } from '@/utils/internationalShippingPrice.js';
 import { checkoutPaymentMethods } from '@/services/cartService.js';
 import { useStorefrontRegion } from '@/hooks/useStorefrontRegion.js';
 import AskAtelierButton from '@/components/storefront/AskAtelierButton.jsx';
@@ -43,13 +44,13 @@ import AskAtelierButton from '@/components/storefront/AskAtelierButton.jsx';
  */
 const BuyerAnswers = ({ className = '' }) => {
   const { t } = useTranslate();
-  const { flatUsd, freeFromUsd } = useExportShippingPolicy();
+  const { fromUsd, toUsd } = shippingRangeUsd(useExportShippingPolicy());
   const { isInternational } = useStorefrontRegion();
   const hasDoku = checkoutPaymentMethods.some((method) => method.provider === 'doku');
 
   const answers = isInternational
     ? [
-      { key: 'shipping', q: t('answers.shippingIntlQ'), a: t('answers.shippingIntlA', { flat: flatUsd, freeFrom: freeFromUsd }) },
+      { key: 'shipping', q: t('answers.shippingIntlQ'), a: t('answers.shippingIntlA', { from: fromUsd, to: toUsd }) },
       { key: 'payment', q: t('answers.payIntlQ'), a: t('answers.payIntlA') },
       { key: 'tracking', q: t('answers.trackingQ'), a: t('answers.trackingA'), ask: <AskAtelierButton className="mb-4" /> },
     ]

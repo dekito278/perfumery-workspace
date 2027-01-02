@@ -8,12 +8,13 @@
 // a US$95 cost. And Iceland sat in "Europe" at US$140 while the carrier bills it at US$155. The card was
 // a margin on freight that the shop was not actually charging, and it lost money on one destination before any
 // subsidy. So the card went, and the rule became carrier cost less a fixed support (US$30/US$50, later
-// US$45/US$65). Since 10 Dec 2026 the buyer's figure is FLAT — US$65 an order to every country, free from
-// US$500 of perfume (Dekito, after auditing homhaute) — and the carrier's cost is kept as what the shop
-// pays, so it is still re-derived from the sheet here.
+// US$45/US$65). 10 Dec 2026 – 2 Jan 2027 the buyer's figure was FLAT — US$65 to every country, free from
+// US$500. The 2027 DHL sheet made that a loss everywhere, so since 2 Jan 2027 (Dekito: "saya gak mau boncos")
+// the buyer pays the dearest DHL zone in their REGION for the parcel size, and free shipping is off. Both
+// the fee and the cost are re-derived from the sheet here.
 //
 // Two failure modes, and the second is the expensive one:
-//   * a wrong number — the rule says US$65 everywhere and the app must say US$65
+//   * a wrong number — the rule says the region's dearest zone and the app must say exactly that
 //   * a number where the rule REFUSES. Seven bottles, and any destination the carrier's sheet does not
 //     name, are "quoted on request". Filling that in commits the shop to a price it never published.
 process.env.TZ = 'Asia/Jakarta';
@@ -58,17 +59,17 @@ const {
 
 // --- 1. Dekito's own numbers, as facts -------------------------------------------------------------------
 // "DHL ke Amerika sekitar $95" was Rp 1.709.000 at 18.000 on the 2026 sheet; the 2027 sheet (1 Jan 2027) bills
-// Rp 2.597.000 for the same kilo, US$145. The buyer still pays the flat US$65 for one or two.
+// Rp 2.597.000 for the same kilo, US$145, and the buyer pays that US$145 for one or two.
 assert.equal(SHIPPING_COST_RATE, 18000, 'the cost is converted at the market rate Dekito quoted, not the pricing rate');
 {
   const one = quote({ countryCode: 'US', bottles: 1, goodsUsd: 165 });
   const two = quote({ countryCode: 'US', bottles: 2, goodsUsd: 330 });
   assert.equal(one.costUsd, 145, 'one bottle to the United States costs the shop US$145 to send (2027 sheet)');
-  assert.equal(one.usd, 65, 'and the buyer is charged the flat US$65');
-  assert.equal(one.supportUsd, 80, 'the shop carries the other US$80');
+  assert.equal(one.usd, 145, 'and the buyer is charged the same US$145');
+  assert.equal(one.supportUsd, 0, 'so the shop carries nothing');
   assert.equal(two.costUsd, 145, 'two bottles ride in the same one-kilo parcel');
-  assert.equal(two.usd, 65, 'and are charged the same flat US$65');
-  assert.equal(quote({ countryCode: 'US', bottles: 3, goodsUsd: 500 }).usd, 0, 'free from US$500 of perfume');
+  assert.equal(two.usd, 145, 'and are charged the same');
+  assert.ok(quote({ countryCode: 'US', bottles: 3, goodsUsd: 500 }).usd > 0, 'free shipping is off (2 Jan 2027)');
   assert.equal(one.zone, 5, 'the United States is zone 5 on the carrier sheet');
 }
 
@@ -78,6 +79,8 @@ assert.equal(SHIPPING_COST_RATE, 18000, 'the cost is converted at the market rat
 const up5 = (usd) => Math.ceil(usd / 5) * 5;
 const bracketKg = (bottles) => (bottles <= 2 ? 1 : bottles <= 4 ? 2 : 3);
 const sample = { 1: 'SG', 2: 'MY', 3: 'JP', 4: 'AU', 5: 'US', 6: 'AE', 7: 'DE', 8: 'IS' };
+// The buyer's regions, as zones (Southeast Asia 1–2, East Asia & Oceania 3–4, then one zone each).
+const regionZones = { 1: [1, 2], 2: [1, 2], 3: [3, 4], 4: [3, 4], 5: [5], 6: [6], 7: [7], 8: [8] };
 let compared = 0;
 for (const zone of [1, 2, 3, 4, 5, 6, 7, 8]) {
   for (let bottles = 1; bottles <= SHIPPING_RATE_MAX_BOTTLES; bottles += 1) {
@@ -86,8 +89,9 @@ for (const zone of [1, 2, 3, 4, 5, 6, 7, 8]) {
     const result = quote({ countryCode: sample[zone], bottles });
     assert.equal(result.zone, zone, `${sample[zone]} must resolve to zone ${zone}`);
     assert.equal(result.costUsd, expectedCost, `zone ${zone} x${bottles}: cost must be the carrier's row at ${SHIPPING_COST_RATE}, rounded up to US$5`);
-    assert.equal(result.usd, 65, `zone ${zone} x${bottles}: the buyer pays the flat fee`);
-    assert.equal(result.supportUsd, Math.max(0, expectedCost - 65), `zone ${zone} x${bottles}: the shop carries the rest, never less than 0`);
+    const expectedFee = Math.max(...regionZones[zone].map((z) => up5(row[z] / SHIPPING_COST_RATE)));
+    assert.equal(result.usd, expectedFee, `zone ${zone} x${bottles}: the buyer pays the region's dearest zone`);
+    assert.equal(result.supportUsd, 0, `zone ${zone} x${bottles}: the shop carries nothing`);
     compared += 1;
   }
 }
@@ -98,7 +102,7 @@ assert.equal(quote({ countryCode: 'IS', bottles: 1 }).zone, 8, 'Iceland is zone 
 assert.equal(quote({ countryCode: 'IS', bottles: 1 }).costUsd, quote({ countryCode: 'BR', bottles: 1 }).costUsd,
   'and costs what every other zone-8 destination costs, not what Germany costs');
 assert.ok(quote({ countryCode: 'IS', bottles: 1 }).costUsd > quote({ countryCode: 'DE', bottles: 1 }).costUsd,
-  'which is more than Germany — Studio shows the shop that, even though the buyer pays the same flat fee');
+  'which is more than Germany, and the buyer in Iceland pays that, not the European figure');
 
 // --- 3. The brackets, and the one-kilo minimum ----------------------------------------------------------
 // Two bottles cost the same to send as one.
@@ -372,4 +376,4 @@ assert.equal(formatShippingUsd(80), 'US$80');
 assert.equal(formatShippingUsd(0), '', 'no price is no string, not "US$0"');
 assert.equal(formatShippingUsd(null), '');
 
-console.log('internationalShippingPrice selfcheck OK (the flat fee for every zone and count, the carrier cost re-derived as what the shop pays, and the refusals are kept)');
+console.log('internationalShippingPrice selfcheck OK (the region fee for every zone and count, the carrier cost re-derived as what the shop pays, and the refusals are kept)');

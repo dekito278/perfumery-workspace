@@ -42,7 +42,7 @@ const picker = readFileSync(new URL('../components/storefront/FreeVialPicker.jsx
 assert.match(picker, /slots\.length > 1 \? t\('cart\.giftCount', \{ count: slots\.length \}\) : t\('cart\.giftTitle'\)/);
 // Round 5: the abroad quote named the free-shipping threshold twice when the "add US$X more" line showed.
 const quote = readFileSync(new URL('../components/storefront/InternationalShippingQuote.jsx', import.meta.url), 'utf8');
-assert.match(quote, /freeFromUsd && !\(totalUsd && freeShippingGap\) \? t\('intlQuote\.flat'/);
+assert.match(quote, /freeFromUsd && !\(totalUsd && freeShippingGap\) \? t\('intlQuote\.rule'/);
 const naskah = readFileSync(new URL('../styles/naskah.css', import.meta.url), 'utf8');
 assert.doesNotMatch(naskah, /\.ng-chip\[aria-current="page"\],\s*\.ng-chip\[aria-expanded="true"\]/, 'an opened wear group looks like an applied filter again');
 // Round 6: the checkout summary's vial thumbnail was its name card cut to "SOLI".

@@ -110,7 +110,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
   // One carrier, DHL, off the sheet Dekito handed over. A country that is not on the zone sheet gets no
   // total at all — deliberate, and the manual field below is the answer to it.
   const quote = quoteExportShipping({ countryCode, weightGram, outsideDeliveryArea });
-  // What the buyer is CHARGED: the flat fee, or nothing from the threshold (exportShippingPolicy.js). Written for 30 ml bottles, so a cart holding other sizes is counted
+  // What the buyer is CHARGED: the region's fee, or nothing from the threshold (exportShippingPolicy.js). Written for 30 ml bottles, so a cart holding other sizes is counted
   // but flagged rather than quietly quoted at a price the rule never covered.
   // The perfume in dollars, the way the shop rounds it: the flat rule waives shipping from a threshold.
   const goodsUsd = lines.reduce((sum, line) => (
@@ -573,12 +573,12 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
             Kebijakan ongkir ekspor
           </p>
           <p className="mt-1 text-xs text-[#6b7280]">
-            Ongkir flat ke semua negara (berapa pun botolnya), gratis mulai total parfum tertentu
-            (0 = tidak pernah gratis). Keranjang toko memakai angka yang sama.
+            Ongkir ke pembeli = biaya DHL zona termahal di wilayahnya, per jumlah botol (otomatis dari tabel
+            DHL, jadi tidak nombok). Gratis mulai total parfum tertentu (0 = tidak pernah gratis). Keranjang
+            toko memakai angka yang sama.
           </p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {[
-              ['flatUsd', 'Ongkir flat per order (US$)'],
               ['freeFromUsd', 'Gratis ongkir mulai (US$)'],
               ['costRateIdr', 'Kurs biaya kurir (Rp/US$)'],
               ['maxQuotedBottles', 'Maks. botol dihitung otomatis (1–24)'],
@@ -638,7 +638,7 @@ const ExportShippingCalculatorPage = ({ mobile = false }) => {
               {/* The arithmetic, in the open: a figure Dekito can check against the carrier's sheet is a
                   figure worth trusting the "Pakai" button with. */}
               <p className="mt-1 text-xs text-[#6b7280]">
-                Ongkir flat. Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — ditanggung SOLIVAGANT {formatShippingUsd(priceCard.supportUsd) || 'US$0'}
+                Ongkir per wilayah. Biaya kurir {formatShippingUsd(priceCard.costUsd)} ({formatPrice(priceCard.costIdr)}) — ditanggung SOLIVAGANT {formatShippingUsd(priceCard.supportUsd) || 'US$0'}
               </p>
               <Button type="button" variant="outline" className="mt-2 h-9 rounded-2xl bg-white text-xs" onClick={() => setManualShipping(priceCardIdr)}>
                 Pakai {formatPrice(priceCardIdr)}

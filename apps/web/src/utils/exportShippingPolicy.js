@@ -1,21 +1,20 @@
 // The numbers in the international shipping rule that are POLICY rather than arithmetic.
 //
-// THE RULE SINCE 10 DEC 2026 (Dekito: "ikut saran homhaute aja"): one flat shipping fee per order, to
-// every country, however many bottles, and free once the perfume reaches a threshold — US$65, free from
-// US$500. It replaced "the carrier's rate less what SOLIVAGANT carries" (US$45 / US$65 off a per-zone DHL
-// figure), which gave every country and every count a different number. The carrier's cost is still
-// worked out, but only so Studio can show what a parcel really costs the shop.
+// THE RULE SINCE 2 JAN 2027 (Dekito, on DHL's 2027 sheet: "saya gak mau boncos"): shipping is a fee per
+// REGION and parcel size, the dearest DHL zone in that region rounded up to US$5 — so no parcel costs the
+// shop more than the buyer pays (internationalShippingPrice.js). Free shipping is off (threshold 0); the
+// threshold stays a setting so it can come back. History: 10 Dec 2026 – 2 Jan 2027 it was one flat US$65 to
+// every country, free from US$500 ("ikut saran homhaute aja"); the 2027 sheet made that a loss everywhere.
 //
 // The carrier's own sheet stays where it is — exportRates.js is transcribed data, not a decision, and
 // it is not editable from a screen for the same reason the price of a stamp is not.
 //
 // Import-free so the guard runs the arithmetic instead of reading it.
 
-/** Dekito's flat rule (10 Dec 2026), and the rate the carrier's rupiah converts at. */
+/** The policy numbers, and the rate the carrier's rupiah converts at. */
 export const DEFAULT_EXPORT_SHIPPING_POLICY = {
-  flatUsd: 65,
-  // Perfume total (US$) from which shipping is free. 0 = never free.
-  freeFromUsd: 500,
+  // Perfume total (US$) from which shipping is free. 0 = never free (Dekito, 2 Jan 2027).
+  freeFromUsd: 0,
   costRateIdr: 18000,
   // How many bottles the English shop prices before it asks. Six until 2026-11-03, when it moved here
   // from SHIPPING_RATE_MAX_BOTTLES so Dekito can change it; the default is that constant's value.
@@ -34,18 +33,14 @@ const number = (value, fallback) => {
 /**
  * Every field, in range, whatever arrives.
  *
- * A negative fee or threshold is a typo, not a policy: both floor at zero. A fee of 0 is free shipping
- * everywhere, which is a decision Dekito may make. A rate at or below zero divides the cost into infinity.
- * The old support_* columns are not read: a row saved before the flat rule has no flat_usd and gets the
- * defaults, never a subsidy reinterpreted as a fee.
+ * A negative threshold is a typo, not a policy: it floors at zero. A rate at or below zero divides the cost
+ * into infinity. The old support_* and flat_usd columns are not read: neither is a fee any more.
  */
 export const normalizeExportShippingPolicy = (input = {}) => {
-  const flat = Math.max(0, number(input.flatUsd ?? input.flat_usd, DEFAULT_EXPORT_SHIPPING_POLICY.flatUsd));
   const freeFrom = Math.max(0, number(input.freeFromUsd ?? input.free_from_usd, DEFAULT_EXPORT_SHIPPING_POLICY.freeFromUsd));
   const rate = number(input.costRateIdr ?? input.cost_rate_idr, DEFAULT_EXPORT_SHIPPING_POLICY.costRateIdr);
   const cap = Math.round(number(input.maxQuotedBottles ?? input.max_quoted_bottles, DEFAULT_EXPORT_SHIPPING_POLICY.maxQuotedBottles));
   return {
-    flatUsd: Math.round(flat),
     freeFromUsd: Math.round(freeFrom),
     // A rate of zero or less is not a cheaper shop, it is a division by nothing.
     costRateIdr: rate > 0 ? Math.round(rate) : DEFAULT_EXPORT_SHIPPING_POLICY.costRateIdr,
@@ -53,17 +48,21 @@ export const normalizeExportShippingPolicy = (input = {}) => {
   };
 };
 
-/** What the buyer pays for shipping: the flat fee, or nothing once the perfume reaches the threshold. */
-export const flatShippingUsdFor = (goodsUsd, policy = DEFAULT_EXPORT_SHIPPING_POLICY) => {
+/**
+ * What the buyer pays for shipping: the region's fee, or 0 once the perfume reaches the threshold. Null when
+ * there is no fee to charge (a parcel the sheet cannot price) — never 0, which would read as free.
+ */
+export const shippingUsdFor = (goodsUsd, feeUsd, policy = DEFAULT_EXPORT_SHIPPING_POLICY) => {
   const safe = normalizeExportShippingPolicy(policy);
   const goods = Number(goodsUsd) || 0;
-  return safe.freeFromUsd > 0 && goods >= safe.freeFromUsd ? 0 : safe.flatUsd;
+  if (safe.freeFromUsd > 0 && goods >= safe.freeFromUsd) return 0;
+  return Number(feeUsd) > 0 ? Number(feeUsd) : null;
 };
 
 /** Dollars of perfume still to add before shipping is free; null when it is free already or never is. */
 export const freeShippingGapUsd = (goodsUsd, policy = DEFAULT_EXPORT_SHIPPING_POLICY) => {
   const safe = normalizeExportShippingPolicy(policy);
   const goods = Number(goodsUsd) || 0;
-  if (!safe.freeFromUsd || !safe.flatUsd || goods >= safe.freeFromUsd) return null;
+  if (!safe.freeFromUsd || goods >= safe.freeFromUsd) return null;
   return safe.freeFromUsd - goods;
 };

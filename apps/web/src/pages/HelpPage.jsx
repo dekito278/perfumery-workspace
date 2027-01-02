@@ -9,6 +9,7 @@ import LegalLinks from '@/components/storefront/LegalLinks.jsx';
 import { useTranslate } from '@/hooks/useTranslate.js';
 import { useSiteFacts } from '@/hooks/useSiteFacts.js';
 import { useExportShippingPolicy } from '@/hooks/useInternationalQuote.js';
+import { shippingRangeUsd } from '@/utils/internationalShippingPrice.js';
 import { checkoutCourierOptions } from '@/hooks/useCheckoutFlow.js';
 import { checkoutPaymentMethods } from '@/services/cartService.js';
 import { PAYMENT_RESERVATION_TTL_HOURS } from '@/services/orderService.js';
@@ -33,7 +34,7 @@ const Section = ({ id, title, children }) => (
 
 const HelpContent = () => {
   const { t, isInternational } = useTranslate();
-  const { flatUsd, freeFromUsd } = useExportShippingPolicy();
+  const { fromUsd, toUsd } = shippingRangeUsd(useExportShippingPolicy());
   const facts = useSiteFacts();
   const hasDoku = checkoutPaymentMethods.some((method) => method.provider === 'doku');
   const couriers = checkoutCourierOptions.map((courier) => courier.label).join(', ');
@@ -64,7 +65,7 @@ const HelpContent = () => {
           {/* What a buyer abroad worries about before paying a stranger (second audit, 13 Nov 2026): duties —
               the cart's own sentence, word for word — and the flat shipping rule with the loaded figures. */}
           {isInternational ? <p className="m-0">{t('intlQuote.duties')}</p> : null}
-          {isInternational ? <p className="m-0">{t('help.shipEnShare', { flat: flatUsd, freeFrom: freeFromUsd })}</p> : null}
+          {isInternational ? <p className="m-0">{t('help.shipEnShare', { from: fromUsd, to: toUsd })}</p> : null}
           {facts.dispatchDays ? <p className="m-0">{t('help.dispatch', { days: facts.dispatchDays })}</p> : null}
           <p className="m-0">{t('help.vial')}</p>
         </Section>
