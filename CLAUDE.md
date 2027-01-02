@@ -55,7 +55,9 @@ Owner talks Indonesian; reply to him in Indonesian, plain and short. Code, commi
   on DHL's 2027 sheet: "saya gak mau boncos"): the buyer pays the dearest DHL zone in their region for the parcel
   size (1–2 / 3–4 / 5–6 bottles), rounded up to US$5, derived from `data/exportRates.js` by `regionFeeUsd` — so
   shipping never costs the shop more than the buyer pays (guard `oneShippingPolicy`). Free shipping is OFF
-  (threshold 0; still a setting in Studio → Ekspor). 10 Dec 2026 – 2 Jan 2027 it was a flat US$65, free from US$500.
+  (threshold 0 in the database since 2 Jan 2027; still a setting in Studio → Ekspor). 10 Dec 2026 – 2 Jan 2027 it was a flat US$65, free from US$500.
+  A box holds 2 bottles, so on an odd count the cart says "add one more bottle, shipping stays US$X" and the product
+  page "two bottles fit one box" (Dekito, 2 Jan 2027; guard `abroadWorthIt`).
   US$0 shipping is a real figure and reads "Free". DHL's remote-area (ODA) fee is the shop's cost, never charged or mentioned to buyers (Dekito, 10 Dec 2026). The destination
   is pre-selected from the visitor's country (`solivagant_country` cookie set by `middleware.js`), and the
   product page says the delivered total under the price. Guard: `abroadLandedPrice`.

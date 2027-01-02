@@ -51,6 +51,7 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
   const {
     country, bottles, setCountry, setBottles,
     goodsUsd, shippingUsd, totalUsd, onRequest, bottleSizeLabel, eta, freeShippingGap, freeFromUsd, sets = 0,
+    oneMoreSameShipping = false,
   } = fromCart ? { ...quote, setBottles: null, bottleSizeLabel: `${SHIPPING_RATE_BOTTLE_SIZE_ML} ml` } : own;
   // A STABLE id for the country picker, not a useId one: the order buttons on this page send a buyer who
   // has not chosen yet to this control, and they find it by id.
@@ -186,8 +187,16 @@ const InternationalShippingQuote = ({ product = null, variant = null, quote = nu
           {t('intlQuote.eta', { eta })}
         </p>
       ) : null}
-      {/* How far from free shipping — said where the total is decided. Replaced "one more bottle ships
-          cheaper" (18 Nov 2026), which the flat fee made untrue. */}
+      {/* One more bottle, same shipping (2 Jan 2027): boxes hold two, so on an odd count the next bottle
+          rides free. Only in the cart, where the count is the basket's; the product page says it under the
+          price (intl.twoBottlesSame). */}
+      {fromCart && totalUsd && oneMoreSameShipping && !freeShippingGap ? (
+        <p className="mt-2 border-l-2 border-ng-ember pl-3 text-xs font-semibold leading-relaxed text-ng-bone">
+          {t('intlQuote.oneMoreSame', { shipping: shippingUsd })}
+        </p>
+      ) : null}
+      {/* How far from free shipping — said where the total is decided, when a threshold is set (off since
+          2 Jan 2027). */}
       {totalUsd && freeShippingGap ? (
         <p className="mt-2 border-l-2 border-ng-ember pl-3 text-xs font-semibold leading-relaxed text-ng-bone">
           {t('intlQuote.freeGap', { gap: freeShippingGap })}
