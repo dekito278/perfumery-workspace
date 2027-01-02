@@ -17,9 +17,19 @@ export const ORDER_NOTE_KEYS = [
   'Tidak diisi',
 ];
 
-const keyOf = (line) => ORDER_NOTE_KEYS.find((key) => (
-  line.toLowerCase().startsWith(`${key.toLowerCase()}:`)
-));
+// Orders from the English shop (api/orders/create.js) write the address under an Indonesian label,
+// "Alamat:" followed by the address on its own lines. Read it as Address: the shipping label and the order
+// pages only looked for "Address:", so every abroad order printed "Alamat belum tersedia" (Dekito, 2 Jan 2027,
+// DKT-MY83O43N-DNJVR2 to Honolulu) although the address was in the order.
+export const ORDER_NOTE_ALIASES = { Alamat: 'Address', Catatan: 'Notes' };
+
+const keyOf = (line) => {
+  const lower = line.toLowerCase();
+  const key = ORDER_NOTE_KEYS.find((k) => lower.startsWith(`${k.toLowerCase()}:`));
+  if (key) return { key, length: key.length };
+  const alias = Object.keys(ORDER_NOTE_ALIASES).find((k) => lower.startsWith(`${k.toLowerCase()}:`));
+  return alias ? { key: ORDER_NOTE_ALIASES[alias], length: alias.length } : null;
+};
 
 export const parseOrderNoteRows = (notes = '') => {
   const rows = [];
@@ -27,9 +37,9 @@ export const parseOrderNoteRows = (notes = '') => {
     const line = rawLine.trim();
     if (!line) continue;
 
-    const key = keyOf(line);
-    if (key) {
-      rows.push({ label: key, value: line.slice(key.length + 1).trim() });
+    const found = keyOf(line);
+    if (found) {
+      rows.push({ label: found.key, value: line.slice(found.length + 1).trim() });
       continue;
     }
 

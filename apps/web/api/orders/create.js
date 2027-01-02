@@ -954,7 +954,8 @@ const createInternationalOrder = async (res, input, clientContext) => {
       `Order luar negeri dari toko EN (web) — ${countryName}.`,
       `Parfum US$${quote.goodsUsd} · Ongkir DHL US$${quote.shippingUsd} · Total US$${quote.totalUsd} (kurs toko Rp ${rate.toLocaleString('id-ID')}).`,
       `Alamat:\n${deliveryAddress}`,
-      String(input.notes || '').trim().slice(0, 2000),
+      // Under its own label, or the order pages and the shipping label read it as more of the address.
+      String(input.notes || '').trim() ? `Notes: ${String(input.notes).trim().slice(0, 2000)}` : '',
     ].filter(Boolean).join('\n'),
     items,
     quantity: items.reduce((sum, item) => sum + item.quantity, 0),

@@ -159,7 +159,7 @@ const drawShippingLabel = async (doc, order) => {
   y += Math.max(9, nameLines.length * NAME_LINE);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
-  doc.text(`Telp: ${asText(order.contact)}`, MARGIN, y);
+  doc.text(`Kontak: ${asText(order.contact)}`, MARGIN, y);
   y += 7;
   doc.setFontSize(9.2);
   doc.text(doc.splitTextToSize(asText(address, 'Alamat belum tersedia'), CONTENT_WIDTH), MARGIN, y);
